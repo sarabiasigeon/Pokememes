@@ -442,37 +442,64 @@ const estado = {
   bonusCaptura: 0,
   mochila: { pocion: 1, zapato: 0, caramelo: 0 },
   objetos: [],
-  npcLinea: {}
+  npcLinea: {},
+  area: 1,
+  jefatura: false,
+  medallaMigra: false,
+  guardado: {}
 };
 
 const MAPA_COLS = 20;
 const MAPA_FILAS = 10;
 const PUEBLO = { x0: 0, y0: 0, w: 10, h: 9 };
+const PUEBLO2 = { w: 10, h: 9 };
+const CAMINO = new Set();
+[[0, 4, 5, 6], [4, 5, 2, 6], [4, 12, 2, 3], [12, 13, 2, 7], [12, 17, 6, 7], [17, 18, 3, 7], [17, 19, 3, 4]].forEach(([x0, x1, y0, y1]) => {
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) CAMINO.add(x + "," + y);
+});
+const NOMBRES_AREA = { 1: "RUTA BIGATO", 2: "MAZMORRA BIGATO", 3: "PUEBLO MACHACA" };
 const EDIFICIOS = [
-  { tipo: "tienda", x: 2, y: 1, w: 3, h: 2, puerta: { x: 3, y: 2 } },
-  { tipo: "casa", x: 7, y: 1, w: 2, h: 2, puerta: { x: 8, y: 2 } },
-  { tipo: "centro", x: 2, y: 5, w: 2, h: 2, puerta: { x: 3, y: 6 } }
+  { area: 1, tipo: "tienda", x: 2, y: 1, w: 3, h: 2, puerta: { x: 3, y: 2 } },
+  { area: 1, tipo: "casa", x: 7, y: 1, w: 2, h: 2, puerta: { x: 8, y: 2 } },
+  { area: 1, tipo: "centro", x: 2, y: 5, w: 2, h: 2, puerta: { x: 3, y: 6 } },
+  { area: 3, tipo: "gimnasio", x: 5, y: 2, w: 4, h: 3, puerta: { x: 7, y: 4 } },
+  { area: 3, tipo: "casa", x: 2, y: 2, w: 2, h: 2, puerta: { x: 3, y: 3 } }
 ];
 const NPCS = [
-  { x: 6, y: 4, cara: "🧝", nombre: "Profe Ratón", lineas: [
+  { area: 1, x: 6, y: 4, cara: "🧝", nombre: "Profe Ratón", lineas: [
     "¡Hola! Bienvenido a PUEBLO BIGATO.",
     "En las ZONAS OSCURAS del este se esconden pokememes salvajes.",
     "Verás DÓNDE están (casillas oscuras juntas), pero NO CUÁL te saltará. ¡Sorpresa!"
   ]},
-  { x: 8, y: 6, cara: "👦", nombre: "Niño Turbo", lineas: [
+  { area: 1, x: 8, y: 6, cara: "👦", nombre: "Niño Turbo", lineas: [
     "¡Yo ya capturé uno! Primero le bajas la vida.",
     "Con HP en rojo, el Zapato Poké ⚽ atrapa 75% de las veces.",
     "Y con un Zapato Dorado 👟 de la tienda, +20% extra."
   ]},
-  { x: 5, y: 7, cara: "👵", nombre: "Abuela Katia", lineas: [
+  { area: 1, x: 5, y: 7, cara: "👵", nombre: "Abuela Katia", lineas: [
     "Escúchame, niño: en la 🏪 TIENDA se compra con monedas 💰.",
     "Ganas monedas derrotando o capturando pokememes.",
     "La 🏥 CASA ROJA es el Centro Pokememe: entra y cura a tu equipo gratis."
   ]},
-  { x: 3, y: 8, cara: "🏃", nombre: "Corredor Novato", lineas: [
+  { area: 1, x: 3, y: 8, cara: "🏃", nombre: "Corredor Novato", lineas: [
     "Cada victoria da PX y tus pokememes SUBEN DE NIVEL.",
     "Por nivel: +8 HP, +2 ATK, +2 DEF, +1 VEL.",
     "Toca a un miembro del equipo para que sea el activo: ¡tu personaje llevará su cabeza!"
+  ]},
+  { area: 3, x: 8, y: 6, cara: "👨🏾", nombre: "LÍDER MIGRA", jefe: true, lineas: [
+    "Soy MIGRA, líder del gimnasio de PUEBLO MACHACA.",
+    "Mi equipo es puro acero y patadas de gigante.",
+    "Si me ganas te doy la MEDALLA BIGATA 🏅. ¡A PELEAR!"
+  ]},
+  { area: 3, x: 1, y: 6, cara: "🧕🏽", nombre: "Doña Marta", lineas: [
+    "PUEBLO MACHACA les da la bienvenida a los valientes.",
+    "Nadie le gana a Migra: tiene un Incapie Nv. 9 y un Machete Nv. 10.",
+    "Si te falta vida, el pasto del este tiene objetos tirados."
+  ]},
+  { area: 3, x: 4, y: 8, cara: "🧒🏽", nombre: "Novato Chino", lineas: [
+    "En la MAZMORRA hay zonas oscuras con pokememes más fuertes.",
+    "Yo entré caminando y salí corriendo.",
+    "Cuando le ganes a Migra, ¡enséñame la medalla!"
   ]}
 ];
 const OBJETO_ICONO = { pocion: "🧪", caramelo: "🍬", zapato: "👟" };
@@ -489,7 +516,7 @@ function mezclar(arr) {
 }
 
 function prepararPendientes(miId) {
-  estado.pendientes = mezclar(Object.keys(MONSTRUOS).filter((id) => id !== miId));
+  estado.pendientes = mezclar(Object.keys(MONSTRUOS).filter((id) => id !== miId)).map((id) => instancia(id, 5));
 }
 
 function instancia(id, nivel = 5) {
@@ -892,6 +919,7 @@ async function intentarCaptura() {
 
 async function finalizar(ganoJugador) {
   if (estado.salvaje) return finalizarSalvaje(ganoJugador);
+  if (estado.jefatura) return finalizarJefatura(ganoJugador);
   if (ganoJugador) {
     estado.victorias++;
     if (estado.pendientes.length === 0) return coronarCampeon();
@@ -913,7 +941,7 @@ function iniciarBatalla(idJugador) {
   estado.victorias = 0;
   prepararPendientes(idJugador);
   estado.jugador = instancia(idJugador, 5);
-  prepararRival(instancia(estado.pendientes.shift(), 5));
+  prepararRival(estado.pendientes.shift());
   insertarSprite($("#jugador-sprite"), estado.jugador.id);
   $("#jugador-sprite").classList.remove("desmayado", "golpeado");
   limpiarLog();
@@ -975,15 +1003,23 @@ function pokedexCompleta() {
   return Object.keys(estado.equipo).length >= Object.keys(MONSTRUOS).length;
 }
 
-function generarZonas() {
-  const ids = mezclar(Object.keys(MONSTRUOS).filter((id) => !(id in estado.equipo)));
-  const ocupadas = new Set([estado.posJugador.x + "," + estado.posJugador.y]);
+function generarZonas(xMin = PUEBLO.w, permitidas = null, maxIds = 99, bonusNivel = 0) {
+  const libres = [];
+  for (let y = 0; y < MAPA_FILAS; y++) {
+    for (let x = xMin; x < MAPA_COLS; x++) {
+      if (x === estado.posJugador.x && y === estado.posJugador.y) continue;
+      if (permitidas && !permitidas.has(x + "," + y)) continue;
+      libres.push({ x, y });
+    }
+  }
+  const barajadas = mezclar(libres);
+  const ocupadas = new Set();
+  const ids = mezclar(Object.keys(MONSTRUOS).filter((id) => !(id in estado.equipo))).slice(0, maxIds);
   estado.zonas = ids.map((id) => {
     const tam = 2 + Math.floor(Math.random() * 3);
     let celdas = null;
-    for (let intento = 0; intento < 300 && !celdas; intento++) {
-      const ax = PUEBLO.w + Math.floor(Math.random() * (MAPA_COLS - PUEBLO.w));
-      const ay = Math.floor(Math.random() * MAPA_FILAS);
+    for (let i = 0; i < barajadas.length && !celdas; i++) {
+      const ax = barajadas[i].x, ay = barajadas[i].y;
       if (ocupadas.has(ax + "," + ay)) continue;
       const grupo = [{ x: ax, y: ay }];
       let guardia = 0;
@@ -993,25 +1029,27 @@ function generarZonas() {
         const dir = Object.values(DIRECCIONES)[Math.floor(Math.random() * 4)];
         const nx = base.x + dir[0];
         const ny = base.y + dir[1];
-        if (nx < PUEBLO.w || ny < 0 || nx >= MAPA_COLS || ny >= MAPA_FILAS) continue;
+        if (nx < xMin || ny < 0 || nx >= MAPA_COLS || ny >= MAPA_FILAS) continue;
+        if (permitidas && !permitidas.has(nx + "," + ny)) continue;
         if (ocupadas.has(nx + "," + ny) || grupo.some((c) => c.x === nx && c.y === ny)) continue;
         grupo.push({ x: nx, y: ny });
       }
       if (grupo.length >= 2) celdas = grupo;
     }
-    if (!celdas) celdas = [{ x: PUEBLO.w + Math.floor(Math.random() * (MAPA_COLS - PUEBLO.w)), y: Math.floor(Math.random() * MAPA_FILAS) }];
+    if (!celdas) return null;
     celdas.forEach((c) => ocupadas.add(c.x + "," + c.y));
-    return { id, nivel: 2 + Math.floor(Math.random() * 4), celdas };
-  });
+    return { id, nivel: 2 + Math.floor(Math.random() * 4) + bonusNivel, celdas };
+  }).filter(Boolean);
 }
 
-function generarObjetos() {
-  const tipos = ["pocion", "pocion", "caramelo", "zapato"];
+function generarObjetos(xMin = PUEBLO.w, permitidas = null, cantidad = 4) {
+  const tipos = ["pocion", "pocion", "caramelo", "zapato", "caramelo", "pocion"].slice(0, cantidad);
   estado.objetos = tipos.map((tipo) => {
-    for (let i = 0; i < 200; i++) {
-      const x = PUEBLO.w + Math.floor(Math.random() * (MAPA_COLS - PUEBLO.w));
+    for (let i = 0; i < 300; i++) {
+      const x = xMin + Math.floor(Math.random() * (MAPA_COLS - xMin));
       const y = Math.floor(Math.random() * MAPA_FILAS);
       if (estado.posJugador.x === x && estado.posJugador.y === y) continue;
+      if (permitidas && !permitidas.has(x + "," + y)) continue;
       if (estado.zonas.some((z) => z.celdas.some((c) => c.x === x && c.y === y))) continue;
       if (estado.objetos.some((o) => o.x === x && o.y === y)) continue;
       return { x, y, tipo };
@@ -1024,6 +1062,12 @@ function pintarMochila() {
   const cont = $("#mochila");
   if (!cont) return;
   cont.innerHTML = "";
+  if (estado.medallaMigra) {
+    const med = document.createElement("span");
+    med.className = "monedas";
+    med.textContent = "🏅 Medalla Bigata";
+    cont.appendChild(med);
+  }
   const mon = document.createElement("span");
   mon.className = "monedas";
   mon.textContent = `💰 ${estado.monedas}`;
@@ -1072,6 +1116,75 @@ function cerrarTienda() {
   $("#tienda").classList.remove("abierta");
 }
 
+function cambiarArea(nueva, entrada) {
+  estado.guardado[estado.area] = { zonas: estado.zonas, objetos: estado.objetos };
+  estado.area = nueva;
+  estado.posJugador = { ...entrada };
+  const g = estado.guardado[nueva];
+  if (g) {
+    estado.zonas = g.zonas.filter((z) => !(z.id in estado.equipo));
+    estado.objetos = g.objetos;
+  } else if (nueva === 2) {
+    generarZonas(0, CAMINO, 3, 2);
+    generarObjetos(0, CAMINO, 2);
+  } else {
+    generarZonas();
+    generarObjetos();
+  }
+  cerrarTienda();
+  pintarMapa();
+  $("#mapa-mensaje").textContent = `🚶 Llegaste a ${NOMBRES_AREA[nueva]}.` + (nueva === 2
+    ? " Camina por el sendero… ¡algo se mueve en la oscuridad!"
+    : nueva === 3 ? " El GIMNASIO 🏟️ está aquí. Su líder: MIGRA." : " ¡De vuelta a casa!");
+}
+
+function retarGimnasio() {
+  estado.jefatura = true;
+  estado.jugador = estado.equipo[estado.activo];
+  estado.jugador.venenoTurnos = 0;
+  estado.jugador.cooldownEspecial = 0;
+  estado.jugador.ataqueMod = 1;
+  estado.jugador.defensaMod = 1;
+  prepararRival(instancia("incapie", 9));
+  estado.pendientes = [instancia("machete", 10)];
+  estado.turnoBloqueado = false;
+  limpiarLog();
+  actualizarUI();
+  mostrarPantalla("batalla");
+  log("🏟️ ¡El LÍDER MIGRA despliega su equipo!", "destacado");
+  log("¡Es un Incapie de gimnasio (Nv. 9)!");
+  pintarMenu();
+}
+
+async function finalizarJefatura(ganoJugador) {
+  if (ganoJugador) {
+    if (estado.pendientes.length) {
+      const proximo = estado.pendientes.shift();
+      log(`MIGRA: "¡Vamos, ${proximo.nombre}!"`);
+      await sleep(800);
+      prepararRival(proximo);
+      estado.jugador.venenoTurnos = 0;
+      estado.jugador.cooldownEspecial = 0;
+      estado.jugador.ataqueMod = 1;
+      estado.jugador.defensaMod = 1;
+      actualizarUI();
+      pintarMenu();
+      return;
+    }
+    log("🏅 ¡VENCISTE AL LÍDER MIGRA!", "destacado");
+    vibrar([100, 60, 100, 60, 300]);
+    estado.medallaMigra = true;
+    estado.monedas += 200;
+    await sleep(1000);
+    salirAlMapa("🏅 ¡MEDALLA BIGATA conseguida! Migra te paga 200 💰. ¡Ya eres alguien en PUEBLO MACHACA!");
+    return;
+  }
+  log(`MIGRA: "Vuelve cuando entrenes más, chama."`);
+  await sleep(900);
+  curarEquipo();
+  salirAlMapa("Migra te mandó a entrenar… ¡las zonas oscuras te esperan!");
+}
+
 function quitarZona() {
   estado.zonas = estado.zonas.filter((z) => z !== estado.zonaActiva);
   estado.zonaActiva = null;
@@ -1116,19 +1229,23 @@ function pintarMapa() {
     for (let x = 0; x < MAPA_COLS; x++) {
       const c = document.createElement("div");
       c.className = "casilla";
-      const ed = EDIFICIOS.find((e) => x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
-      if (ed) {
-        c.classList.add("edificio", "edificio-" + ed.tipo);
-        if (ed.puerta.x === x && ed.puerta.y === y) {
-          c.classList.add("puerta");
-          c.textContent = ed.tipo === "tienda" ? "🏪" : ed.tipo === "centro" ? "🏥" : "🏠";
+      if (estado.area === 2) {
+        c.classList.add(CAMINO.has(x + "," + y) ? "camino" : "roca");
+      } else {
+        const ed = EDIFICIOS.find((e) => e.area === estado.area && x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
+        if (ed) {
+          c.classList.add("edificio", "edificio-" + ed.tipo);
+          if (ed.puerta.x === x && ed.puerta.y === y) {
+            c.classList.add("puerta");
+            c.textContent = ed.tipo === "tienda" ? "🏪" : ed.tipo === "centro" ? "🏥" : ed.tipo === "gimnasio" ? "🏟️" : "🏠";
+          }
+        } else if (x < (estado.area === 3 ? PUEBLO2.w : PUEBLO.w) && y < PUEBLO.h) {
+          c.classList.add("pueblo");
         }
-      } else if (x < PUEBLO.w && y < PUEBLO.h) {
-        c.classList.add("pueblo");
       }
-      const npc = NPCS.find((n) => n.x === x && n.y === y);
+      const npc = NPCS.find((n) => n.area === estado.area && n.x === x && n.y === y);
       if (npc) {
-        c.classList.add("npc");
+        c.classList.add("npc" + (npc.jefe ? " jefe" : ""));
         c.textContent = npc.cara;
       }
       const obj = estado.objetos.find((o) => o.x === x && o.y === y);
@@ -1147,20 +1264,42 @@ function pintarMapa() {
 }
 
 function mover(dx, dy) {
-  if (!$("#pantalla-mapa").classList.contains("activa") || estado.salvaje) return;
+  if (!$("#pantalla-mapa").classList.contains("activa") || estado.salvaje || estado.jefatura) return;
   cerrarTienda();
+  if (estado.posJugador.x === MAPA_COLS - 1 && dx === 1) {
+    if (estado.area === 1) cambiarArea(2, { x: 0, y: 5 });
+    else if (estado.area === 2) cambiarArea(3, { x: 0, y: 3 });
+    return;
+  }
+  if (estado.posJugador.x === 0 && dx === -1) {
+    if (estado.area === 2) cambiarArea(1, { x: MAPA_COLS - 1, y: Math.min(MAPA_FILAS - 1, Math.max(0, estado.posJugador.y)) });
+    else if (estado.area === 3) cambiarArea(2, { x: MAPA_COLS - 1, y: 3 });
+    return;
+  }
   const nx = Math.min(MAPA_COLS - 1, Math.max(0, estado.posJugador.x + dx));
   const ny = Math.min(MAPA_FILAS - 1, Math.max(0, estado.posJugador.y + dy));
   if (nx === estado.posJugador.x && ny === estado.posJugador.y) return;
-  const npc = NPCS.find((n) => n.x === nx && n.y === ny);
+  if (estado.area === 2 && !CAMINO.has(nx + "," + ny)) {
+    $("#mapa-mensaje").textContent = "🪨 Pared de roca. Sigue el sendero de la mazmorra.";
+    return;
+  }
+  const npc = NPCS.find((n) => n.area === estado.area && n.x === nx && n.y === ny);
   if (npc) {
+    if (npc.jefe) {
+      if (estado.medallaMigra) {
+        $("#mapa-mensaje").textContent = `${npc.cara} MIGRA: "Ya tienes la medalla. ¡Sigue cazando, campeón!"`;
+      } else {
+        retarGimnasio();
+      }
+      return;
+    }
     const i = (estado.npcLinea[npc.nombre] || 0) % npc.lineas.length;
     estado.npcLinea[npc.nombre] = (estado.npcLinea[npc.nombre] || 0) + 1;
     $("#mapa-mensaje").textContent = `${npc.cara} ${npc.nombre}: "${npc.lineas[i]}"`;
     vibrar(15);
     return;
   }
-  const ed = EDIFICIOS.find((e) => nx >= e.x && nx < e.x + e.w && ny >= e.y && ny < e.y + e.h);
+  const ed = EDIFICIOS.find((e) => e.area === estado.area && nx >= e.x && nx < e.x + e.w && ny >= e.y && ny < e.y + e.h);
   if (ed && !(ed.puerta.x === nx && ed.puerta.y === ny)) {
     $("#mapa-mensaje").textContent = "🚪 Eso es una pared, tío. Usa la puerta.";
     return;
@@ -1198,6 +1337,7 @@ function mover(dx, dy) {
 
 function encontrarSalvaje(zona) {
   estado.salvaje = true;
+  estado.jefatura = false;
   estado.zonaActiva = zona;
   estado.jugador = estado.equipo[estado.activo];
   estado.jugador.venenoTurnos = 0;
@@ -1217,6 +1357,7 @@ function encontrarSalvaje(zona) {
 
 function salirAlMapa(mensaje) {
   estado.salvaje = false;
+  estado.jefatura = false;
   estado.zonaActiva = null;
   estado.turnoBloqueado = false;
   limpiarAnimaciones();
@@ -1230,6 +1371,10 @@ function entrarMapa() {
     estado.activo = Object.keys(estado.equipo)[0];
   }
   if (!estado.activo) return;
+  estado.area = 1;
+  estado.posJugador = { x: 1, y: 3 };
+  estado.guardado = {};
+  estado.jefatura = false;
   curarEquipo();
   generarZonas();
   generarObjetos();

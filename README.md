@@ -76,6 +76,18 @@ Pulsa **🗺️ EXPLORAR EL MAPA** en el título para jugar el modo de exploraci
 
 Subir de nivel importa: un Pigeon Nv. 5 tiene 147 HP; a Nv. 14 ya llega con 219 HP y mucho más ataque.
 
+## Mazmorra Bigato 🪨 y Pueblo Machaca 🏟️
+
+Camina hasta el **borde derecho** del mapa y lo cruzarás al siguiente área (también puedes volver pisando el borde izquierdo):
+
+1. **MAZMORRA BIGATO**: un sendero **lineal con curvas** por una pared de roca 🪨. Solo puedes pisar el camino de tierra; la roca bloquea el paso, así que no hay atajos.
+2. Dentro de la mazmorra hay **3 zonas oscuras** 🌑 con pokememes de **Nv. 4–7** (más fuertes que en la ruta) y **2 objetos** escondidos.
+3. Al otro lado queda **PUEBLO MACHACA**, con casas nuevas (Doña Marta y el Novato Chino te ponen en contexto) y el **GIMNASIO** 🏟️ de color morado.
+4. Choca contra **LÍDER MIGRA** 👨🏾 (puedes hablarle, pero si quieres la medalla tienes que pelear): batalla de gimnasio contra **2 pokememes seguidos** — Incapie Nv. 9 y Machete Oxidado Nv. 10 — sin opción de captura.
+5. Si le ganas: 🏅 **MEDALLA BIGATA** + **200 💰**, y la medalla se queda luciendo en tu mochila para siempre.
+6. Si pierdes, Migra te cura el equipo y te manda a entrenar a las zonas oscuras (puedes reintentar cuando quieras).
+7. Con la medalla en el bolsillo, Migra ya no da revancha: "¡Sigue cazando, campeón!".
+
 ## Estructura
 
 ```
