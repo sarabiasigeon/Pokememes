@@ -279,6 +279,11 @@ const CAMINO = new Set();
 [[0, 4, 5, 6], [4, 5, 2, 6], [4, 12, 2, 3], [12, 13, 2, 7], [12, 17, 6, 7], [17, 18, 3, 7], [17, 19, 3, 4]].forEach(([x0, x1, y0, y1]) => {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) CAMINO.add(x + "," + y);
 });
+
+const PRADO = new Set();
+[[14, 19, 0, 9], [13, 19, 2, 7]].forEach(([x0, x1, y0, y1]) => {
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) PRADO.add(x + "," + y);
+});
 const NOMBRES_AREA = { 1: "RUTA BIGATO", 2: "MAZMORRA BIGATO", 3: "PUEBLO MACHACA" };
 const EDIFICIOS = [
   { area: 1, tipo: "tienda", x: 2, y: 1, w: 3, h: 2, puerta: { x: 3, y: 2 } },
@@ -290,7 +295,7 @@ const EDIFICIOS = [
 const NPCS = [
   { area: 1, x: 6, y: 4, cara: "🧝", nombre: "Profe Ratón", pixel: { pelo: "#c8c8c8", piel: "#e8b98a", camisa: "#f0ede4", pantalon: "#6b7280" }, lineas: [
     "¡Hola! Bienvenido a PUEBLO BIGATO.",
-    "En las ZONAS OSCURAS del este se esconden pokememes salvajes.",
+    "En el PRADO ALTO del este se esconden pokememes salvajes: todos los arbustos estan juntos en una sola mancha de hierba alta.",
     "Verás DÓNDE están (casillas oscuras juntas), pero NO CUÁL te saltará. ¡Sorpresa!"
   ]},
   { area: 1, x: 8, y: 6, cara: "👦", nombre: "Niño Turbo", pixel: { pelo: "#3d2b1f", piel: "#e8b98a", camisa: "#e5484d", pantalon: "#3b4a63" }, lineas: [
@@ -763,6 +768,43 @@ const PIX_HIERBA_B = [
 "GGGGGGGGGGGGGGGG"
 ];
 
+const PIX_HIERBA_ALTA_A = [
+"GGGGGGGGGGGGGGGG",
+"GGgGGGGGGGgGGGGG",
+"GGggGGGGGGggGGGG",
+"GGGgGGGGGGGgGGGG",
+"GGGGGGGGGGGGgGGG",
+"GGGGGGgGGGGGGGGG",
+"GGGGGGggGGGGGGGG",
+"GGGGGGGgGGGGGgGG",
+"GGGGGGGGGGGGGggG",
+"GGgGGGGGGGGGGGgG",
+"GGggGGGGGgGGGGGG",
+"GGGgGGGGGggGGGGG",
+"GGGGGGGGGGGgGGGG",
+"GGGGGGgGGGGGgGGG",
+"GGGGGGggGGGGGGGG",
+"GGGGGGGgGGGGGGGG"
+];
+const PIX_HIERBA_ALTA_B = [
+"GGGGGGGGGGGGGGGG",
+"GGGGGgGGGGGgGGGG",
+"GGGGGggGGGGggGGG",
+"GGGGGGgGGGGGgGGG",
+"GGgGGGGGGGGGGGGG",
+"GGggGGGGGGGGgGGG",
+"GGGGGGGGGGGGggGG",
+"GGGGGGGgGGGGGgGG",
+"GGGGGGGggGGGGGGG",
+"GGGGGGGGGGgGGGGG",
+"GGGGgGGGGGgGGGGG",
+"GGGGggGGGGGGGGGG",
+"GGgGGGgGGGGGGGGG",
+"GGGgGGggGGGGGgGG",
+"GGGGGGGgGGGGGggG",
+"GGGGGGGGGGGGGGgG"
+];
+
 const PIX_TIERRA = [
 "LLLLLLLLLLLLLLLL",
 "TTTTTTTTTTTTTTTT",
@@ -993,6 +1035,10 @@ function fondoCasilla(x, y) {
     return fondoPixel("muro-" + ed.tipo + (liso ? "-v" : ""), liso ? PIX_MURO_VENTANA : MURO_TILES[ed.tipo], PIX_PALETAS["muro" + ed.tipo.charAt(0).toUpperCase() + ed.tipo.slice(1)]);
   }
   if (x < (estado.area === 3 ? PUEBLO2.w : PUEBLO.w) && y < PUEBLO.h) return fondoPixel("piso" + variante, PIX_PISO, PIX_PALETAS.piso[variante]);
+  if (PRADO.has(x + "," + y)) {
+    if ((x * 5 + y * 3) % 7 === 3) return fondoPixel("pradoflor" + variante, PIX_HIERBA_FLOR, PIX_PALETAS.hierba[variante]);
+    return fondoPixel("prado" + variante, variante === 0 ? PIX_HIERBA_ALTA_A : PIX_HIERBA_ALTA_B, PIX_PALETAS.hierba[variante]);
+  }
   if ((x * 5 + y * 3) % 7 === 3) return fondoPixel("hierbaflor" + variante, PIX_HIERBA_FLOR, PIX_PALETAS.hierba[variante]);
   return fondoPixel("hierba" + variante, variante === 0 ? PIX_HIERBA_A : PIX_HIERBA_B, PIX_PALETAS.hierba[variante]);
 }
@@ -1574,7 +1620,7 @@ function cambiarArea(nueva, entrada) {
     generarZonas(0, CAMINO, 3, 2);
     generarObjetos(0, CAMINO, 2);
   } else {
-    generarZonas();
+    generarZonas(13, PRADO);
     generarObjetos();
   }
   cerrarTienda();
@@ -1716,7 +1762,8 @@ function pintarMapa() {
         if (estado.area !== 2 && !enEd && !enPiso) {
           const frente = document.createElement("div");
           frente.className = "hierba-frente";
-          frente.style.backgroundImage = fondoPixel("hierbaFrente" + varianteCasilla, varianteCasilla === 0 ? PIX_HIERBA_A : PIX_HIERBA_B, PIX_PALETAS.hierba[varianteCasilla]);
+          const enPrado = PRADO.has(x + "," + y);
+          frente.style.backgroundImage = fondoPixel((enPrado ? "pradoFrente" : "hierbaFrente") + varianteCasilla, enPrado ? (varianteCasilla === 0 ? PIX_HIERBA_ALTA_A : PIX_HIERBA_ALTA_B) : (varianteCasilla === 0 ? PIX_HIERBA_A : PIX_HIERBA_B), PIX_PALETAS.hierba[varianteCasilla]);
           c.appendChild(frente);
         }
       }
@@ -1851,14 +1898,14 @@ function entrarMapa() {
   estado.guardado = {};
   estado.jefatura = false;
   curarEquipo();
-  generarZonas();
+  generarZonas(13, PRADO);
   generarObjetos();
   mostrarPantalla("mapa");
   cerrarTienda();
   pintarMapa();
   $("#mapa-mensaje").textContent = pokedexCompleta()
     ? "🏆 ¡POKÉDEX COMPLETA! Los 8 pokememes son tuyos (sigue peleando por PX si quieres)."
-    : `🏛️ PUEBLO BIGATO (arriba-izquierda): tienda 🏪, centro 🏥 y NPCs. Al este hay ${estado.zonas.length} ZONAS OSCURAS 🌑 y objetos sueltos. ¡A explorar!`;
+    : `🏛️ PUEBLO BIGATO (arriba-izquierda): tienda 🏪, centro 🏥 y NPCs. Al este esta el PRADO ALTO 🌿 (todos los arbustos juntos) con ${estado.zonas.length} ZONAS OSCURAS 🌑 y objetos sueltos. ¡A explorar!`;
 }
 
 $("#btn-jugar").addEventListener("click", () => {

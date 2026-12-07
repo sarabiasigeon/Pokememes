@@ -71,7 +71,7 @@ Pulsa **🗺️ EXPLORAR EL MAPA** en el título para jugar el modo de exploraci
    - 🏠 **Casa de Doña Yema**: consejos de abuela.
    - **4 NPCs** (Profe Ratón, Niño Turbo, Abuela Katia, Corredor Novato): chócalos para que te expliquen cómo funciona todo.
 3. Muévete con el **D-pad táctil** (en móvil) o con **WASD / flechas** del teclado.
-4. Los otros 7 pokememes se esconden en **ZONAS OSCURAS** 🌑 al este: grupos de casillas más oscuras y pegadas entre sí. Sabes **DÓNDE** hay un pokememe, pero **NO CUÁL** te saltará hasta que pisas la zona (Nv. 2–5).
+4. Los otros 8 pokememes se esconden en el **PRADO ALTO** 🌿: toda la maleza está junta en una sola mancha de hierba alta al este del pueblo (y otro prado igual al este de Pueblo Machaca). Dentro del prado, las **ZONAS OSCURAS** 🌑 te dicen **DÓNDE** hay un pokememe, pero **NO CUÁL** te saltará hasta que pisas la zona (Nv. 2–5).
 5. **Objetos sueltos** 🧪👟🍬 brillan por las rutas: písalos para guardarlos en la mochila (úsala desde la barra del mapa).
 6. Ganas **monedas** 💰 por derrotar (10 + nivel×4) o capturar (+15) pokememes.
 7. En las batallas silvestres aparece el botón **⚽ CAPTURAR**: lanza el Zapato Poké con estas probabilidades según el HP del rival:
