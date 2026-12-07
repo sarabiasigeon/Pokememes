@@ -126,6 +126,7 @@ h1.logo span { color: var(--rojo); text-shadow: 3px 3px 0 #fff; }
 .tipo-agua { background: var(--azul-agua); }
 .tipo-normal { background: #8a8f98; }
 .tipo-fantasma { background: #6d3fc4; }
+.tipo-siniestro { background: #3a2a52; }
 .descripcion-m { font-size: .74rem; color: #666; line-height: 1.35; min-height: 52px; padding-bottom: 4px; }
 .stats-m { border-top: 2px dashed #ccc; padding: 8px 0; text-align: left; }
 .stats-m p { font-size: .7rem; margin: 3px 0; display: flex; justify-content: space-between; color: #444; }
@@ -253,6 +254,7 @@ h1.logo span { color: var(--rojo); text-shadow: 3px 3px 0 #fff; }
 .atk-fantasma { background: linear-gradient(180deg, #9b6ff0, #6d3fc4); }
 .atk-electrico { background: linear-gradient(180deg, #ffd34e, #d9a406); color: #222; text-shadow: none; }
 .atk-veneno { background: linear-gradient(180deg, #9b59b6, #6c3483); }
+.atk-siniestro { background: linear-gradient(180deg, #7a3fa0, #3a2a52); }
 .atk-lucha { background: linear-gradient(180deg, #f0932b, #c0392b); }
 .atk-secreto { background: linear-gradient(135deg, #333 0 40%, var(--rojo) 40% 60%, #333 60% 100%); }
 

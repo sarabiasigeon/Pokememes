@@ -4,7 +4,7 @@
 
 🔊 **Sonidos chiptune sin archivos**: todo el audio se genera en vivo con Web Audio API — pasos, hablar con NPCs, puertas de casas, ataques, golpes y críticos, curación, veneno, Zapato Poké, captura, subida de nivel, monedas, tienda, cambios de área, victoria, derrota y la fanfarria de la medalla. Botón 🔊/🔇 para silenciar (se recuerda tu preferencia).
 
-🕹️ **TODO en pixel art estilo GBA (gens 3-5)**: tiles de 16×16 píxeles con detalles de los clásicos — hierba con mechones y flores, techos con brillo y sombra, muros con ventanas, toldo a rayas en la tienda, letrero con cruz en el centro, puertas con marco y escalón. Tu entrenador es un sprite estilo GBA con gorra, mochila y **animación de caminar en 4 direcciones** (y la cabeza de tu pokememe activo, como siempre). Al pisar la hierba, los mechones tapan tus pies. Los **8 pokememes son sprites de pixel art puro**: cada diseño original se muestreó a una rejilla de 48×48 píxeles con paleta limpia de 24 colores y se dibuja píxel a píxel sin difuminado, con escala entera — la misma criatura de siempre, con look GBA. En batalla hay plataformas de hierba bajo los pokememes y las barras de PS cambian de verde a amarillo y rojo. El movimiento es por casillas (cuadrícula 20×10).
+🕹️ **TODO en pixel art estilo GBA (gens 3-5)**: tiles de 16×16 píxeles con detalles de los clásicos — hierba con mechones y flores, techos con brillo y sombra, muros con ventanas, toldo a rayas en la tienda, letrero con cruz en el centro, puertas con marco y escalón. Tu entrenador es un sprite estilo GBA con gorra, mochila y **animación de caminar en 4 direcciones** (y la cabeza de tu pokememe activo, como siempre). Al pisar la hierba, los mechones tapan tus pies. Los **9 pokememes son sprites de pixel art puro**: cada diseño original se muestreó a una rejilla de 48×48 píxeles con paleta limpia de 24 colores y se dibuja píxel a píxel sin difuminado, con escala entera — la misma criatura de siempre, con look GBA. En batalla hay plataformas de hierba bajo los pokememes y las barras de PS cambian de verde a amarillo y rojo. El movimiento es por casillas (cuadrícula 20×10).
 
 Juego de batalla por turnos estilo Pokémon, 100% navegador (cero dependencias, cero build).
 Elige entre tres monstruos legendarios y pelea contra el resto:
@@ -21,28 +21,31 @@ Elige entre tres monstruos legendarios y pelea contra el resto:
 | **Jelly Fit** | Agua | Una nube cuajada con dos patitas, no se le ve el cuerpo. Ataques: Gotines Cuajados, Bofetón Húmedo, Recarga de Nube y el especial ⭐ **TSUNAMI DE JELLY**. |
 | **Masca Huevos** | Normal | Un huevo ovalado con marcas de mordida. Ataques: Mordisco Tímido, Cascarazo, Yema Ardiente y el especial ⭐ **MASCADA REGENERADORA** (se mete en una boca, se hace mascar y recupera 46 PS). |
 | **Fantacaldo** | Fantasma | Caldo de pollo vivo con la cara en la pata. Ataques: Pozolera Fantasmal, Mordisco del Ancestro, Recalentadito y el especial ⭐ **SOPA DEL MÁS ALLÁ**. |
+| **Valla Dolid** | Siniestro | Duende lector de mangas, chiquito y flacucho, con lentes redondos y su tomo 43 siempre en la mano. Ataques: Golpe de Tomo, Leer en Silencio y el especial ⭐ **SPOILER FINAL**. |
 
 ## Tabla de tipos (oficial de Pokémon, Gen VI+)
 
 Superficaz ×2 en verde, poco eficaz ×0.5 en gris, **IMMUNE ×0** en rojo:
 
-| Ataque ▼ / Defensa ▶ | Normal | Agua | Planta | Volador | Veneno | Lucha | Fantasma | Metal |
-|---|---|---|---|---|---|---|---|---|
-| **Normal** | | | | | | | **×0** | ×0.5 |
-| **Fuego** | | | ×2 | | | | | ×0.5 |
-| **Agua** | | ×0.5 | ×0.5 | | | | | ×0.5 |
-| **Planta** | | ×2 | ×0.5 | ×0.5 | ×0.5 | | | ×0.5 |
-| **Volador** | | | ×2 | | | ×2 | | ×0.5 |
-| **Veneno** | | | ×2 | | ×0.5 | | | **×0** |
-| **Lucha** | ×2 | | | ×0.5 | ×0.5 | | **×0** | ×2 |
-| **Fantasma** | **×0** | | | | | | ×2 | |
-| **Metal** | | ×0.5 | | | | | | ×0.5 |
+| Ataque ▼ / Defensa ▶ | Normal | Agua | Planta | Volador | Veneno | Lucha | Fantasma | Metal | Siniestro |
+|---|---|---|---|---|---|---|---|---|---|
+| **Normal** | | | | | | | **×0** | ×0.5 | |
+| **Fuego** | | | ×2 | | | | | ×0.5 | |
+| **Agua** | | ×0.5 | ×0.5 | | | | | ×0.5 | |
+| **Planta** | | ×2 | ×0.5 | ×0.5 | ×0.5 | | | ×0.5 | |
+| **Volador** | | | ×2 | | | ×2 | | ×0.5 | |
+| **Veneno** | | | ×2 | | ×0.5 | | | **×0** | |
+| **Lucha** | ×2 | | | ×0.5 | ×0.5 | | **×0** | ×2 | ×2 |
+| **Fantasma** | **×0** | | | | | | ×2 | | |
+| **Metal** | | ×0.5 | | | | | | ×0.5 | |
+| **Siniestro** | | | | | | ×0.5 | ×2 | | ×0.5 |
 
 Datos curiosos del roster:
 - **Pigeon** (Volador) pica fuerte a Nopal 🌵 y a Incapie 🦶.
 - **Masca Huevos** 🥚 no toca a **Fantacaldo** 🍜: el fantasma viene y se va. Su único daño posible es a los demás tipos.
 - **Banana Negra** 🌑 no puede pudrir metales (**×0** contra el Machete).
 - **Incapie** 🦶 traqué al Machete (Lucha ×2 vs Metal) pero no puede con Fantacaldo.
+- **Valla Dolid** ya leyó tu derrota: sus lentes ven el futuro, pega fuerte a Fantacaldo (Siniestro ×2 vs Fantasma) pero Incapie lo trae de brutos (Lucha ×2 vs Siniestro).
 - El agua ya no oxida nada aquí: la tabla oficial marca Agua ×0.5 vs Metal.
 
 Ataque superficaz = daño ×2. Ataque chafa = daño ×0.5.
