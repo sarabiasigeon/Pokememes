@@ -437,6 +437,8 @@ const estado = {
   zonaActiva: null,
   salvaje: false,
   posJugador: { x: 1, y: 3 },
+  dir: "abajo",
+  paso: 0,
   modoSeleccion: "cadena",
   monedas: 60,
   bonusCaptura: 0,
@@ -639,48 +641,520 @@ function insertarSprite(el, id) {
   el.dataset.id = id;
   pintarPixel(el, "monstruo:" + id, SPRITES[id], 24);
 }
-function insertarJugadorPixel(el, id) {
-  el.dataset.id = "jugador:" + id;
-  pintarPixel(el, "jugador:" + id, spriteJugador(id), 26);
+const JUGADORES = {
+  abajo: [[
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"...WWWWWW...",
+"...SSSSSS...",
+"..CCCCCCCC..",
+".CCCCCCCCCC.",
+".WCCCCCCCCW.",
+".CCCCCCCCCC.",
+"..BCCCCCCB..",
+"..CCCCCCCC..",
+"..PPPPPPPP..",
+"...PP..PP...",
+"...PP..PP...",
+"..KKK..KKK..",
+"..KKK..KKK.."
+], [
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"...WWWWWW...",
+"...SSSSSS...",
+"..CCCCCCCC..",
+".CCCCCCCCCC.",
+".WCCCCCCCCW.",
+".CCCCCCCCCC.",
+"..BCCCCCCB..",
+"..CCCCCCCC..",
+"..PPPPPPPP..",
+"...PP..PP...",
+"..PPP..PP...",
+".KKK...KKK..",
+"............"
+], [
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"...WWWWWW...",
+"...SSSSSS...",
+"..CCCCCCCC..",
+".CCCCCCCCCC.",
+".WCCCCCCCCW.",
+".CCCCCCCCCC.",
+"..BCCCCCCB..",
+"..CCCCCCCC..",
+"..PPPPPPPP..",
+"...PP..PP...",
+"...PP..PPP..",
+"..KKK...KKK.",
+"............"
+]],
+  arriba: [[
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"..CCCCCCCC..",
+".CCCCCCCCCC.",
+".CCCCCCCCCC.",
+".CCCCCCCCCC.",
+"..BCCCCCCB..",
+"..CCCCCCCC..",
+"..PPPPPPPP..",
+"...PP..PP...",
+"...PP..PP...",
+"..KKK..KKK..",
+"..KKK..KKK.."
+], [
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"..CCCCCCCC..",
+".CCCCCCCCCC.",
+".CCCCCCCCCC.",
+".CCCCCCCCCC.",
+"..BCCCCCCB..",
+"..CCCCCCCC..",
+"..PPPPPPPP..",
+"...PP..PP...",
+"..PPP..PP...",
+".KKK...KKK..",
+"............"
+], [
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"..CCCCCCCC..",
+".CCCCCCCCCC.",
+".CCCCCCCCCC.",
+".CCCCCCCCCC.",
+"..BCCCCCCB..",
+"..CCCCCCCC..",
+"..PPPPPPPP..",
+"...PP..PP...",
+"...PP..PPP..",
+"..KKK...KKK.",
+"............"
+]],
+  der: [[
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"...SSSSSS...",
+"....SSSS....",
+"...CCCCCC...",
+"..CCCCCCCC..",
+"..CCCCCCCCC.",
+"..BCCCCCCC..",
+"..BCCCCCC...",
+"..CCCCCCCC..",
+"...PPPPPP...",
+"...PP.PP....",
+"...PP.PP....",
+"..KKK.KKK...",
+"............"
+], [
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"...SSSSSS...",
+"....SSSS....",
+"...CCCCCC...",
+"..CCCCCCCC..",
+"..CCCCCCCCC.",
+"..BCCCCCCC..",
+"..BCCCCCC...",
+"..CCCCCCCC..",
+"..PPPPPPP...",
+"..PP...PP...",
+".KKK....PP..",
+"........KKK.",
+"............"
+], [
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"...SSSSSS...",
+"....SSSS....",
+"...CCCCCC...",
+"..CCCCCCCC..",
+"..CCCCCCCCC.",
+"..BCCCCCCC..",
+"..BCCCCCC...",
+"..CCCCCCCC..",
+"...PPPPPP...",
+"...PP.PP....",
+"...KKK.KK...",
+".......KKK..",
+"............"
+]],
+  izq: [[
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"...SSSSSS...",
+"....SSSS....",
+"...CCCCCC...",
+"..CCCCCCCC..",
+".CCCCCCCCC..",
+"..CCCCCCCB..",
+"...CCCCCCB..",
+"..CCCCCCCC..",
+"...PPPPPP...",
+"....PP.PP...",
+"....PP.PP...",
+"...KKK.KKK..",
+"............"
+], [
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"...SSSSSS...",
+"....SSSS....",
+"...CCCCCC...",
+"..CCCCCCCC..",
+".CCCCCCCCC..",
+"..CCCCCCCB..",
+"...CCCCCCB..",
+"..CCCCCCCC..",
+"...PPPPPPP..",
+"...PP...PP..",
+"..PP....KKK.",
+".KKK........",
+"............"
+], [
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"...SSSSSS...",
+"....SSSS....",
+"...CCCCCC...",
+"..CCCCCCCC..",
+".CCCCCCCCC..",
+"..CCCCCCCB..",
+"...CCCCCCB..",
+"..CCCCCCCC..",
+"...PPPPPP...",
+"....PP.PP...",
+"...KK.KKK...",
+"..KKK.......",
+"............"
+]]
+};
+
+function spriteJugadorPixel(id, dir, frame) {
+  const filas = JUGADORES[dir][frame];
+  const interior = SPRITES[id].replace(/<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+  const p = paletaJugador();
+  let cuerpo = "";
+  filas.forEach((fila, y) => {
+    for (let x = 0; x < fila.length; x++) {
+      const col = p[fila[x]];
+      if (col) cuerpo += `<rect x="${x * 4}" y="${y * 4}" width="4" height="4" fill="${col}"/>`;
+    }
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 64" shape-rendering="crispEdges"><g transform="translate(7 0) scale(0.34)">${interior}</g>${cuerpo}</svg>`;
+}
+function insertarJugadorPixel(el, id, dir = "abajo", frame = 0) {
+  el.dataset.id = "jugador:" + id + ":" + dir + ":" + frame;
+  pintarPixel(el, "jugador:" + id + ":" + dir + ":" + frame, spriteJugadorPixel(id, dir, frame), 26);
 }
 
-const PIX_HIERBA = ["GGgGGGGG", "gGGGGGgG", "GGGGGGGG", "GGGgGGGG", "GGGGGGgG", "gGGGGGGG", "GGGGgGGG", "GGGGGGGg"];
-const PIX_TIERRA = ["TTTTTTTT", "TtTTTTtT", "TTTTTTTT", "TTTtTTTT", "TTTTTTtT", "TtTTTTTT", "TTTTtTTT", "TTTTTTTT"];
-const PIX_ROCA = ["RRRRRRRR", "RRrRRRRR", "RrrRRrrR", "RRRRRrrR", "RRrRRRRR", "RRRRRRrR", "RrRRRrRR", "RRRRRRRR"];
-const PIX_PISO = ["PPPPPPPP", "PPpPPPPP", "PPPPPPPP", "PPPPPPpP", "PPPPPPPP", "PpPPPPPP", "PPPPPPPP", "PPPPpPPP"];
-const PIX_MURO = ["MMMMMMMM", "MMmMMmMM", "MMMMMMMM", "MDMDMDMD", "MMMMMMMM", "MMmMMmMM", "MMMMMMMM", "MDMDMDMD"];
-const PIX_TECHO = ["TTTTTTTT", "TtTTtTTt", "TTTTTTTT", "DTDTDTDT", "TTTTTTTT", "TtTTtTTt", "TTTTTTTT", "DTDTDTDT"];
-const PIX_PUERTA = ["DDDDDDDD", "DHHHHHHD", "DHHHHHHD", "DHHHHHHD", "DHHKKHHD", "DHHHHHHD", "DHHHHHHD", "DDDDDDDD"];
-const PIX_PERSONA = ["..HHHH..", ".HHHHHH.", ".SSSSSS.", ".SKSSKS.", "..SSSS..", ".CCCCCC.", "SCCCCCCS", "SCCCCCCS", ".CCCCCC.", "..PPPP..", "..PP.PP.", ".BB..BB."];
+const PIX_HIERBA = [
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGGGGGGGGGG",
+"GGgGGGGGGGGGGGGG",
+"GGggGGGGGGGGGGGG",
+"GGGgGGGGGGGgGGGG",
+"GGGGGGGGGGGgGGGG",
+"GGGGGGGGGGGgGGGG",
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGgGGGGGGGG",
+"GGGGGGGgGGGGGGGG",
+"GGGGGGGgGGGGgGGG",
+"GGGGGGGGGGGGgGGG",
+"GGgGGGGGGGGGGGGG",
+"GGggGGGGGGGGGgGG",
+"GGGgGGGGGGGGGgGG"
+];
+const PIX_HIERBA_FLOR = [
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGGGGGGGGGG",
+"GGgGGGGGGGGGGGGG",
+"GGggGGGGGGGGGGGG",
+"GGGFFGGGGGGgGGGG",
+"GGGFYGGGGGGgGGGG",
+"GGGGGGGGGGGgGGGG",
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGgGGGGGGGG",
+"GGGGGGGgGGGFFGGG",
+"GGGGGGGgGGGFYGGG",
+"GGGGGGGGGGGGgGGG",
+"GGgGGGGGGGGGGGGG",
+"GGggGGGGGGGGGgGG",
+"GGGgGGGGGGGGGgGG"
+];
+const PIX_HIERBA_A = [
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGGGGGGGGGG",
+"GGgGGGGGGGGGGGGG",
+"GGggGGGGGGGGGGGG",
+"GGGgGGGGGGGgGGGG",
+"GGGGGGGGGGGgGGGG",
+"GGGGGGGGGGGgGGGG",
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGgGGGGGGGG",
+"GGGGGGGgGGGGGGGG",
+"GGGGGGGgGGGGgGGG",
+"GGGGGGGGGGGGgGGG",
+"GGgGGGGGGGGGGGGG",
+"GGggGGGGGGGGGgGG",
+"GGGgGGGGGGGGGgGG"
+];
+const PIX_HIERBA_B = [
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGGGGGGGGGG",
+"GGGGGgGGGGGGGGGG",
+"GGGGGggGGGGGGGGG",
+"GGGGGGgGGGGGGgGG",
+"GGGGGGGGGGGGGgGG",
+"GGGGGGGGGGGGGGGG",
+"GGGGgGGGGGGGGGGG",
+"GGGGgGGGGGGGGGGG",
+"GGGGgGGGGGGGGGgG",
+"GGGGGGGGGGGGGGgG",
+"GgGGGGGGGGGGGGgG",
+"GgGGGGGGGgGGGGGG",
+"GGGGGGGGGggGGGGG",
+"GGGGGGGGGGgGGGGG",
+"GGGGGGGGGGGGGGGG"
+];
+
+const PIX_TIERRA = [
+"LLLLLLLLLLLLLLLL",
+"TTTTTTTTTTTTTTTT",
+"TTtTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTtTT",
+"TTTTTTTTTTTTTTTT",
+"TTTTTTtTTTTTTTTT",
+"TTTTTTddTTTTTTTT",
+"TTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTT",
+"TTTTTTTTtTTTTTTT",
+"TTTtTTTTTTTTTTTT",
+"TTTTTTTTTTtTTTTT",
+"TTTTTTTTTTTTTTTT",
+"TTTTddTTTTTTTTTT",
+"TTTTTTTTTTTTtTTT",
+"TTTTTTTTTTTTTTTT"
+];
+const PIX_ROCA = [
+"RRRRRRRRRRRRRRRR",
+"RRllRRRRRRRRRRRR",
+"RRlRRRRRRRRRllRR",
+"RRRRRRRRRRRRRlRR",
+"RRRRRRRRRRRRRRRR",
+"RRRRllRRRRRRRRRR",
+"RRRRRRrrrRRRRrRR",
+"RRRRRRrrrRRRRRRR",
+"RRRRRRrrrRRRRRRR",
+"RRRRRRRRRRRrrrRR",
+"RRRRRRRRRRRRrRRR",
+"RRRrrRRRRRRRRRRR",
+"RRRRrRRRRRRRRRRR",
+"RRRRRRrrRRRRRRRR",
+"RRRRRRRRRRRRRRRR",
+"RRRRRRRRRRRRRRRR"
+];
+const PIX_PISO = [
+"pppppppppppppppp",
+"pPPPPPPPpPPPPPPP",
+"pPPPPPPPpPPqPPPP",
+"pPPPPPPPpPPPPPPP",
+"pPPqPPPPpPPPPPPP",
+"pPPPPPPPpPPPPPPP",
+"pPPPPPPPpPPPPPPP",
+"pPPPPPPPpPPPPPPP",
+"pppppppppppppppp",
+"pPPPPPPPpPPPPqPP",
+"pPPPPPPPpPPPPPPP",
+"pPPPPPPPpPPPPPPP",
+"pPPPPPqPpPPPPPPP",
+"pPPPPPPPpPPPPPPP",
+"pPPPPPPPpPPPPPPP",
+"pPPPPPPPpPPPPPPP"
+];
+const PIX_MURO_LISO = [
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMmMMMMMMmMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mmmmmmmmmmmmmmmm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMmMMMMMMmMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm"
+];
+const PIX_MURO_VENTANA = [
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMVVVVVVVVMMMm",
+"mMMMVwwWWWWVMMMm",
+"mMMMVwWWWWWVMMMm",
+"mMMMVWWWWWWVMMMm",
+"mmmmVWWWWWWVmmmm",
+"mMMMVWWWWWWVMMMm",
+"mMMMVWWWWWWVMMMm",
+"mMMMVWWWWWWVMMMm",
+"mMMMVVVVVVVVMmMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm"
+];
+const PIX_MURO_SIMBOLO = [
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMmVVVVVVmMMMm",
+"mMMMMVWWWWVMMMMm",
+"mMMMMVWRRWVMMMMm",
+"mMMMMVRRRRVMMMMm",
+"mmmmmVRRRRVmmmmm",
+"mMMMMVWRRWVMMMMm",
+"mMMMMVWWWWVMMMMm",
+"mMMMMVVVVVVMMMMm",
+"mMMMMMmMMMMMMmMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm"
+];
+const PIX_TOLDO = [
+"BBBBWWWWBBBBWWWW",
+"BBBBWWWWBBBBWWWW",
+"BBBBWWWWBBBBWWWW",
+"BBBBWWWWBBBBWWWW",
+"bbbbwwwwbbbbwwww",
+"BBBBWWWWBBBBWWWW",
+"BBBMWWWMBBBMWWWM",
+"mmmmmmmmmmmmmmmm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMmMMMMMMmMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm"
+];
+const PIX_TECHO = [
+"LLLLLLLLLLLLLLLL",
+"LLLLLLLLLLLLLLLL",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"DDDDDDDDDDDDDDDD",
+"DDDDDDDDDDDDDDDD"
+];
+const PIX_PUERTA = [
+"DDDDDDDDDDDDDDDD",
+"DDDDDDDDDDDDDDDD",
+"DDHHHHHHHHHHHHDD",
+"DDHHHHHHHHHHHHDD",
+"DDHHHHHHHHHHHHDD",
+"DDHHKKKKKKKKHHDD",
+"DDHHKHHHHHHKHHDD",
+"DDHHKHHHHHHKHHDD",
+"DDHHKHHHHHHKWHDD",
+"DDHHKHHHHHHKHHDD",
+"DDHHKHHHHHHKHHDD",
+"DDHHKKKKKKKKHHDD",
+"DDHHHHHHHHHHHHDD",
+"DDHHHHHHHHHHHHDD",
+"LLLLLLLLLLLLLLLL",
+"LLLLLLLLLLLLLLLL"
+];
+const PIX_PERSONA = [
+"..HHHHHH....",
+".HHHHHHHH...",
+".HSSSSSSH...",
+".SSKSSKSS...",
+"..SSSSSS....",
+"..CCCCCC....",
+".CCCCCCCC...",
+"SCCCCCCCCS..",
+".CCCCCCCC...",
+"..CCCCCCC...",
+"..PPPPPPP...",
+"..PPPPPPP...",
+"..PP..PP....",
+"..PP..PP....",
+".KKK..KKK...",
+".KKK..KKK..."
+];
 const PIX_PALETAS = {
-  hierba: [{ G: "#7fbf5a", g: "#6ba94c" }, { G: "#86c663", g: "#74b350" }],
-  hierbaOscura: [{ G: "#3c5a30", g: "#324d28" }, { G: "#416130", g: "#375328" }],
-  camino: [{ T: "#b59a6a", t: "#a3885a" }, { T: "#b09565", t: "#9e8355" }],
-  caminoOscuro: [{ T: "#5f5240", t: "#544837" }, { T: "#655745", t: "#594d3c" }],
-  roca: [{ R: "#4a4f58", r: "#3a3f47" }, { R: "#50555e", r: "#404550" }],
-  piso: [{ P: "#e3d9b8", p: "#d5c9a4" }, { P: "#e6dcbc", p: "#d8cca8" }],
-  puerta: { D: "#5d3a1e", H: "#8a5a2e", K: "#2b2b2b" }
+  hierba: [{ G: "#7fbf5a", g: "#5e9c40", F: "#e5484d", Y: "#ffd93b" }, { G: "#86c663", g: "#65a548", F: "#e5484d", Y: "#ffd93b" }],
+  hierbaOscura: [{ G: "#3c5a30", g: "#2c451f", F: "#7a2e31", Y: "#9c8530" }, { G: "#416130", g: "#304d24", F: "#7a2e31", Y: "#9c8530" }],
+  camino: [{ T: "#b59a6a", t: "#a3885a", L: "#cbb287", d: "#8f7448" }, { T: "#b09565", t: "#9e8355", L: "#c6ad82", d: "#8a6f44" }],
+  caminoOscuro: [{ T: "#5f5240", t: "#544837", L: "#6a5c48", d: "#483d2f" }, { T: "#655745", t: "#594d3c", L: "#70614d", d: "#4d4234" }],
+  roca: [{ R: "#4a4f58", r: "#33373d", l: "#5c626c" }, { R: "#50555e", r: "#393d45", l: "#626872" }],
+  piso: [{ P: "#e3d9b8", p: "#c9bc95", q: "#b3a67f" }, { P: "#e6dcbc", p: "#ccc09a", q: "#b6a985" }],
+  muroTienda: { M: "#d98f4e", m: "#a56a34", D: "#8a5528", B: "#3a76c4", W: "#f2f4f8", b: "#2b5a9e" },
+  muroCasa: { M: "#b0713f", m: "#7d4e29", D: "#6e4523", V: "#4a2d14", W: "#cfe6ef", w: "#ffffff" },
+  muroCentro: { M: "#e57373", m: "#a84f4f", D: "#964545", V: "#5a2d2d", W: "#fdf6f0", R: "#e5484d", w: "#ffffff" },
+  muroGimnasio: { M: "#7b5cd6", m: "#513aa0", D: "#4a3785", V: "#2e2160", W: "#d9d2f2", w: "#f2eefc" },
+  puerta: { D: "#5d3a1e", H: "#8a5a2e", K: "#4a2c12", W: "#ffd93b", L: "#a3885a" },
+  toldo: { M: "#d98f4e", m: "#a56a34", B: "#3a76c4", W: "#f2f4f8", b: "#2b5a9e" }
 };
 const PIX_TECHOS = {
-  tienda: { T: "#a8602a", t: "#8a4d20", D: "#6e3d19" },
-  casa: { T: "#7d4a24", t: "#653a1c", D: "#523016" },
-  centro: { T: "#b03e3e", t: "#93302f", D: "#782625" },
-  gimnasio: { T: "#54389e", t: "#422b7d", D: "#342163" }
-};
-const PIX_MUROS = {
-  tienda: { M: "#d98f4e", m: "#b5713a", D: "#8a5528" },
-  casa: { M: "#b0713f", m: "#8f5a30", D: "#6e4523" },
-  centro: { M: "#e57373", m: "#c05a5a", D: "#964545" },
-  gimnasio: { M: "#7b5cd6", m: "#6148ab", D: "#4a3785" }
+  tienda: { T: "#a8602a", t: "#8a4d20", D: "#6e3d19", L: "#c47a3c" },
+  casa: { T: "#7d4a24", t: "#653a1c", D: "#523016", L: "#98603a" },
+  centro: { T: "#b03e3e", t: "#93302f", D: "#782625", L: "#cc5a5a" },
+  gimnasio: { T: "#54389e", t: "#422b7d", D: "#342163", L: "#6f4cc0" }
 };
 const PIX_OBJETOS = {
-  pocion: { filas: ["...WW...", "...WW...", "..GGGG..", ".GGGGGG.", ".GGRRGG.", ".GRRRRG.", ".GGRRGG.", "..GGGG.."], paleta: { W: "#c9a36a", G: "#8fd4e8", R: "#e5484d" } },
-  caramelo: { filas: ["........", "..RRRR..", ".RRWWRR.", ".RWWRRR.", ".RRRRRR.", ".RRRRRW.", "..RRRR..", "........"], paleta: { R: "#e0559a", W: "#ffe3f1" } },
-  zapato: { filas: ["........", "........", ".KKK....", ".KKKK...", ".KKKKKKK", ".KKKKKWW", ".WWWWWWW", "........"], paleta: { K: "#e5484d", W: "#f5f0e6" } }
+  pocion: { filas: ["...WW...","...WW...","..GGGG..",".GGGGGG.",".GGRRGG.",".GRRRRG.",".GGRRGG.","..GGGG.."], paleta: { W: "#c9a36a", G: "#8fd4e8", R: "#e5484d" } },
+  caramelo: { filas: ["........","..RRRR..",".RRWWRR.",".RWWRRR.",".RRRRRR.",".RRRRRW.","..RRRR..","........"], paleta: { R: "#e0559a", W: "#ffe3f1" } },
+  zapato: { filas: ["........","........",".KKK....",".KKKK...",".KKKKKKK",".KKKKKWW",".WWWWWWW","........"], paleta: { K: "#e5484d", W: "#f5f0e6" } }
 };
+const MURO_TILES = { tienda: PIX_MURO_LISO, casa: PIX_MURO_LISO, gimnasio: PIX_MURO_VENTANA, centro: PIX_MURO_LISO };
 function paletaPersona(npc) {
   const p = npc.pixel || {};
   return { H: p.gorra || p.pelo || "#5a3a1e", S: p.piel || "#e8b98a", K: "#1c1c1c", C: p.camisa || "#4a90d9", P: p.pantalon || "#3b4a63", B: "#2b2b2b" };
+}
+function paletaJugador() {
+  return { R: "#d94f52", W: "#f5f0e6", S: "#e8b98a", C: "#d94f52", B: "#5a3a1e", P: "#3b5b8f", K: "#2b2b2b" };
 }
 function fondoCasilla(x, y) {
   const variante = (x * 7 + y * 13) % 2;
@@ -691,12 +1165,17 @@ function fondoCasilla(x, y) {
   const ed = EDIFICIOS.find((e) => e.area === estado.area && x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
   if (ed) {
     if (ed.puerta.x === x && ed.puerta.y === y) return fondoPixel("puerta", PIX_PUERTA, PIX_PALETAS.puerta);
-    return y === ed.y ? fondoPixel("techo-" + ed.tipo, PIX_TECHO, PIX_TECHOS[ed.tipo]) : fondoPixel("muro-" + ed.tipo, PIX_MURO, PIX_MUROS[ed.tipo]);
+    if (y === ed.y) return fondoPixel("techo-" + ed.tipo, PIX_TECHO, PIX_TECHOS[ed.tipo]);
+    if (ed.tipo === "tienda" && y === ed.y + 1) return fondoPixel("toldo", PIX_TOLDO, PIX_PALETAS.toldo);
+    if (ed.tipo === "centro" && (x - ed.x) % 2 === 1) return fondoPixel("muro-centro-simbolo", PIX_MURO_SIMBOLO, PIX_PALETAS.muroCentro);
+    if (ed.tipo === "gimnasio") return fondoPixel("muro-gimnasio", PIX_MURO_VENTANA, PIX_PALETAS.muroGimnasio);
+    const liso = ed.tipo === "casa" && (x - ed.x) === 0 && y === ed.y + 1;
+    return fondoPixel("muro-" + ed.tipo + (liso ? "-v" : ""), liso ? PIX_MURO_VENTANA : MURO_TILES[ed.tipo], PIX_PALETAS["muro" + ed.tipo.charAt(0).toUpperCase() + ed.tipo.slice(1)]);
   }
   if (x < (estado.area === 3 ? PUEBLO2.w : PUEBLO.w) && y < PUEBLO.h) return fondoPixel("piso" + variante, PIX_PISO, PIX_PALETAS.piso[variante]);
-  return fondoPixel("hierba" + variante, PIX_HIERBA, PIX_PALETAS.hierba[variante]);
+  if ((x * 5 + y * 3) % 7 === 3) return fondoPixel("hierbaflor" + variante, PIX_HIERBA_FLOR, PIX_PALETAS.hierba[variante]);
+  return fondoPixel("hierba" + variante, variante === 0 ? PIX_HIERBA_A : PIX_HIERBA_B, PIX_PALETAS.hierba[variante]);
 }
-
 function mostrarPantalla(nombre) {
   document.querySelectorAll(".pantalla").forEach((p) => p.classList.remove("activa"));
   $("#pantalla-" + nombre).classList.add("activa");
@@ -1339,20 +1818,6 @@ function quitarZona() {
   estado.zonaActiva = null;
 }
 
-function spriteJugador(id) {
-  const interior = SPRITES[id].replace(/<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
-  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <g transform="translate(50 27) scale(0.42) translate(-50 -50)">${interior}</g>
-    <rect x="34" y="47" width="32" height="28" rx="11" fill="#e5484d" stroke="#2b2b2b" stroke-width="3"/>
-    <rect x="24" y="51" width="10" height="21" rx="5" fill="#e5484d" stroke="#2b2b2b" stroke-width="3"/>
-    <rect x="66" y="51" width="10" height="21" rx="5" fill="#e5484d" stroke="#2b2b2b" stroke-width="3"/>
-    <rect x="38" y="73" width="10" height="17" rx="4" fill="#3b5b8f" stroke="#2b2b2b" stroke-width="2.5"/>
-    <rect x="52" y="73" width="10" height="17" rx="4" fill="#3b5b8f" stroke="#2b2b2b" stroke-width="2.5"/>
-    <ellipse cx="41" cy="93" rx="9" ry="4.5" fill="#2b2b2b"/>
-    <ellipse cx="59" cy="93" rx="9" ry="4.5" fill="#2b2b2b"/>
-  </svg>`;
-}
-
 function pintarEquipo() {
   const cont = $("#equipo");
   cont.innerHTML = "";
@@ -1420,7 +1885,16 @@ function pintarMapa() {
         const s = document.createElement("div");
         s.className = "sprite-jugador";
         c.appendChild(s);
-        insertarJugadorPixel(s, estado.activo);
+        insertarJugadorPixel(s, estado.activo, estado.dir, [0, 1, 0, 2][estado.paso]);
+        const enEd = EDIFICIOS.some((e) => e.area === estado.area && x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
+        const enPiso = x < (estado.area === 3 ? PUEBLO2.w : PUEBLO.w) && y < PUEBLO.h;
+        const varianteCasilla = (x * 7 + y * 13) % 2;
+        if (estado.area !== 2 && !enEd && !enPiso) {
+          const frente = document.createElement("div");
+          frente.className = "hierba-frente";
+          frente.style.backgroundImage = fondoPixel("hierbaFrente" + varianteCasilla, varianteCasilla === 0 ? PIX_HIERBA_A : PIX_HIERBA_B, PIX_PALETAS.hierba[varianteCasilla]);
+          c.appendChild(frente);
+        }
       }
       cont.appendChild(c);
     }
@@ -1473,6 +1947,8 @@ function mover(dx, dy) {
     return;
   }
   estado.posJugador = { x: nx, y: ny };
+  estado.dir = dy > 0 ? "abajo" : dy < 0 ? "arriba" : dx > 0 ? "der" : "izq";
+  estado.paso = (estado.paso + 1) % 4;
   sonar("paso");
   const obj = estado.objetos.find((o) => o.x === nx && o.y === ny);
   if (obj) {
@@ -1545,6 +2021,8 @@ function entrarMapa() {
   if (!estado.activo) return;
   estado.area = 1;
   estado.posJugador = { x: 1, y: 3 };
+  estado.dir = "abajo";
+  estado.paso = 0;
   estado.guardado = {};
   estado.jefatura = false;
   curarEquipo();
