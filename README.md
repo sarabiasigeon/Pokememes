@@ -1,5 +1,7 @@
 # Pokememes 🔥🐦🌵🗡️🌑🦶☁️🥚🍜
 
+![Portada de Pokememes](portada.png)
+
 🔊 **Sonidos chiptune sin archivos**: todo el audio se genera en vivo con Web Audio API — pasos, hablar con NPCs, puertas de casas, ataques, golpes y críticos, curación, veneno, Zapato Poké, captura, subida de nivel, monedas, tienda, cambios de área, victoria, derrota y la fanfarria de la medalla. Botón 🔊/🔇 para silenciar (se recuerda tu preferencia).
 
 🕹️ **TODO en pixel art estilo Game Boy**: el mapa se pinta casilla a casilla con tiles de 8×8 píxeles (hierba, tierra, roca, techos, muros y puertas), los NPCs son sprites pixelados (¡adiós emojis!) y los pokememes y tu entrenador se rasterizan a baja resolución para verse como en los juegos originales. El movimiento sigue siendo por casillas (cuadrícula 20×10).
