@@ -1,5 +1,7 @@
 # Pokememes 🔥🐦🌵🗡️🌑🦶☁️🥚🍜
 
+🕹️ **TODO en pixel art estilo Game Boy**: el mapa se pinta casilla a casilla con tiles de 8×8 píxeles (hierba, tierra, roca, techos, muros y puertas), los NPCs son sprites pixelados (¡adiós emojis!) y los pokememes y tu entrenador se rasterizan a baja resolución para verse como en los juegos originales. El movimiento sigue siendo por casillas (cuadrícula 20×10).
+
 Juego de batalla por turnos estilo Pokémon, 100% navegador (cero dependencias, cero build).
 Elige entre tres monstruos legendarios y pelea contra el resto:
 

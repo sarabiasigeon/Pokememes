@@ -466,37 +466,37 @@ const EDIFICIOS = [
   { area: 3, tipo: "casa", x: 2, y: 2, w: 2, h: 2, puerta: { x: 3, y: 3 } }
 ];
 const NPCS = [
-  { area: 1, x: 6, y: 4, cara: "🧝", nombre: "Profe Ratón", lineas: [
+  { area: 1, x: 6, y: 4, cara: "🧝", nombre: "Profe Ratón", pixel: { pelo: "#c8c8c8", piel: "#e8b98a", camisa: "#f0ede4", pantalon: "#6b7280" }, lineas: [
     "¡Hola! Bienvenido a PUEBLO BIGATO.",
     "En las ZONAS OSCURAS del este se esconden pokememes salvajes.",
     "Verás DÓNDE están (casillas oscuras juntas), pero NO CUÁL te saltará. ¡Sorpresa!"
   ]},
-  { area: 1, x: 8, y: 6, cara: "👦", nombre: "Niño Turbo", lineas: [
+  { area: 1, x: 8, y: 6, cara: "👦", nombre: "Niño Turbo", pixel: { pelo: "#3d2b1f", piel: "#e8b98a", camisa: "#e5484d", pantalon: "#3b4a63" }, lineas: [
     "¡Yo ya capturé uno! Primero le bajas la vida.",
     "Con HP en rojo, el Zapato Poké ⚽ atrapa 75% de las veces.",
     "Y con un Zapato Dorado 👟 de la tienda, +20% extra."
   ]},
-  { area: 1, x: 5, y: 7, cara: "👵", nombre: "Abuela Katia", lineas: [
+  { area: 1, x: 5, y: 7, cara: "👵", nombre: "Abuela Katia", pixel: { pelo: "#e8e8e8", piel: "#e8c39a", camisa: "#8e6bb5", pantalon: "#55516b" }, lineas: [
     "Escúchame, niño: en la 🏪 TIENDA se compra con monedas 💰.",
     "Ganas monedas derrotando o capturando pokememes.",
     "La 🏥 CASA ROJA es el Centro Pokememe: entra y cura a tu equipo gratis."
   ]},
-  { area: 1, x: 3, y: 8, cara: "🏃", nombre: "Corredor Novato", lineas: [
+  { area: 1, x: 3, y: 8, cara: "🏃", nombre: "Corredor Novato", pixel: { pelo: "#c98a3d", piel: "#f0c9a0", camisa: "#5cb85c", pantalon: "#d9d3c0" }, lineas: [
     "Cada victoria da PX y tus pokememes SUBEN DE NIVEL.",
     "Por nivel: +8 HP, +2 ATK, +2 DEF, +1 VEL.",
     "Toca a un miembro del equipo para que sea el activo: ¡tu personaje llevará su cabeza!"
   ]},
-  { area: 3, x: 8, y: 6, cara: "👨🏾", nombre: "LÍDER MIGRA", jefe: true, lineas: [
+  { area: 3, x: 8, y: 6, cara: "👨🏾", nombre: "LÍDER MIGRA", jefe: true, pixel: { gorra: "#7b5cd6", piel: "#7a4a22", camisa: "#2f2a45", pantalon: "#1c1c2a" }, lineas: [
     "Soy MIGRA, líder del gimnasio de PUEBLO MACHACA.",
     "Mi equipo es puro acero y patadas de gigante.",
     "Si me ganas te doy la MEDALLA BIGATA 🏅. ¡A PELEAR!"
   ]},
-  { area: 3, x: 1, y: 6, cara: "🧕🏽", nombre: "Doña Marta", lineas: [
+  { area: 3, x: 1, y: 6, cara: "🧕🏽", nombre: "Doña Marta", pixel: { pelo: "#2b2b2b", piel: "#c98a5a", camisa: "#e58fb1", pantalon: "#6b5540" }, lineas: [
     "PUEBLO MACHACA les da la bienvenida a los valientes.",
     "Nadie le gana a Migra: tiene un Incapie Nv. 9 y un Machete Nv. 10.",
     "Si te falta vida, el pasto del este tiene objetos tirados."
   ]},
-  { area: 3, x: 4, y: 8, cara: "🧒🏽", nombre: "Novato Chino", lineas: [
+  { area: 3, x: 4, y: 8, cara: "🧒🏽", nombre: "Novato Chino", pixel: { gorra: "#f2c531", piel: "#c98a5a", camisa: "#3b82c4", pantalon: "#4a5a3a" }, lineas: [
     "En la MAZMORRA hay zonas oscuras con pokememes más fuertes.",
     "Yo entré caminando y salí corriendo.",
     "Cuando le ganes a Migra, ¡enséñame la medalla!"
@@ -568,9 +568,132 @@ function enemigoPosible(miId) {
   return ids[Math.floor(Math.random() * ids.length)];
 }
 
+const PIXEL_URLS = {};
+const PIXEL_CACHE = {};
+
+function svgPixel(filas, paleta) {
+  let rects = "";
+  filas.forEach((fila, y) => {
+    for (let x = 0; x < fila.length; x++) {
+      const col = paleta[fila[x]];
+      if (col) rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${col}"/>`;
+    }
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${filas[0].length} ${filas.length}" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid meet">${rects}</svg>`;
+}
+function datosPixel(clave, filas, paleta) {
+  if (!PIXEL_CACHE[clave]) PIXEL_CACHE[clave] = "data:image/svg+xml," + encodeURIComponent(svgPixel(filas, paleta));
+  return PIXEL_CACHE[clave];
+}
+function fondoPixel(clave, filas, paleta) {
+  return `url("${datosPixel(clave, filas, paleta)}")`;
+}
+function rasterizarPixel(svg, res) {
+  try {
+    if (typeof Image === "undefined") return null;
+    const img = new Image();
+    const svgFijo = svg.replace(/<svg([^>]*)>/, (m, attrs) => (/width=/.test(attrs) ? m : `<svg${attrs} width="100" height="100">`));
+    return new Promise((terminar) => {
+      img.onload = () => {
+        try {
+          const c1 = document.createElement("canvas");
+          if (!c1.getContext) return terminar(null);
+          c1.width = res;
+          c1.height = res;
+          const g1 = c1.getContext("2d");
+          g1.imageSmoothingEnabled = false;
+          g1.drawImage(img, 0, 0, res, res);
+          const c2 = document.createElement("canvas");
+          c2.width = res * 4;
+          c2.height = res * 4;
+          const g2 = c2.getContext("2d");
+          g2.imageSmoothingEnabled = false;
+          g2.drawImage(c1, 0, 0, c2.width, c2.height);
+          terminar(c2.toDataURL());
+        } catch (e) {
+          terminar(null);
+        }
+      };
+      img.onerror = () => terminar(null);
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgFijo);
+    });
+  } catch (e) {
+    return null;
+  }
+}
+function pintarPixel(el, clave, svg, res) {
+  if (PIXEL_URLS[clave]) {
+    el.innerHTML = `<img class="pixel-sprite" alt="" src="${PIXEL_URLS[clave]}">`;
+    return;
+  }
+  el.innerHTML = svg;
+  const promesa = rasterizarPixel(svg, res);
+  if (promesa) promesa.then((url) => {
+    if (!url) return;
+    PIXEL_URLS[clave] = url;
+    if (el.dataset.id === clave) el.innerHTML = `<img class="pixel-sprite" alt="" src="${url}">`;
+  });
+}
 function insertarSprite(el, id) {
-  el.innerHTML = SPRITES[id];
   el.dataset.id = id;
+  pintarPixel(el, "monstruo:" + id, SPRITES[id], 24);
+}
+function insertarJugadorPixel(el, id) {
+  el.dataset.id = "jugador:" + id;
+  pintarPixel(el, "jugador:" + id, spriteJugador(id), 26);
+}
+
+const PIX_HIERBA = ["GGgGGGGG", "gGGGGGgG", "GGGGGGGG", "GGGgGGGG", "GGGGGGgG", "gGGGGGGG", "GGGGgGGG", "GGGGGGGg"];
+const PIX_TIERRA = ["TTTTTTTT", "TtTTTTtT", "TTTTTTTT", "TTTtTTTT", "TTTTTTtT", "TtTTTTTT", "TTTTtTTT", "TTTTTTTT"];
+const PIX_ROCA = ["RRRRRRRR", "RRrRRRRR", "RrrRRrrR", "RRRRRrrR", "RRrRRRRR", "RRRRRRrR", "RrRRRrRR", "RRRRRRRR"];
+const PIX_PISO = ["PPPPPPPP", "PPpPPPPP", "PPPPPPPP", "PPPPPPpP", "PPPPPPPP", "PpPPPPPP", "PPPPPPPP", "PPPPpPPP"];
+const PIX_MURO = ["MMMMMMMM", "MMmMMmMM", "MMMMMMMM", "MDMDMDMD", "MMMMMMMM", "MMmMMmMM", "MMMMMMMM", "MDMDMDMD"];
+const PIX_TECHO = ["TTTTTTTT", "TtTTtTTt", "TTTTTTTT", "DTDTDTDT", "TTTTTTTT", "TtTTtTTt", "TTTTTTTT", "DTDTDTDT"];
+const PIX_PUERTA = ["DDDDDDDD", "DHHHHHHD", "DHHHHHHD", "DHHHHHHD", "DHHKKHHD", "DHHHHHHD", "DHHHHHHD", "DDDDDDDD"];
+const PIX_PERSONA = ["..HHHH..", ".HHHHHH.", ".SSSSSS.", ".SKSSKS.", "..SSSS..", ".CCCCCC.", "SCCCCCCS", "SCCCCCCS", ".CCCCCC.", "..PPPP..", "..PP.PP.", ".BB..BB."];
+const PIX_PALETAS = {
+  hierba: [{ G: "#7fbf5a", g: "#6ba94c" }, { G: "#86c663", g: "#74b350" }],
+  hierbaOscura: [{ G: "#3c5a30", g: "#324d28" }, { G: "#416130", g: "#375328" }],
+  camino: [{ T: "#b59a6a", t: "#a3885a" }, { T: "#b09565", t: "#9e8355" }],
+  caminoOscuro: [{ T: "#5f5240", t: "#544837" }, { T: "#655745", t: "#594d3c" }],
+  roca: [{ R: "#4a4f58", r: "#3a3f47" }, { R: "#50555e", r: "#404550" }],
+  piso: [{ P: "#e3d9b8", p: "#d5c9a4" }, { P: "#e6dcbc", p: "#d8cca8" }],
+  puerta: { D: "#5d3a1e", H: "#8a5a2e", K: "#2b2b2b" }
+};
+const PIX_TECHOS = {
+  tienda: { T: "#a8602a", t: "#8a4d20", D: "#6e3d19" },
+  casa: { T: "#7d4a24", t: "#653a1c", D: "#523016" },
+  centro: { T: "#b03e3e", t: "#93302f", D: "#782625" },
+  gimnasio: { T: "#54389e", t: "#422b7d", D: "#342163" }
+};
+const PIX_MUROS = {
+  tienda: { M: "#d98f4e", m: "#b5713a", D: "#8a5528" },
+  casa: { M: "#b0713f", m: "#8f5a30", D: "#6e4523" },
+  centro: { M: "#e57373", m: "#c05a5a", D: "#964545" },
+  gimnasio: { M: "#7b5cd6", m: "#6148ab", D: "#4a3785" }
+};
+const PIX_OBJETOS = {
+  pocion: { filas: ["...WW...", "...WW...", "..GGGG..", ".GGGGGG.", ".GGRRGG.", ".GRRRRG.", ".GGRRGG.", "..GGGG.."], paleta: { W: "#c9a36a", G: "#8fd4e8", R: "#e5484d" } },
+  caramelo: { filas: ["........", "..RRRR..", ".RRWWRR.", ".RWWRRR.", ".RRRRRR.", ".RRRRRW.", "..RRRR..", "........"], paleta: { R: "#e0559a", W: "#ffe3f1" } },
+  zapato: { filas: ["........", "........", ".KKK....", ".KKKK...", ".KKKKKKK", ".KKKKKWW", ".WWWWWWW", "........"], paleta: { K: "#e5484d", W: "#f5f0e6" } }
+};
+function paletaPersona(npc) {
+  const p = npc.pixel || {};
+  return { H: p.gorra || p.pelo || "#5a3a1e", S: p.piel || "#e8b98a", K: "#1c1c1c", C: p.camisa || "#4a90d9", P: p.pantalon || "#3b4a63", B: "#2b2b2b" };
+}
+function fondoCasilla(x, y) {
+  const variante = (x * 7 + y * 13) % 2;
+  if (estado.area === 2) {
+    if (CAMINO.has(x + "," + y)) return fondoPixel("camino" + variante, PIX_TIERRA, PIX_PALETAS.camino[variante]);
+    return fondoPixel("roca" + variante, PIX_ROCA, PIX_PALETAS.roca[variante]);
+  }
+  const ed = EDIFICIOS.find((e) => e.area === estado.area && x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
+  if (ed) {
+    if (ed.puerta.x === x && ed.puerta.y === y) return fondoPixel("puerta", PIX_PUERTA, PIX_PALETAS.puerta);
+    return y === ed.y ? fondoPixel("techo-" + ed.tipo, PIX_TECHO, PIX_TECHOS[ed.tipo]) : fondoPixel("muro-" + ed.tipo, PIX_MURO, PIX_MUROS[ed.tipo]);
+  }
+  if (x < (estado.area === 3 ? PUEBLO2.w : PUEBLO.w) && y < PUEBLO.h) return fondoPixel("piso" + variante, PIX_PISO, PIX_PALETAS.piso[variante]);
+  return fondoPixel("hierba" + variante, PIX_HIERBA, PIX_PALETAS.hierba[variante]);
 }
 
 function mostrarPantalla(nombre) {
@@ -1210,7 +1333,13 @@ function pintarEquipo() {
   Object.values(estado.equipo).forEach((m) => {
     const el = document.createElement("div");
     el.className = "miembro" + (m.id === estado.activo ? " activo" : "");
-    el.innerHTML = `<div class="sprite-mini">${SPRITES[m.id]}</div><div><strong>${m.nombre}</strong><br>Nv. ${m.nivel} · XP ${m.xp}/${xpNecesaria(m)}<div class="mini-hp"><i style="width:${(m.hp / m.hpMax) * 100}%"></i></div></div>`;
+    const mini = document.createElement("div");
+    mini.className = "sprite-mini";
+    const info = document.createElement("div");
+    info.innerHTML = `<strong>${m.nombre}</strong><br>Nv. ${m.nivel} · XP ${m.xp}/${xpNecesaria(m)}<div class="mini-hp"><i style="width:${(m.hp / m.hpMax) * 100}%"></i></div>`;
+    el.appendChild(mini);
+    el.appendChild(info);
+    insertarSprite(mini, m.id);
     el.addEventListener("click", () => {
       estado.activo = m.id;
       pintarEquipo();
@@ -1235,28 +1364,37 @@ function pintarMapa() {
         const ed = EDIFICIOS.find((e) => e.area === estado.area && x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
         if (ed) {
           c.classList.add("edificio", "edificio-" + ed.tipo);
-          if (ed.puerta.x === x && ed.puerta.y === y) {
-            c.classList.add("puerta");
-            c.textContent = ed.tipo === "tienda" ? "🏪" : ed.tipo === "centro" ? "🏥" : ed.tipo === "gimnasio" ? "🏟️" : "🏠";
-          }
+          if (ed.puerta.x === x && ed.puerta.y === y) c.classList.add("puerta");
         } else if (x < (estado.area === 3 ? PUEBLO2.w : PUEBLO.w) && y < PUEBLO.h) {
           c.classList.add("pueblo");
         }
       }
+      c.style.backgroundImage = fondoCasilla(x, y);
       const npc = NPCS.find((n) => n.area === estado.area && n.x === x && n.y === y);
       if (npc) {
         c.classList.add("npc" + (npc.jefe ? " jefe" : ""));
-        c.textContent = npc.cara;
+        c.innerHTML = `<img class="pixel-npc" alt="${npc.nombre}" src="${datosPixel("npc:" + npc.nombre, PIX_PERSONA, paletaPersona(npc))}">`;
       }
       const obj = estado.objetos.find((o) => o.x === x && o.y === y);
       if (obj) {
         c.classList.add("objeto");
-        c.textContent = OBJETO_ICONO[obj.tipo];
+        const def = PIX_OBJETOS[obj.tipo];
+        c.innerHTML = `<img class="pixel-objeto" alt="${OBJETO_NOMBRE[obj.tipo]}" src="${datosPixel("objeto:" + obj.tipo, def.filas, def.paleta)}">`;
       }
-      if (estado.zonas.some((z) => z.celdas.some((celda) => celda.x === x && celda.y === y))) c.classList.add("oscura");
+      const enZona = estado.zonas.some((z) => z.celdas.some((celda) => celda.x === x && celda.y === y));
+      if (enZona) {
+        c.classList.add("oscura");
+        const variante = (x * 7 + y * 13) % 2;
+        c.style.backgroundImage = estado.area === 2
+          ? fondoPixel("caminoOscuro" + variante, PIX_TIERRA, PIX_PALETAS.caminoOscuro[variante])
+          : fondoPixel("hierbaOscura" + variante, PIX_HIERBA, PIX_PALETAS.hierbaOscura[variante]);
+      }
       if (estado.posJugador.x === x && estado.posJugador.y === y) {
         c.classList.add("jugador");
-        c.innerHTML = `<div class="sprite-jugador">${spriteJugador(estado.activo)}</div>`;
+        const s = document.createElement("div");
+        s.className = "sprite-jugador";
+        c.appendChild(s);
+        insertarJugadorPixel(s, estado.activo);
       }
       cont.appendChild(c);
     }

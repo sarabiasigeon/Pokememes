@@ -345,3 +345,15 @@ h1.logo span { color: var(--rojo); text-shadow: 3px 3px 0 #fff; }
   .btn-mochila { font-size: .78rem; padding: 7px 10px; }
   .tienda-items button { font-size: .85rem; padding: 12px; }
 }
+
+.casilla { border-radius: 0; background-size: 100% 100%; image-rendering: pixelated; }
+.pixel-sprite, .pixel-npc, .pixel-objeto { display: block; image-rendering: pixelated; }
+.pixel-sprite { width: 100%; height: 100%; }
+.pixel-npc { width: 80%; height: 86%; }
+.pixel-objeto { width: 74%; height: 74%; }
+.sprite-jugador svg, .sprite-jugador img, .sprite-mini svg, .sprite-mini img,
+#jugador-sprite svg, #jugador-sprite img, #rival-sprite svg, #rival-sprite img,
+#sprite-final svg, #sprite-final img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.casilla.jugador { background: transparent; box-shadow: none; }
+.casilla.jugador .sprite-jugador { width: 100%; height: 100%; animation: none; }
+#mapa { border: 4px solid #2b2b2b; border-radius: 0; }
