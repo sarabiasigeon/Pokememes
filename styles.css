@@ -284,6 +284,7 @@ h1.logo span { color: var(--rojo); text-shadow: 3px 3px 0 #fff; }
 .casilla.camino { background: #93876f; border-radius: 1px; }
 .casilla.edificio-gimnasio { background: #7b5cd6; }
 .casilla.npc.jefe { box-shadow: inset 0 0 0 2px var(--amarillo); }
+.casilla.npc.entrenador { box-shadow: inset 0 0 0 2px var(--rojo); }
 .casilla.jugador { background: #7bc043; box-shadow: inset 0 0 0 2px #1c3a1c; }
 .casilla.jugador .sprite-jugador { width: 100%; height: 100%; animation: flotar 2s ease-in-out infinite; }
 .casilla.jugador .sprite-jugador svg { width: 100%; height: 100%; }

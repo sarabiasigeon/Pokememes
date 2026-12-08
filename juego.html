@@ -291,6 +291,7 @@ h1.logo span { color: var(--rojo); text-shadow: 3px 3px 0 #fff; }
 .casilla.camino { background: #93876f; border-radius: 1px; }
 .casilla.edificio-gimnasio { background: #7b5cd6; }
 .casilla.npc.jefe { box-shadow: inset 0 0 0 2px var(--amarillo); }
+.casilla.npc.entrenador { box-shadow: inset 0 0 0 2px var(--rojo); }
 .casilla.jugador { background: #7bc043; box-shadow: inset 0 0 0 2px #1c3a1c; }
 .casilla.jugador .sprite-jugador { width: 100%; height: 100%; animation: flotar 2s ease-in-out infinite; }
 .casilla.jugador .sprite-jugador svg { width: 100%; height: 100%; }
@@ -753,6 +754,9 @@ const estado = {
   area: 1,
   jefatura: false,
   medallaMigra: false,
+  vencidos: {},
+  jefeNPC: null,
+  premioNPC: 0,
   guardado: {}
 };
 
@@ -766,12 +770,12 @@ const CAMINO = new Set();
 });
 
 const PRADO2 = new Set();
-[[13, 19, 6, 7], [13, 19, 2, 4], [19, 19, 5, 5], [13, 19, 8, 9], [0, 1, 4, 5], [6, 9, 6, 6]].forEach(([x0, x1, y0, y1]) => {
+[[13, 19, 6, 7], [13, 19, 2, 2], [13, 13, 3, 4], [19, 19, 3, 4], [15, 17, 1, 1], [19, 19, 5, 5], [13, 19, 9, 9], [19, 19, 8, 8], [13, 13, 8, 8], [0, 1, 4, 5], [6, 9, 6, 6]].forEach(([x0, x1, y0, y1]) => {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) PRADO2.add(x + "," + y);
 });
 
 const VALLAS = new Set();
-[[0, 0, 0, 0], [0, 0, 2, 2], [0, 1, 3, 3], [13, 18, 5, 5], [13, 18, 8, 8], [19, 19, 7, 7]].forEach(([x0, x1, y0, y1]) => {
+[[0, 0, 0, 0], [0, 0, 2, 2], [0, 1, 3, 3], [13, 18, 5, 5], [14, 18, 8, 8], [19, 19, 7, 7]].forEach(([x0, x1, y0, y1]) => {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) VALLAS.add(x + "," + y);
 });
 
@@ -829,6 +833,22 @@ const NPCS = [
     "Este es el CAMINO ZIGZAG: dobleces anchos de a tres casillas y al final un PRADO LABERINTO hasta Pueblo Machaca.",
     "Las VALLAS 🚧 no se pasan de frente... pero desde arriba ¡SALTA! Solo caes hacia abajo, ¿eh?",
     "El laberinto se cruza brincando vallas hacia abajo: entra por la boca sur y sal por la esquina este. MIGRA te espera."
+  ]},
+  { area: 2, x: 7, y: 4, cara: "👦🏼", nombre: "PIBE MOTO", entrenador: true, premio: 60, equipo: [["banana", 5], ["pigeon", 5]], pixel: { pelo: "#2b2b2b", piel: "#c68642", camisa: "#e5484d", pantalon: "#3b4a63" }, lineas: [
+    "¡Ay no, mi Banana Negra quedó hecha puré!",
+    "Mi vieja me va a regañar por perder las monedas."
+  ]},
+  { area: 2, x: 9, y: 8, cara: "🧔🏾", nombre: "DON FRENO", entrenador: true, premio: 80, equipo: [["jellyfit", 6], ["incapie", 6]], pixel: { pelo: "#4a3220", piel: "#8d5a34", camisa: "#3a6ea5", pantalon: "#333a45" }, lineas: [
+    "¡Me ganaste limpio, chamo!",
+    "La próxima bajo con equipo de gimnasio."
+  ]},
+  { area: 2, x: 16, y: 6, cara: "👮🏽", nombre: "VIGIA DEL PRADO", entrenador: true, premio: 120, equipo: [["valla", 7], ["fantacaldo", 7]], pixel: { pelo: "#1d1d1d", piel: "#a5683f", camisa: "#2e4d8f", pantalon: "#20304f" }, lineas: [
+    "¡Mi Valla Dolid leyó tu futuro... y le tocó perder!",
+    "Este laberinto se me hace más grande cada día."
+  ]},
+  { area: 2, x: 17, y: 1, cara: "👧🏻", nombre: "NENA BRINCO", entrenador: true, premio: 100, equipo: [["mascuevos", 6], ["nopal", 7]], pixel: { pelo: "#c76b2e", piel: "#f0cba8", camisa: "#c94f7c", pantalon: "#4a4a58" }, lineas: [
+    "¡Brinco vallas mejor que tú, pero peleo peor!",
+    "Secreto: me escondo en este mirador a entrenar."
   ]}
 ];
 const OBJETO_ICONO = { pocion: "🧪", caramelo: "🍬", zapato: "👟" };
@@ -2059,6 +2079,7 @@ function generarObjetos(xMin = PUEBLO.w, permitidas = null, cantidad = 4) {
       const x = xMin + Math.floor(Math.random() * (MAPA_COLS - xMin));
       const y = Math.floor(Math.random() * MAPA_FILAS);
       if (estado.posJugador.x === x && estado.posJugador.y === y) continue;
+      if (NPCS.some((n) => n.area === estado.area && n.x === x && n.y === y)) continue;
       if (permitidas && !permitidas.has(x + "," + y)) continue;
       if (estado.zonas.some((z) => z.celdas.some((c) => c.x === x && c.y === y))) continue;
       if (estado.objetos.some((o) => o.x === x && o.y === y)) continue;
@@ -2142,6 +2163,9 @@ function cambiarArea(nueva, entrada) {
   } else if (nueva === 2) {
     generarZonas(0, PRADO2, 4, 2);
     generarObjetos(0, RUTA2, 3);
+    [["13,4", "caramelo"], ["16,1", "zapato"]].forEach(([celda, tipo]) => {
+      if (!estado.objetos.some((o) => o.x + "," + o.y === celda)) estado.objetos.push({ x: +celda.split(",")[0], y: +celda.split(",")[1], tipo });
+    });
   } else {
     generarZonas(13, PRADO);
     generarObjetos();
@@ -2156,6 +2180,8 @@ function cambiarArea(nueva, entrada) {
 
 function retarGimnasio() {
   estado.jefatura = true;
+  estado.jefeNPC = null;
+  estado.premioNPC = 0;
   estado.jugador = estado.equipo[estado.activo];
   estado.jugador.venenoTurnos = 0;
   estado.jugador.cooldownEspecial = 0;
@@ -2174,11 +2200,34 @@ function retarGimnasio() {
   pintarMenu();
 }
 
+function retarEntrenador(npc) {
+  estado.jefatura = true;
+  estado.jefeNPC = npc.nombre;
+  estado.premioNPC = npc.premio;
+  estado.jugador = estado.equipo[estado.activo];
+  estado.jugador.venenoTurnos = 0;
+  estado.jugador.cooldownEspecial = 0;
+  estado.jugador.ataqueMod = 1;
+  estado.jugador.defensaMod = 1;
+  prepararRival(instancia(npc.equipo[0][0], npc.equipo[0][1]));
+  prepararJugador();
+  estado.pendientes = npc.equipo.slice(1).map(([id, nv]) => instancia(id, nv));
+  estado.turnoBloqueado = false;
+  limpiarLog();
+  actualizarUI();
+  mostrarPantalla("batalla");
+  sonar("batalla");
+  log(`⚔️ ¡${npc.nombre} te corta el paso!`, "destacado");
+  log(`¡Saca un ${estado.rival.nombre} (Nv. ${estado.rival.nivel})!`);
+  pintarMenu();
+}
+
 async function finalizarJefatura(ganoJugador) {
+  const nombreJefe = estado.jefeNPC || "MIGRA";
   if (ganoJugador) {
     if (estado.pendientes.length) {
       const proximo = estado.pendientes.shift();
-      log(`MIGRA: "¡Vamos, ${proximo.nombre}!"`);
+      log(`${nombreJefe}: "¡Vamos, ${proximo.nombre}!"`);
     sonar("batalla");
       await sleep(800);
       prepararRival(proximo);
@@ -2188,6 +2237,18 @@ async function finalizarJefatura(ganoJugador) {
       estado.jugador.defensaMod = 1;
       actualizarUI();
       pintarMenu();
+      return;
+    }
+    if (estado.jefeNPC) {
+      sonar("victoria");
+      log(`🎉 ¡VENCISTE A ${estado.jefeNPC.toUpperCase()}!`, "destacado");
+      vibrar([80, 50, 80]);
+      estado.vencidos[estado.jefeNPC] = true;
+      estado.monedas += estado.premioNPC;
+      const premio = estado.premioNPC;
+      estado.jefeNPC = null;
+      await sleep(1000);
+      salirAlMapa(`💸 Premio de ${premio} 💰. ¡Los entrenadores del CAMINO ZIGZAG no son broma!`);
       return;
     }
     sonar("medalla");
@@ -2200,7 +2261,8 @@ async function finalizarJefatura(ganoJugador) {
     return;
   }
   sonar("derrota");
-  log(`MIGRA: "Vuelve cuando entrenes más, chama."`);
+  log(`${nombreJefe}: "Vuelve cuando entrenes más, chama."`);
+  estado.jefeNPC = null;
   await sleep(900);
   curarEquipo();
   salirAlMapa("Migra te mandó a entrenar… ¡las zonas oscuras te esperan!");
@@ -2256,7 +2318,7 @@ function pintarMapa() {
       c.style.backgroundImage = fondoCasilla(x, y);
       const npc = NPCS.find((n) => n.area === estado.area && n.x === x && n.y === y);
       if (npc) {
-        c.classList.add("npc" + (npc.jefe ? " jefe" : ""));
+        c.classList.add("npc" + (npc.jefe ? " jefe" : "") + (npc.entrenador ? " entrenador" : ""));
         c.innerHTML = `<img class="pixel-npc" alt="${npc.nombre}" src="${datosPixel("npc:" + npc.nombre, PIX_PERSONA, paletaPersona(npc))}">`;
       }
       const obj = estado.objetos.find((o) => o.x === x && o.y === y);
@@ -2329,6 +2391,10 @@ function mover(dx, dy) {
   }
   const npc = NPCS.find((n) => n.area === estado.area && n.x === nx && n.y === ny);
   if (npc) {
+    if (npc.entrenador && !estado.vencidos[npc.nombre]) {
+      retarEntrenador(npc);
+      return;
+    }
     if (npc.jefe) {
       if (estado.medallaMigra) {
         sonar("habla");
@@ -2431,6 +2497,8 @@ function entrarMapa() {
   estado.paso = 0;
   estado.guardado = {};
   estado.jefatura = false;
+  estado.vencidos = {};
+  estado.jefeNPC = null;
   curarEquipo();
   generarZonas(13, PRADO);
   generarObjetos();

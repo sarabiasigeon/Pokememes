@@ -91,11 +91,13 @@ Camina hasta el **borde derecho** del mapa y lo cruzarás al siguiente área (ta
 
 1. **CAMINO ZIGZAG**: senderos de tierra en **zigzag de tramos rectos y anchos (3 casillas)** — abajo, izquierda, abajo, izquierda... — entre paredes de roca 🪨, con **rutas alternas** (atajo por el centro o vuelta larga por abajo). La **entrada es una mediana** 🚧: un hueco visible entre dos vallas de madera por el que se entra desde la ruta.
 2. **VALLAS de un solo sentido** 🚧: como en los Pokémon clásicos, no puedes pasarlas **de frente**, pero desde arriba **¡las saltas!** (con su sonidito de brinco). Solo caes hacia abajo: para volver, rodea por el camino. Hay hasta un **bolsillo secreto** nada más entrar si saltas la valla correcta.
-3. **PRADO LABERINTO**: el tramo final es un gran laberinto de hierba alta 🌿 con **4 zonas oscuras** 🌑 de pokememes **Nv. 4–7**, filas de vallas que solo se cruzan brincando hacia abajo y una **salida por la esquina este** que desemboca en el pueblo. También hay **3 objetos** escondidos y a **DOÑA VALLA** 👩🏽 en el cruce, que te explica el truco de las vallas.
-4. Al otro lado queda **PUEBLO MACHACA**, con casas nuevas (Doña Marta y el Novato Chino te ponen en contexto) y el **GIMNASIO** 🏟️ de color morado.
-5. Choca contra **LÍDER MIGRA** 👨🏾 (puedes hablarle, pero si quieres la medalla tienes que pelear): batalla de gimnasio contra **2 pokememes seguidos** — Incapie Nv. 9 y Machete Oxidado Nv. 10 — sin opción de captura.
-5. Si le ganas: 🏅 **MEDALLA BIGATA** + **200 💰**, y la medalla se queda luciendo en tu mochila para siempre.
-6. Si pierdes, Migra te cura el equipo y te manda a entrenar a las zonas oscuras (puedes reintentar cuando quieras).
+3. **PRADO LABERINTO**: el tramo final es un gran laberinto de hierba alta 🌿 con **4 zonas oscuras** 🌑 de pokememes **Nv. 4–7**, filas de vallas que solo se cruzan brincando hacia abajo, un **pilar de roca** que obliga a rodear y una **salida por la esquina este** que desemboca en el pueblo. Sus **FALSAS SALIDAS** esconden tesoros: un **Caramelo Raro** 🍬 en el callejón oeste (con salto secreto de vuelta al camino) y un **Zapato Dorado** 👟 en el mirador norte. Y ojo: hay una **puerta oculta** en la esquina oeste para regresar si te equivocas de brinco.
+4. **ENTRENADORES del camino** ⚔️: 4 peleadores te cortan el paso y solo se puede responder a golpes — **PIBE MOTO** 👦🏼 (pasillo central), **DON FRENO** 🧔🏾 (pasillo bajo), **VIGIA DEL PRADO** 👮🏽 (dentro del laberinto, con su Valla Dolid) y **NENA BRINCO** 👧🏻 (el mirador secreto del laberinto). Cada uno saca 2 pokememes seguidos, sin captura, y al vencerlos te pagan un premio 💰 (60 a 120). Ya vencidos, se quedan en su sitio charlando.
+5. También patrulla el cruce **DOÑA VALLA** 👩🏽, que te explica el truco de las vallas.
+6. Al otro lado queda **PUEBLO MACHACA**, con casas nuevas (Doña Marta y el Novato Chino te ponen en contexto) y el **GIMNASIO** 🏟️ de color morado.
+7. Choca contra **LÍDER MIGRA** 👨🏾 (puedes hablarle, pero si quieres la medalla tienes que pelear): batalla de gimnasio contra **2 pokememes seguidos** — Incapie Nv. 9 y Machete Oxidado Nv. 10 — sin opción de captura.
+8. Si le ganas: 🏅 **MEDALLA BIGATA** + **200 💰**, y la medalla se queda luciendo en tu mochila para siempre.
+9. Si pierdes, Migra te cura el equipo y te manda a entrenar a las zonas oscuras (puedes reintentar cuando quieras).
 7. Con la medalla en el bolsillo, Migra ya no da revancha: "¡Sigue cazando, campeón!".
 
 ## Estructura
