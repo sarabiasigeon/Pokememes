@@ -101,7 +101,7 @@ De camino de PUEBLO BIGATO a PUEBLO MACHACA cruzas un área nueva: la **arena se
 
 ## Pueblo Machaca 🏟️ y el Líder Migra
 
-Al final de la arena del río, cruzando el **borde derecho**, llega el siguiente área (también puedes volver pisando el borde izquierdo). Como en los juegos originales, al pisar el borde **la pantalla entera se desliza en la dirección del paso** y la zona nueva entra desde el lado contrario, con la cámara siguiendo al jugador en todo momento:
+Al final de la arena del río, cruzando el **borde derecho**, llega el siguiente área (también puedes volver pisando el borde izquierdo). Como en los juegos originales, pisar el borde es **un paso más**: sin pausas ni pantallas de carga — das el paso y ya estás caminando por la zona nueva con la cámara siguiéndote.
 
 1. Al este del RÍO BIGATO queda **PUEBLO MACHACA**, con casas nuevas (Doña Marta y el Novato Chino te ponen en contexto) y el **GIMNASIO** 🏟️ de color morado., con casas nuevas (Doña Marta y el Novato Chino te ponen en contexto) y el **GIMNASIO** 🏟️ de color morado.
 2. Choca contra **LÍDER MIGRA** 👨🏾 (puedes hablarle, pero si quieres la medalla tienes que pelear): batalla de gimnasio contra **2 pokememes seguidos** — Incapie Nv. 9 y Machete Oxidado Nv. 10 — sin opción de captura.
