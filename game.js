@@ -284,12 +284,12 @@ const CAMINO = new Set();
 });
 
 const PRADO2 = new Set();
-[[13, 18, 6, 7], [19, 19, 6, 6], [13, 19, 2, 2], [13, 13, 3, 4], [19, 19, 3, 4], [15, 17, 1, 1], [19, 19, 5, 5], [13, 19, 9, 9], [19, 19, 8, 8], [13, 13, 8, 8], [0, 1, 4, 5], [6, 9, 6, 6]].forEach(([x0, x1, y0, y1]) => {
+[[13, 18, 6, 7], [19, 19, 6, 6], [13, 19, 2, 2], [13, 13, 3, 4], [19, 19, 3, 4], [15, 17, 1, 1], [19, 19, 5, 5], [13, 19, 9, 9], [19, 19, 8, 8], [13, 13, 8, 8], [0, 1, 4, 5], [6, 9, 6, 6], [4, 9, 0, 0], [6, 11, 3, 3], [5, 12, 7, 7]].forEach(([x0, x1, y0, y1]) => {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) PRADO2.add(x + "," + y);
 });
 
 const VALLAS = new Set();
-[[0, 0, 0, 0], [0, 0, 2, 2], [0, 1, 3, 3], [13, 18, 5, 5], [14, 18, 8, 8], [19, 19, 7, 7]].forEach(([x0, x1, y0, y1]) => {
+[[0, 0, 0, 0], [0, 0, 2, 2], [0, 1, 3, 3], [4, 9, 1, 1], [6, 11, 4, 4], [5, 12, 8, 8], [13, 18, 5, 5], [14, 18, 8, 8], [19, 19, 7, 7]].forEach(([x0, x1, y0, y1]) => {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) VALLAS.add(x + "," + y);
 });
 
@@ -348,11 +348,11 @@ const NPCS = [
     "Las VALLAS 🚧 no se pasan de frente... pero desde arriba ¡SALTA! Solo caes hacia abajo, ¿eh?",
     "El laberinto se cruza brincando vallas hacia abajo: entra por la boca sur y sal por la esquina este. MIGRA te espera."
   ]},
-  { area: 2, x: 7, y: 4, cara: "👦🏼", nombre: "PIBE MOTO", entrenador: true, premio: 60, equipo: [["banana", 5], ["pigeon", 5]], pixel: { pelo: "#2b2b2b", piel: "#c68642", camisa: "#e5484d", pantalon: "#3b4a63" }, lineas: [
+  { area: 2, x: 4, y: 4, cara: "👦🏼", nombre: "PIBE MOTO", entrenador: true, premio: 60, equipo: [["banana", 5], ["pigeon", 5]], pixel: { pelo: "#2b2b2b", piel: "#c68642", camisa: "#e5484d", pantalon: "#3b4a63" }, lineas: [
     "¡Ay no, mi Banana Negra quedó hecha puré!",
     "Mi vieja me va a regañar por perder las monedas."
   ]},
-  { area: 2, x: 9, y: 8, cara: "🧔🏾", nombre: "DON FRENO", entrenador: true, premio: 80, equipo: [["jellyfit", 6], ["incapie", 6]], pixel: { pelo: "#4a3220", piel: "#8d5a34", camisa: "#3a6ea5", pantalon: "#333a45" }, lineas: [
+  { area: 2, x: 9, y: 7, cara: "🧔🏾", nombre: "DON FRENO", entrenador: true, premio: 80, equipo: [["jellyfit", 6], ["incapie", 6]], pixel: { pelo: "#4a3220", piel: "#8d5a34", camisa: "#3a6ea5", pantalon: "#333a45" }, lineas: [
     "¡Me ganaste limpio, chamo!",
     "La próxima bajo con equipo de gimnasio."
   ]},
