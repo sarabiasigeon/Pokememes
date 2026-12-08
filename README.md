@@ -64,7 +64,7 @@ Extras: golpes críticos, envenenamiento por óxido, curaciones, chips de estado
 
 Pulsa **🗺️ EXPLORAR EL MAPA** en el título para jugar el modo de exploración:
 
-1. Elige tu monstruo inicial (Nv. 5) y aparecerás en un mapa de 20×10 casillas. Tu personaje es un entrenador 2D que lleva en la **cabeza al pokememe activo** (cámbialo tocando a un miembro del equipo). El mapa se ve **completo en vertical** (las 10 filas de una vez, para que siempre veas por dónde van los caminos y las falsas salidas del laberinto) y si tu pantalla es estrecha, la cámara sigue al jugador hacia los lados. Pulsa el botón **📦 MOCHILA** para abrir tu inventario: ahí están los objetos (poción, zapato, caramelo), las monedas 💰, la medalla 🏅 y los **MINIMAPAS de las 3 áreas de un vistazo** (Ruta Bigato, Camino Zigzag con sus pasillos y prado laberíntico, y Pueblo Machaca). El área actual va resaltada y grande, las otras en pequeñito. Se ven pueblos 🟩/edificios (tienda azul, centro rojo, gimnasio morado), caminos, rocas, vallas, zonas oscuras, objetos escondidos (puntos amarillos) y **tu posición con un punto rojo parpadeante**.
+1. Elige tu monstruo inicial (Nv. 5) y aparecerás en un mapa de 20×10 casillas. Tu personaje es un entrenador 2D que lleva en la **cabeza al pokememe activo** (cámbialo tocando a un miembro del equipo). El mapa se ve **completo en vertical** (las 10 filas de una vez) y si tu pantalla es estrecha, la cámara sigue al jugador hacia los lados. Pulsa el botón **📦 MOCHILA** para abrir tu inventario: ahí están los objetos (poción, zapato, caramelo), las monedas 💰 y la medalla 🏅.
 2. Al oeste está **PUEBLO BIGATO**, de 10×9 casillas (el tamaño exacto de la pantalla de los primeros Pokémon de Game Boy):
    - 🏪 **TIENDA**: compra con monedas 💰 (🧪 Poción 30, 👟 Zapato Dorado 50, 🍬 Caramelo Raro 80).
    - 🏥 **Centro Pokememe** (casa roja): cura a tu equipo gratis.
@@ -72,7 +72,7 @@ Pulsa **🗺️ EXPLORAR EL MAPA** en el título para jugar el modo de exploraci
    - **4 NPCs** (Profe Ratón, Niño Turbo, Abuela Katia, Corredor Novato): chócalos para que te expliquen cómo funciona todo.
 3. Muévete con el **D-pad táctil** (en móvil) o con **WASD / flechas** del teclado.
 4. Los otros 8 pokememes se esconden en el **PRADO ALTO** 🌿: toda la maleza está junta en una sola mancha de hierba alta al este del pueblo (y otro prado igual al este de Pueblo Machaca). Dentro del prado, las **ZONAS OSCURAS** 🌑 te dicen **DÓNDE** hay un pokememe, pero **NO CUÁL** te saltará hasta que pisas la zona (Nv. 2–5).
-5. **Objetos sueltos** 🧪👟🍬 brillan por las rutas: písalos para guardarlos en la mochila (úsala desde la barra del mapa).
+5. **Objetos sueltos** 🧪👟🍬 brillan por las rutas: písalos para guardarlos en la mochila (ábrela con el botón 📦 MOCHILA).
 6. Ganas **monedas** 💰 por derrotar (10 + nivel×4) o capturar (+15) pokememes.
 7. En las batallas silvestres aparece el botón **⚽ CAPTURAR**: lanza el Zapato Poké con estas probabilidades según el HP del rival:
    - HP del rival alto (verde): **15%**
@@ -85,20 +85,15 @@ Pulsa **🗺️ EXPLORAR EL MAPA** en el título para jugar el modo de exploraci
 
 Subir de nivel importa: un Pigeon Nv. 5 tiene 147 HP; a Nv. 14 ya llega con 219 HP y mucho más ataque.
 
-## Camino Zigzag 🚧 y Pueblo Machaca 🏟️
+## Pueblo Machaca 🏟️ y el Líder Migra
 
-Camina hasta el **borde derecho** del mapa y lo cruzarás al siguiente área (también puedes volver pisando el borde izquierdo):
+Camina hasta el **borde derecho** del mapa y lo cruzarás directo al siguiente área (también puedes volver pisando el borde izquierdo):
 
-1. **CAMINO ZIGZAG**: senderos de tierra en **zigzag de tramos rectos y anchos (3 casillas)** — abajo, izquierda, abajo, izquierda... — entre paredes de roca 🪨. Cada pasillo está **dividido por una valla** 🚧 en dos carriles: el de abajo es tierra firme y el de arriba suele ser **hierba alta** 🌿 (con sus zonas oscuras): se entra por el hueco del inicio y se sale **brincando la valla hacia abajo**. La **entrada es una mediana** 🚧: un hueco visible entre dos vallas de madera por el que se entra desde la ruta.
-2. **VALLAS de un solo sentido** 🚧: como en los Pokémon clásicos, no puedes pasarlas **de frente**, pero desde arriba **¡las saltas!** (con su sonidito de brinco). Solo caes hacia abajo: para volver, rodea por el camino. Hay hasta un **bolsillo secreto** nada más entrar si saltas la valla correcta.
-3. **PRADO LABERINTO**: el tramo final es un gran laberinto de hierba alta 🌿 con **4 zonas oscuras** 🌑 de pokememes **Nv. 4–7**, filas de vallas que solo se cruzan brincando hacia abajo, un **pilar de roca** que obliga a rodear y una **salida por la esquina este** que desemboca en el pueblo. Sus **FALSAS SALIDAS** esconden tesoros: un **Caramelo Raro** 🍬 en el callejón oeste (con salto secreto de vuelta al camino) y un **Zapato Dorado** 👟 en el mirador norte. Y ojo: hay una **puerta oculta** en la esquina oeste para regresar si te equivocas de brinco.
-4. **ENTRENADORES del camino** ⚔️: 4 peleadores te cortan el paso y solo se puede responder a golpes — **PIBE MOTO** 👦🏼 (pasillo central), **DON FRENO** 🧔🏾 (pasillo bajo), **VIGIA DEL PRADO** 👮🏽 (dentro del laberinto, con su Valla Dolid) y **NENA BRINCO** 👧🏻 (el mirador secreto del laberinto). Cada uno saca 2 pokememes seguidos, sin captura, y al vencerlos te pagan un premio 💰 (60 a 120). Ya vencidos, se quedan en su sitio charlando.
-5. También patrulla el cruce **DOÑA VALLA** 👩🏽, que te explica el truco de las vallas.
-6. Al otro lado queda **PUEBLO MACHACA**, con casas nuevas (Doña Marta y el Novato Chino te ponen en contexto) y el **GIMNASIO** 🏟️ de color morado.
-7. Choca contra **LÍDER MIGRA** 👨🏾 (puedes hablarle, pero si quieres la medalla tienes que pelear): batalla de gimnasio contra **2 pokememes seguidos** — Incapie Nv. 9 y Machete Oxidado Nv. 10 — sin opción de captura.
-8. Si le ganas: 🏅 **MEDALLA BIGATA** + **200 💰**, y la medalla se queda luciendo en tu mochila para siempre.
-9. Si pierdes, Migra te cura el equipo y te manda a entrenar a las zonas oscuras (puedes reintentar cuando quieras).
-7. Con la medalla en el bolsillo, Migra ya no da revancha: "¡Sigue cazando, campeón!".
+1. Al este de la RUTA BIGATO, al otro lado del prado, queda **PUEBLO MACHACA**, con casas nuevas (Doña Marta y el Novato Chino te ponen en contexto) y el **GIMNASIO** 🏟️ de color morado.
+2. Choca contra **LÍDER MIGRA** 👨🏾 (puedes hablarle, pero si quieres la medalla tienes que pelear): batalla de gimnasio contra **2 pokememes seguidos** — Incapie Nv. 9 y Machete Oxidado Nv. 10 — sin opción de captura.
+3. Si le ganas: 🏅 **MEDALLA BIGATA** + **200 💰**, y la medalla se queda luciendo en tu mochila para siempre.
+4. Si pierdes, Migra te cura el equipo y te manda a entrenar a las zonas oscuras (puedes reintentar cuando quieras).
+5. Con la medalla en el bolsillo, Migra ya no da revancha: "¡Sigue cazando, campeón!".
 
 ## Estructura
 
