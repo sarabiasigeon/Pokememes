@@ -284,7 +284,7 @@ const CAMINO = new Set();
 });
 
 const PRADO2 = new Set();
-[[13, 19, 6, 7], [13, 19, 2, 2], [13, 13, 3, 4], [19, 19, 3, 4], [15, 17, 1, 1], [19, 19, 5, 5], [13, 19, 9, 9], [19, 19, 8, 8], [13, 13, 8, 8], [0, 1, 4, 5], [6, 9, 6, 6]].forEach(([x0, x1, y0, y1]) => {
+[[13, 18, 6, 7], [19, 19, 6, 6], [13, 19, 2, 2], [13, 13, 3, 4], [19, 19, 3, 4], [15, 17, 1, 1], [19, 19, 5, 5], [13, 19, 9, 9], [19, 19, 8, 8], [13, 13, 8, 8], [0, 1, 4, 5], [6, 9, 6, 6]].forEach(([x0, x1, y0, y1]) => {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) PRADO2.add(x + "," + y);
 });
 
@@ -293,7 +293,7 @@ const VALLAS = new Set();
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) VALLAS.add(x + "," + y);
 });
 
-const RUTA2 = new Set([...CAMINO, ...PRADO2].filter((c) => c !== "11,6"));
+const RUTA2 = new Set([...CAMINO, ...PRADO2].filter((c) => c !== "11,6" && !VALLAS.has(c)));
 
 const PRADO = new Set();
 [[14, 19, 0, 9], [13, 19, 2, 7]].forEach(([x0, x1, y0, y1]) => {
@@ -1819,7 +1819,7 @@ function pintarMapa() {
       const c = document.createElement("div");
       c.className = "casilla";
       if (estado.area === 2) {
-        c.classList.add(CAMINO.has(x + "," + y) ? "camino" : "roca");
+        c.classList.add(VALLAS.has(x + "," + y) ? "valla" : PRADO2.has(x + "," + y) ? "prado2" : CAMINO.has(x + "," + y) ? "camino" : "roca");
       } else {
         const ed = EDIFICIOS.find((e) => e.area === estado.area && x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
         if (ed) {
@@ -1845,8 +1845,9 @@ function pintarMapa() {
       if (enZona) {
         c.classList.add("oscura");
         const variante = (x * 7 + y * 13) % 2;
-        c.style.backgroundImage = PRADO2.has(x + "," + y)
-          ? fondoPixel("hierbaOscura" + variante, PIX_HIERBA, PIX_PALETAS.hierbaOscura[variante])
+        const enPradoZona = PRADO.has(x + "," + y) || PRADO2.has(x + "," + y);
+        c.style.backgroundImage = enPradoZona
+          ? fondoPixel("pradoOscuro" + variante, variante === 0 ? PIX_HIERBA_ALTA_A : PIX_HIERBA_ALTA_B, PIX_PALETAS.hierbaOscura[variante])
           : fondoPixel("caminoOscuro" + variante, PIX_TIERRA, PIX_PALETAS.caminoOscuro[variante]);
       }
       if (estado.posJugador.x === x && estado.posJugador.y === y) {
@@ -1858,10 +1859,11 @@ function pintarMapa() {
         const enEd = EDIFICIOS.some((e) => e.area === estado.area && x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
         const enPiso = x < (estado.area === 3 ? PUEBLO2.w : PUEBLO.w) && y < PUEBLO.h;
         const varianteCasilla = (x * 7 + y * 13) % 2;
-        if (estado.area !== 2 && !enEd && !enPiso) {
+        const enPrado2 = estado.area === 2 && PRADO2.has(x + "," + y);
+        if ((!enEd && !enPiso && estado.area !== 2) || enPrado2) {
           const frente = document.createElement("div");
           frente.className = "hierba-frente";
-          const enPrado = PRADO.has(x + "," + y);
+          const enPrado = enPrado2 || PRADO.has(x + "," + y);
           frente.style.backgroundImage = fondoPixel((enPrado ? "pradoFrente" : "hierbaFrente") + varianteCasilla, enPrado ? (varianteCasilla === 0 ? PIX_HIERBA_ALTA_A : PIX_HIERBA_ALTA_B) : (varianteCasilla === 0 ? PIX_HIERBA_A : PIX_HIERBA_B), PIX_PALETAS.hierba[varianteCasilla]);
           c.appendChild(frente);
         }
