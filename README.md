@@ -89,11 +89,11 @@ Subir de nivel importa: un Pigeon Nv. 5 tiene 147 HP; a Nv. 14 ya llega con 219 
 
 Camina hasta el **borde derecho** del mapa y lo cruzarás al siguiente área (también puedes volver pisando el borde izquierdo):
 
-1. **CAMINO ZIGZAG**: un sendero de tierra en **zigzag de tramos rectos** (derecha, izquierda, derecha...) entre paredes de roca 🪨. La **entrada es una mediana** 🚧: un hueco visible entre dos vallas de madera por el que se entra desde la ruta.
-2. **VALLAS de un solo sentido** 🚧: como en los Pokémon clásicos, no puedes pasarlas **de frente**, pero desde arriba **¡las saltas!** (con su sonidito de brinco). Solo caes hacia abajo: para volver, rodea por el camino.
-3. **PRADOS ALTOS junto a las vallas**: tras cada valla hay hierba alta escondida con **3 zonas oscuras** 🌑 de pokememes **Nv. 4–7**, más un gran prado final antes de llegar. También hay **2 objetos** escondidos y a **DOÑA VALLA** 👩🏽 en la placita del camino, que te explica el truco de las vallas.
-3. Al otro lado queda **PUEBLO MACHACA**, con casas nuevas (Doña Marta y el Novato Chino te ponen en contexto) y el **GIMNASIO** 🏟️ de color morado.
-4. Choca contra **LÍDER MIGRA** 👨🏾 (puedes hablarle, pero si quieres la medalla tienes que pelear): batalla de gimnasio contra **2 pokememes seguidos** — Incapie Nv. 9 y Machete Oxidado Nv. 10 — sin opción de captura.
+1. **CAMINO ZIGZAG**: senderos de tierra en **zigzag de tramos rectos y anchos (3 casillas)** — abajo, izquierda, abajo, izquierda... — entre paredes de roca 🪨, con **rutas alternas** (atajo por el centro o vuelta larga por abajo). La **entrada es una mediana** 🚧: un hueco visible entre dos vallas de madera por el que se entra desde la ruta.
+2. **VALLAS de un solo sentido** 🚧: como en los Pokémon clásicos, no puedes pasarlas **de frente**, pero desde arriba **¡las saltas!** (con su sonidito de brinco). Solo caes hacia abajo: para volver, rodea por el camino. Hay hasta un **bolsillo secreto** nada más entrar si saltas la valla correcta.
+3. **PRADO LABERINTO**: el tramo final es un gran laberinto de hierba alta 🌿 con **4 zonas oscuras** 🌑 de pokememes **Nv. 4–7**, filas de vallas que solo se cruzan brincando hacia abajo y una **salida por la esquina este** que desemboca en el pueblo. También hay **3 objetos** escondidos y a **DOÑA VALLA** 👩🏽 en el cruce, que te explica el truco de las vallas.
+4. Al otro lado queda **PUEBLO MACHACA**, con casas nuevas (Doña Marta y el Novato Chino te ponen en contexto) y el **GIMNASIO** 🏟️ de color morado.
+5. Choca contra **LÍDER MIGRA** 👨🏾 (puedes hablarle, pero si quieres la medalla tienes que pelear): batalla de gimnasio contra **2 pokememes seguidos** — Incapie Nv. 9 y Machete Oxidado Nv. 10 — sin opción de captura.
 5. Si le ganas: 🏅 **MEDALLA BIGATA** + **200 💰**, y la medalla se queda luciendo en tu mochila para siempre.
 6. Si pierdes, Migra te cura el equipo y te manda a entrenar a las zonas oscuras (puedes reintentar cuando quieras).
 7. Con la medalla en el bolsillo, Migra ya no da revancha: "¡Sigue cazando, campeón!".

@@ -276,21 +276,21 @@ const MAPA_FILAS = 10;
 const PUEBLO = { x0: 0, y0: 0, w: 10, h: 9 };
 const PUEBLO2 = { w: 10, h: 9 };
 const CAMINO = new Set();
-[[0, 11, 1, 1], [11, 11, 2, 3], [5, 11, 3, 3], [5, 5, 4, 5], [5, 13, 5, 5], [6, 8, 6, 6], [13, 13, 6, 7], [7, 9, 7, 7], [7, 7, 8, 8], [7, 19, 8, 8]].forEach(([x0, x1, y0, y1]) => {
+[[0, 9, 0, 2], [9, 11, 0, 4], [2, 11, 3, 5], [2, 4, 3, 9], [2, 12, 7, 9], [10, 12, 5, 9]].forEach(([x0, x1, y0, y1]) => {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) CAMINO.add(x + "," + y);
 });
 
 const PRADO2 = new Set();
-[[1, 4, 3, 3], [10, 12, 7, 7], [14, 18, 7, 7], [8, 17, 9, 9]].forEach(([x0, x1, y0, y1]) => {
+[[13, 19, 6, 7], [13, 19, 2, 4], [19, 19, 5, 5], [13, 19, 8, 9], [0, 1, 4, 5], [6, 9, 6, 6]].forEach(([x0, x1, y0, y1]) => {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) PRADO2.add(x + "," + y);
 });
 
 const VALLAS = new Set();
-[[1, 4, 2, 2], [10, 12, 6, 6], [0, 0, 0, 0], [0, 0, 2, 2], [19, 19, 7, 7], [19, 19, 9, 9]].forEach(([x0, x1, y0, y1]) => {
+[[0, 0, 0, 0], [0, 0, 2, 2], [0, 1, 3, 3], [13, 18, 5, 5], [13, 18, 8, 8], [19, 19, 7, 7]].forEach(([x0, x1, y0, y1]) => {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) VALLAS.add(x + "," + y);
 });
 
-const RUTA2 = new Set([...CAMINO, ...PRADO2].filter((c) => c !== "7,6"));
+const RUTA2 = new Set([...CAMINO, ...PRADO2].filter((c) => c !== "11,6"));
 
 const PRADO = new Set();
 [[14, 19, 0, 9], [13, 19, 2, 7]].forEach(([x0, x1, y0, y1]) => {
@@ -340,10 +340,10 @@ const NPCS = [
     "Yo entré caminando y salí corriendo.",
     "Cuando le ganes a Migra, ¡enséñame la medalla!"
   ]},
-  { area: 2, x: 7, y: 6, cara: "👩🏽", nombre: "DOÑA VALLA", pixel: { pelo: "#3d2b1f", piel: "#a5683f", camisa: "#5cb85c", pantalon: "#6b4a2f" }, lineas: [
-    "Este es el CAMINO ZIGZAG: doblez tras doblez hasta Pueblo Machaca.",
+  { area: 2, x: 11, y: 6, cara: "👩🏽", nombre: "DOÑA VALLA", pixel: { pelo: "#3d2b1f", piel: "#a5683f", camisa: "#5cb85c", pantalon: "#6b4a2f" }, lineas: [
+    "Este es el CAMINO ZIGZAG: dobleces anchos de a tres casillas y al final un PRADO LABERINTO hasta Pueblo Machaca.",
     "Las VALLAS 🚧 no se pasan de frente... pero desde arriba ¡SALTA! Solo caes hacia abajo, ¿eh?",
-    "Los prados escondidos tras las vallas guardan pokememes duros. Al final te espera MIGRA."
+    "El laberinto se cruza brincando vallas hacia abajo: entra por la boca sur y sal por la esquina este. MIGRA te espera."
   ]}
 ];
 const OBJETO_ICONO = { pocion: "🧪", caramelo: "🍬", zapato: "👟" };
@@ -1655,8 +1655,8 @@ function cambiarArea(nueva, entrada) {
     estado.zonas = g.zonas.filter((z) => !(z.id in estado.equipo));
     estado.objetos = g.objetos;
   } else if (nueva === 2) {
-    generarZonas(0, PRADO2, 3, 2);
-    generarObjetos(0, RUTA2, 2);
+    generarZonas(0, PRADO2, 4, 2);
+    generarObjetos(0, RUTA2, 3);
   } else {
     generarZonas(13, PRADO);
     generarObjetos();
@@ -1664,7 +1664,7 @@ function cambiarArea(nueva, entrada) {
   cerrarTienda();
   pintarMapa();
   $("#mapa-mensaje").textContent = `🚶 Llegaste a ${NOMBRES_AREA[nueva]}.` + (nueva === 2
-    ? " Entraste por la mediana. Sigue el sendero en zigzag y brinca las vallas hacia los prados… ¡algo se mueve en la hierba alta!"
+    ? " Entraste por la mediana. Dobleces anchos en zigzag y al final un prado laberíntico: brinca las vallas hacia abajo… ¡algo se mueve en la hierba alta!"
     : nueva === 3 ? " El GIMNASIO 🏟️ está aquí. Su líder: MIGRA." : " ¡De vuelta a casa!");
   sonar("area");
 }
