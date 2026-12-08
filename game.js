@@ -1841,6 +1841,7 @@ function pintarEquipo() {
 
 
 function camara() {
+  if (estado.salvaje || estado.jefatura) return;
   const cam = $("#mapa-camara");
   const mapa = $("#mapa");
   if (!cam || !mapa || !mapa.children.length) return;
