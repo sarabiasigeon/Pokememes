@@ -761,15 +761,27 @@ const MAPA_FILAS = 10;
 const PUEBLO = { x0: 0, y0: 0, w: 10, h: 9 };
 const PUEBLO2 = { w: 10, h: 9 };
 const CAMINO = new Set();
-[[0, 4, 5, 6], [4, 5, 2, 6], [4, 12, 2, 3], [12, 13, 2, 7], [12, 17, 6, 7], [17, 18, 3, 7], [17, 19, 3, 4]].forEach(([x0, x1, y0, y1]) => {
+[[0, 11, 1, 1], [11, 11, 2, 3], [5, 11, 3, 3], [5, 5, 4, 5], [5, 13, 5, 5], [6, 8, 6, 6], [13, 13, 6, 7], [7, 9, 7, 7], [7, 7, 8, 8], [7, 19, 8, 8]].forEach(([x0, x1, y0, y1]) => {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) CAMINO.add(x + "," + y);
 });
+
+const PRADO2 = new Set();
+[[1, 4, 3, 3], [10, 12, 7, 7], [14, 18, 7, 7], [8, 17, 9, 9]].forEach(([x0, x1, y0, y1]) => {
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) PRADO2.add(x + "," + y);
+});
+
+const VALLAS = new Set();
+[[1, 4, 2, 2], [10, 12, 6, 6], [0, 0, 0, 0], [0, 0, 2, 2], [19, 19, 7, 7], [19, 19, 9, 9]].forEach(([x0, x1, y0, y1]) => {
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) VALLAS.add(x + "," + y);
+});
+
+const RUTA2 = new Set([...CAMINO, ...PRADO2].filter((c) => c !== "7,6"));
 
 const PRADO = new Set();
 [[14, 19, 0, 9], [13, 19, 2, 7]].forEach(([x0, x1, y0, y1]) => {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) PRADO.add(x + "," + y);
 });
-const NOMBRES_AREA = { 1: "RUTA BIGATO", 2: "MAZMORRA BIGATO", 3: "PUEBLO MACHACA" };
+const NOMBRES_AREA = { 1: "RUTA BIGATO", 2: "CAMINO ZIGZAG", 3: "PUEBLO MACHACA" };
 const EDIFICIOS = [
   { area: 1, tipo: "tienda", x: 2, y: 1, w: 3, h: 2, puerta: { x: 3, y: 2 } },
   { area: 1, tipo: "casa", x: 7, y: 1, w: 2, h: 2, puerta: { x: 8, y: 2 } },
@@ -809,9 +821,14 @@ const NPCS = [
     "Si te falta vida, el pasto del este tiene objetos tirados."
   ]},
   { area: 3, x: 4, y: 8, cara: "🧒🏽", nombre: "Novato Chino", pixel: { gorra: "#f2c531", piel: "#c98a5a", camisa: "#3b82c4", pantalon: "#4a5a3a" }, lineas: [
-    "En la MAZMORRA hay zonas oscuras con pokememes más fuertes.",
+    "En el CAMINO ZIGZAG los prados esconden pokememes más fuertes.",
     "Yo entré caminando y salí corriendo.",
     "Cuando le ganes a Migra, ¡enséñame la medalla!"
+  ]},
+  { area: 2, x: 7, y: 6, cara: "👩🏽", nombre: "DOÑA VALLA", pixel: { pelo: "#3d2b1f", piel: "#a5683f", camisa: "#5cb85c", pantalon: "#6b4a2f" }, lineas: [
+    "Este es el CAMINO ZIGZAG: doblez tras doblez hasta Pueblo Machaca.",
+    "Las VALLAS 🚧 no se pasan de frente... pero desde arriba ¡SALTA! Solo caes hacia abajo, ¿eh?",
+    "Los prados escondidos tras las vallas guardan pokememes duros. Al final te espera MIGRA."
   ]}
 ];
 const OBJETO_ICONO = { pocion: "🧪", caramelo: "🍬", zapato: "👟" };
@@ -1470,12 +1487,31 @@ const PIX_PERSONA = [
 ".KKK..KKK...",
 ".KKK..KKK..."
 ];
+const PIX_VALLA = [
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGGGGGGGGGG",
+"GPPGGGGGGGGGGPPG",
+"GPPGGGGGGGGGGPPG",
+"GPPGGGGGGGGGGPPG",
+"RRRRRRRRRRRRRRRR",
+"rrrrrrrrrrrrrrrr",
+"GPPGGGGGGGGGGPPG",
+"GPPGGGGGGGGGGPPG",
+"RRRRRRRRRRRRRRRR",
+"rrrrrrrrrrrrrrrr",
+"GPPGGGGGGGGGGPPG",
+"GPPGGGGGGGGGGPPG",
+"GPPGGGGGGGGGGPPG",
+"GPPGGGGGGGGGGPPG"
+];
 const PIX_PALETAS = {
   hierba: [{ G: "#7fbf5a", g: "#5e9c40", F: "#e5484d", Y: "#ffd93b" }, { G: "#86c663", g: "#65a548", F: "#e5484d", Y: "#ffd93b" }],
   hierbaOscura: [{ G: "#3c5a30", g: "#2c451f", F: "#7a2e31", Y: "#9c8530" }, { G: "#416130", g: "#304d24", F: "#7a2e31", Y: "#9c8530" }],
   camino: [{ T: "#b59a6a", t: "#a3885a", L: "#cbb287", d: "#8f7448" }, { T: "#b09565", t: "#9e8355", L: "#c6ad82", d: "#8a6f44" }],
   caminoOscuro: [{ T: "#5f5240", t: "#544837", L: "#6a5c48", d: "#483d2f" }, { T: "#655745", t: "#594d3c", L: "#70614d", d: "#4d4234" }],
   roca: [{ R: "#4a4f58", r: "#33373d", l: "#5c626c" }, { R: "#50555e", r: "#393d45", l: "#626872" }],
+  valla: { G: "#7fbf5a", P: "#6b3f1c", R: "#8a5a2b", r: "#b5813f" },
   piso: [{ P: "#e3d9b8", p: "#c9bc95", q: "#b3a67f" }, { P: "#e6dcbc", p: "#ccc09a", q: "#b6a985" }],
   muroTienda: { M: "#d98f4e", m: "#a56a34", D: "#8a5528", B: "#3a76c4", W: "#f2f4f8", b: "#2b5a9e" },
   muroCasa: { M: "#b0713f", m: "#7d4e29", D: "#6e4523", V: "#4a2d14", W: "#cfe6ef", w: "#ffffff" },
@@ -1506,6 +1542,8 @@ function paletaJugador() {
 function fondoCasilla(x, y) {
   const variante = (x * 7 + y * 13) % 2;
   if (estado.area === 2) {
+    if (VALLAS.has(x + "," + y)) return fondoPixel("valla" + variante, PIX_VALLA, PIX_PALETAS.valla);
+    if (PRADO2.has(x + "," + y)) return fondoPixel("prado2" + variante, variante === 0 ? PIX_HIERBA_ALTA_A : PIX_HIERBA_ALTA_B, PIX_PALETAS.hierba[variante]);
     if (CAMINO.has(x + "," + y)) return fondoPixel("camino" + variante, PIX_TIERRA, PIX_PALETAS.camino[variante]);
     return fondoPixel("roca" + variante, PIX_ROCA, PIX_PALETAS.roca[variante]);
   }
@@ -2102,8 +2140,8 @@ function cambiarArea(nueva, entrada) {
     estado.zonas = g.zonas.filter((z) => !(z.id in estado.equipo));
     estado.objetos = g.objetos;
   } else if (nueva === 2) {
-    generarZonas(0, CAMINO, 3, 2);
-    generarObjetos(0, CAMINO, 2);
+    generarZonas(0, PRADO2, 3, 2);
+    generarObjetos(0, RUTA2, 2);
   } else {
     generarZonas(13, PRADO);
     generarObjetos();
@@ -2111,7 +2149,7 @@ function cambiarArea(nueva, entrada) {
   cerrarTienda();
   pintarMapa();
   $("#mapa-mensaje").textContent = `🚶 Llegaste a ${NOMBRES_AREA[nueva]}.` + (nueva === 2
-    ? " Camina por el sendero… ¡algo se mueve en la oscuridad!"
+    ? " Entraste por la mediana. Sigue el sendero en zigzag y brinca las vallas hacia los prados… ¡algo se mueve en la hierba alta!"
     : nueva === 3 ? " El GIMNASIO 🏟️ está aquí. Su líder: MIGRA." : " ¡De vuelta a casa!");
   sonar("area");
 }
@@ -2231,9 +2269,9 @@ function pintarMapa() {
       if (enZona) {
         c.classList.add("oscura");
         const variante = (x * 7 + y * 13) % 2;
-        c.style.backgroundImage = estado.area === 2
-          ? fondoPixel("caminoOscuro" + variante, PIX_TIERRA, PIX_PALETAS.caminoOscuro[variante])
-          : fondoPixel("hierbaOscura" + variante, PIX_HIERBA, PIX_PALETAS.hierbaOscura[variante]);
+        c.style.backgroundImage = PRADO2.has(x + "," + y)
+          ? fondoPixel("hierbaOscura" + variante, PIX_HIERBA, PIX_PALETAS.hierbaOscura[variante])
+          : fondoPixel("caminoOscuro" + variante, PIX_TIERRA, PIX_PALETAS.caminoOscuro[variante]);
       }
       if (estado.posJugador.x === x && estado.posJugador.y === y) {
         c.classList.add("jugador");
@@ -2261,21 +2299,32 @@ function mover(dx, dy) {
   if (!$("#pantalla-mapa").classList.contains("activa") || estado.salvaje || estado.jefatura) return;
   cerrarTienda();
   if (estado.posJugador.x === MAPA_COLS - 1 && dx === 1) {
-    if (estado.area === 1) cambiarArea(2, { x: 0, y: 5 });
+    if (estado.area === 1) cambiarArea(2, { x: 0, y: 1 });
     else if (estado.area === 2) cambiarArea(3, { x: 0, y: 3 });
     return;
   }
   if (estado.posJugador.x === 0 && dx === -1) {
     if (estado.area === 2) cambiarArea(1, { x: MAPA_COLS - 1, y: Math.min(MAPA_FILAS - 1, Math.max(0, estado.posJugador.y)) });
-    else if (estado.area === 3) cambiarArea(2, { x: MAPA_COLS - 1, y: 3 });
+    else if (estado.area === 3) cambiarArea(2, { x: MAPA_COLS - 1, y: 8 });
     return;
   }
-  const nx = Math.min(MAPA_COLS - 1, Math.max(0, estado.posJugador.x + dx));
-  const ny = Math.min(MAPA_FILAS - 1, Math.max(0, estado.posJugador.y + dy));
+  let nx = Math.min(MAPA_COLS - 1, Math.max(0, estado.posJugador.x + dx));
+  let ny = Math.min(MAPA_FILAS - 1, Math.max(0, estado.posJugador.y + dy));
   if (nx === estado.posJugador.x && ny === estado.posJugador.y) return;
-  if (estado.area === 2 && !CAMINO.has(nx + "," + ny)) {
+  if (estado.area === 2 && VALLAS.has(nx + "," + ny)) {
+    if (dy === 1 && ny + 1 < MAPA_FILAS && (CAMINO.has(nx + "," + (ny + 1)) || PRADO2.has(nx + "," + (ny + 1)))) {
+      ny = ny + 1;
+      sonar("salto");
+      vibrar([20, 30, 20]);
+      $("#mapa-mensaje").textContent = "🚧 ¡Brincaste la valla al estilo Pokémon!";
+    } else {
+      sonar("bloqueo");
+      $("#mapa-mensaje").textContent = "🚧 La valla no se pasa de frente: ¡bríncala desde arriba!";
+      return;
+    }
+  } else if (estado.area === 2 && !CAMINO.has(nx + "," + ny) && !PRADO2.has(nx + "," + ny)) {
     sonar("bloqueo");
-    $("#mapa-mensaje").textContent = "🪨 Pared de roca. Sigue el sendero de la mazmorra.";
+    $("#mapa-mensaje").textContent = "🪨 Pared de roca. Sigue el camino zigzag.";
     return;
   }
   const npc = NPCS.find((n) => n.area === estado.area && n.x === nx && n.y === ny);
@@ -2527,6 +2576,7 @@ function sonar(efecto) {
     case "medalla": [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tono(f, 0.12, "square", 0.06, i * 0.12)); break;
     case "area": tono(400, 0.2, "sine", 0.06, 0, 800); tono(800, 0.2, "sine", 0.04, 0.1, 400); break;
     case "bloqueo": tono(120, 0.1, "sawtooth", 0.07); ruido(0.06, 0.05); break;
+    case "salto": tono(290, 0.09, "square", 0.05, 0, 520); tono(660, 0.12, "square", 0.04, 0.07, 880); break;
     case "error": tono(180, 0.15, "square", 0.06); tono(140, 0.18, "square", 0.06, 0.15); break;
     case "batalla": [262, 330, 392, 523].forEach((f, i) => tono(f, 0.08, "square", 0.06, i * 0.08)); break;
   }
