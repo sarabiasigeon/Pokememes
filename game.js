@@ -1809,6 +1809,41 @@ function pintarEquipo() {
   });
 }
 
+function colorMinimapa(x, y) {
+  if (estado.area === 2) {
+    if (VALLAS.has(x + "," + y)) return "#d9b13b";
+    if (PRADO2.has(x + "," + y)) return "#3f6d28";
+    if (CAMINO.has(x + "," + y)) return "#b09a6f";
+    return "#565d68";
+  }
+  const ed = EDIFICIOS.find((e) => e.area === estado.area && x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
+  if (ed) return ed.tipo === "gimnasio" ? "#7b5cd6" : ed.tipo === "centro" ? "#e05252" : ed.tipo === "tienda" ? "#4d9de0" : "#a97c50";
+  if (x < (estado.area === 3 ? PUEBLO2.w : PUEBLO.w) && y < PUEBLO.h) return "#8fbf6b";
+  if (estado.zonas.some((z) => z.celdas.some((celda) => celda.x === x && celda.y === y))) return "#2e2e2e";
+  return "#a8d48a";
+}
+
+function pintarMinimapa() {
+  const cont = $("#minimapa");
+  if (!cont) return;
+  const titulo = $("#minimapa-titulo");
+  if (titulo) titulo.textContent = NOMBRES_AREA[estado.area] || "";
+  cont.innerHTML = "";
+  for (let y = 0; y < MAPA_FILAS; y++) {
+    for (let x = 0; x < MAPA_COLS; x++) {
+      const m = document.createElement("div");
+      m.className = "m";
+      m.style.background = colorMinimapa(x, y);
+      if (estado.objetos.some((o) => o.x === x && o.y === y)) m.style.background = "#ffd23b";
+      if (estado.posJugador.x === x && estado.posJugador.y === y) {
+        m.style.background = "#ff3b3b";
+        m.classList.add("yo");
+      }
+      cont.appendChild(m);
+    }
+  }
+}
+
 function camara() {
   const cam = $("#mapa-camara");
   const mapa = $("#mapa");
@@ -1891,6 +1926,9 @@ function pintarMapa() {
     }
   }
   camara();
+  pintarMinimapa();
+  const celdaJugador = cont.children[estado.posJugador.y * MAPA_COLS + estado.posJugador.x];
+  if (celdaJugador && typeof celdaJugador.scrollIntoView === "function") celdaJugador.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
 }
 
 window.addEventListener("resize", camara);
