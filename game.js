@@ -1607,23 +1607,30 @@ function pintarMochila() {
   const cont = $("#mochila");
   if (!cont) return;
   cont.innerHTML = "";
+  const fila = document.createElement("div");
+  fila.classList.add("mochila-fila");
   if (estado.medallaMigra) {
     const med = document.createElement("span");
-    med.className = "monedas";
+    med.classList.add("monedas");
     med.textContent = "🏅 Medalla Bigata";
-    cont.appendChild(med);
+    fila.appendChild(med);
   }
   const mon = document.createElement("span");
-  mon.className = "monedas";
+  mon.classList.add("monedas");
   mon.textContent = `💰 ${estado.monedas}`;
-  cont.appendChild(mon);
+  fila.appendChild(mon);
   [["pocion", "🧪 Poción (45 PS)"], ["zapato", "👟 Zapato Dorado (+20%)"], ["caramelo", "🍬 Caramelo (+40 PX)"]].forEach(([tipo, etiqueta]) => {
     const b = document.createElement("button");
-    b.className = "btn-mochila";
+    b.classList.add("btn-mochila");
     b.textContent = `${etiqueta} ×${estado.mochila[tipo]}`;
     b.addEventListener("click", () => usarObjeto(tipo));
-    cont.appendChild(b);
+    fila.appendChild(b);
   });
+  cont.appendChild(fila);
+  const mapas = document.createElement("div");
+  mapas.id = "minimapa-caja";
+  cont.appendChild(mapas);
+  pintarMinimapa(mapas);
 }
 
 function usarObjeto(tipo) {
@@ -1827,13 +1834,12 @@ function colorMinimapaArea(area, x, y) {
   const ed = EDIFICIOS.find((e) => e.area === area && x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
   if (ed) return ed.tipo === "gimnasio" ? "#7b5cd6" : ed.tipo === "centro" ? "#e05252" : ed.tipo === "tienda" ? "#4d9de0" : "#a97c50";
   if (x < (area === 3 ? PUEBLO2.w : PUEBLO.w) && y < PUEBLO.h) return "#8fbf6b";
-  if (area === 1 && PRADO.has(x + "," + y)) return "#7fbf5a";
   if (zonasDeArea(area).some((z) => z.celdas.some((celda) => celda.x === x && celda.y === y))) return "#2e2e2e";
   return "#a8d48a";
 }
 
-function pintarMinimapa() {
-  const caja = $("#minimapa-caja");
+function pintarMinimapa(cont) {
+  const caja = cont || $("#minimapa-caja");
   if (!caja) return;
   caja.innerHTML = "";
   for (let area = 1; area <= 3; area++) {
@@ -2112,6 +2118,13 @@ $("#btn-jugar").addEventListener("click", () => {
   sonar("menu");
   pintarSelección("cadena");
   mostrarPantalla("elegir");
+});
+$("#btn-abrir-mochila").addEventListener("click", () => {
+  sonar("menu");
+  const m = $("#mochila");
+  if (m.classList.contains("abierta")) m.classList.remove("abierta");
+  else m.classList.add("abierta");
+  pintarMochila();
 });
 $("#btn-mapa").addEventListener("click", () => {
   sonar("menu");
