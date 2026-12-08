@@ -71,7 +71,7 @@ Pulsa **🗺️ EXPLORAR EL MAPA** en el título para jugar el modo de exploraci
    - 🏠 **Casa de Doña Yema**: consejos de abuela.
    - **4 NPCs** (Profe Ratón, Niño Turbo, Abuela Katia, Corredor Novato): chócalos para que te expliquen cómo funciona todo.
 3. Muévete con el **D-pad táctil** (en móvil) o con **WASD / flechas** del teclado.
-4. Los otros 8 pokememes se esconden en el **PRADO ALTO** 🌿: toda la maleza está junta en una sola mancha de hierba alta al este del pueblo (y otro prado igual al este de Pueblo Machaca). Dentro del prado, las **ZONAS OSCURAS** 🌑 te dicen **DÓNDE** hay un pokememe, pero **NO CUÁL** te saltará hasta que pisas la zona (Nv. 2–5).
+4. Los otros 8 pokememes se esconden en el **PRADO ALTO** 🌿: toda la maleza está junta en una sola mancha de hierba alta al este del pueblo (y otro prado igual al este de Pueblo Machaca). Dentro del prado, las **ZONAS OSCURAS** 🌑 te dicen **DÓNDE** viven pokememes más fuertes (Nv. 2–5), pero **NO CUÁL** te saltará. Y como en los juegos reales, **nada es obligatorio**: cada paso en la hierba tiene una **probabilidad aleatoria** de encuentro — ±30% dentro de las zonas oscuras (la "hierba oscura" de los originales) y ±10% en la hierba alta normal, con pokememe y nivel aleatorios. Puedes cruzar un prado entero sin que te salte nada… o no.
 5. **Objetos sueltos** 🧪👟🍬 brillan por las rutas: písalos para guardarlos en la mochila (ábrela con el botón 📦 MOCHILA).
 6. Ganas **monedas** 💰 por derrotar (10 + nivel×4) o capturar (+15) pokememes.
 7. En las batallas silvestres aparece el botón **⚽ CAPTURAR**: lanza el Zapato Poké con estas probabilidades según el HP del rival:
@@ -101,7 +101,7 @@ De camino de PUEBLO BIGATO a PUEBLO MACHACA cruzas un área nueva: la **arena se
 
 ## Pueblo Machaca 🏟️ y el Líder Migra
 
-Al final de la arena del río, cruzando el **borde derecho**, llega el siguiente área (también puedes volver pisando el borde izquierdo):
+Al final de la arena del río, cruzando el **borde derecho**, llega el siguiente área (también puedes volver pisando el borde izquierdo). Como en los juegos originales, al pisar el borde **la pantalla entera se desliza en la dirección del paso** y la zona nueva entra desde el lado contrario, con la cámara siguiendo al jugador en todo momento:
 
 1. Al este del RÍO BIGATO queda **PUEBLO MACHACA**, con casas nuevas (Doña Marta y el Novato Chino te ponen en contexto) y el **GIMNASIO** 🏟️ de color morado., con casas nuevas (Doña Marta y el Novato Chino te ponen en contexto) y el **GIMNASIO** 🏟️ de color morado.
 2. Choca contra **LÍDER MIGRA** 👨🏾 (puedes hablarle, pero si quieres la medalla tienes que pelear): batalla de gimnasio contra **2 pokememes seguidos** — Incapie Nv. 9 y Machete Oxidado Nv. 10 — sin opción de captura.

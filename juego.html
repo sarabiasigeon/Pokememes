@@ -751,6 +751,7 @@ const estado = {
   activo: null,
   zonas: [],
   zonaActiva: null,
+  transicionando: false,
   salvaje: false,
   posJugador: { x: 1, y: 3 },
   dir: "abajo",
@@ -2337,7 +2338,7 @@ function pintarEquipo() {
 
 
 function camara() {
-  if (estado.salvaje || estado.jefatura) return;
+  if (estado.salvaje || estado.jefatura || estado.transicionando) return;
   const cam = $("#mapa-camara");
   const mapa = $("#mapa");
   if (!cam || !mapa || !mapa.children.length) return;
@@ -2426,17 +2427,37 @@ function pintarMapa() {
 
 window.addEventListener("resize", camara);
 
+async function transicionZona(nueva, entrada, dx, dy) {
+  if (estado.transicionando) return;
+  estado.transicionando = true;
+  const cam = $("#mapa-camara");
+  const mapa = $("#mapa");
+  const vw = cam.clientWidth || 600;
+  const vh = cam.clientHeight || 360;
+  mapa.style.transition = "transform .34s ease-in";
+  mapa.style.transform = `translate(${-dx * vw}px, ${-dy * vh}px)`;
+  await sleep(360);
+  cambiarArea(nueva, entrada);
+  mapa.style.transition = "none";
+  mapa.style.transform = `translate(${dx * vw}px, ${dy * vh}px)`;
+  void mapa.offsetHeight;
+  mapa.style.transition = "";
+  await sleep(20);
+  estado.transicionando = false;
+  camara();
+}
+
 function mover(dx, dy) {
-  if (!$("#pantalla-mapa").classList.contains("activa") || estado.salvaje || estado.jefatura) return;
+  if (!$("#pantalla-mapa").classList.contains("activa") || estado.salvaje || estado.jefatura || estado.transicionando) return;
   cerrarTienda();
   if (estado.posJugador.x === MAPA_COLS - 1 && dx === 1) {
-    if (estado.area === 1) cambiarArea(2, { x: 0, y: 5 });
-    else if (estado.area === 2) cambiarArea(3, { x: 0, y: 6 });
+    if (estado.area === 1) transicionZona(2, { x: 0, y: 5 }, 1, 0);
+    else if (estado.area === 2) transicionZona(3, { x: 0, y: 6 }, 1, 0);
     return;
   }
   if (estado.posJugador.x === 0 && dx === -1) {
-    if (estado.area === 3) cambiarArea(2, { x: MAPA_COLS - 1, y: 6 });
-    else if (estado.area === 2) cambiarArea(1, { x: MAPA_COLS - 1, y: Math.min(MAPA_FILAS - 1, Math.max(0, estado.posJugador.y)) });
+    if (estado.area === 3) transicionZona(2, { x: MAPA_COLS - 1, y: 6 }, -1, 0);
+    else if (estado.area === 2) transicionZona(1, { x: MAPA_COLS - 1, y: Math.min(MAPA_FILAS - 1, Math.max(0, estado.posJugador.y)) }, -1, 0);
     return;
   }
   let nx = Math.min(MAPA_COLS - 1, Math.max(0, estado.posJugador.x + dx));
@@ -2491,7 +2512,13 @@ function mover(dx, dy) {
   }
   const zona = estado.zonas.find((z) => z.celdas.some((c) => c.x === nx && c.y === ny));
   if (zona) {
-    encontrarSalvaje(zona);
+    if (Math.random() < 0.3) encontrarSalvaje(zona);
+    return;
+  }
+  if ((PRADO.has(nx + "," + ny) || PRADO2.has(nx + "," + ny)) && Math.random() < 0.1) {
+    const ids = Object.keys(MONSTRUOS).filter((id) => !(id in estado.equipo));
+    const id = ids[Math.floor(Math.random() * ids.length)];
+    if (id) encontrarSalvaje({ id, nivel: 2 + Math.floor(Math.random() * 4), celdas: [{ x: nx, y: ny }] });
     return;
   }
   const puerta = EDIFICIOS.find((e) => e.puerta.x === nx && e.puerta.y === ny);
@@ -2527,7 +2554,7 @@ function encontrarSalvaje(zona) {
   actualizarUI();
   mostrarPantalla("batalla");
   sonar("batalla");
-  log("🌿 ¡La maleza oscura se agita… y SALTA algo!");
+  log("🌿 ¡La maleza se agita… y SALTA algo!");
   log(`¡Es un ${estado.rival.nombre} salvaje (Nv. ${estado.rival.nivel})!`);
   log("¡Derrótalo para ganar PX, o lánzale el Zapato Poké ⚽ para capturarlo!");
   pintarMenu();
