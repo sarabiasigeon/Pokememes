@@ -1809,6 +1809,25 @@ function pintarEquipo() {
   });
 }
 
+function camara() {
+  const cam = $("#mapa-camara");
+  const mapa = $("#mapa");
+  if (!cam || !mapa || !mapa.children.length) return;
+  const cell = mapa.children[0];
+  if (!cell || typeof cell.offsetWidth !== "number" || !cell.offsetWidth) return;
+  const pasoX = cell.offsetWidth + 2;
+  const pasoY = cell.offsetHeight + 2;
+  const px = 6 + estado.posJugador.x * pasoX + cell.offsetWidth / 2;
+  const py = 6 + estado.posJugador.y * pasoY + cell.offsetHeight / 2;
+  const mw = mapa.offsetWidth, mh = mapa.offsetHeight;
+  const vw = cam.clientWidth, vh = cam.clientHeight;
+  if (!vw || !vh || !mw || !mh) return;
+  const dx = Math.min(0, Math.max(vw - mw, vw / 2 - px));
+  const dy = Math.min(0, Math.max(vh - mh, vh / 2 - py));
+  if (!isFinite(dx) || !isFinite(dy)) return;
+  mapa.style.transform = `translate(${dx}px, ${dy}px)`;
+}
+
 function pintarMapa() {
   pintarEquipo();
   pintarMochila();
@@ -1871,7 +1890,10 @@ function pintarMapa() {
       cont.appendChild(c);
     }
   }
+  camara();
 }
+
+window.addEventListener("resize", camara);
 
 function mover(dx, dy) {
   if (!$("#pantalla-mapa").classList.contains("activa") || estado.salvaje || estado.jefatura) return;

@@ -64,7 +64,7 @@ Extras: golpes críticos, envenenamiento por óxido, curaciones, chips de estado
 
 Pulsa **🗺️ EXPLORAR EL MAPA** en el título para jugar el modo de exploración:
 
-1. Elige tu monstruo inicial (Nv. 5) y aparecerás en un mapa de 20×10 casillas. Tu personaje es un entrenador 2D que lleva en la **cabeza al pokememe activo** (cámbialo tocando a un miembro del equipo).
+1. Elige tu monstruo inicial (Nv. 5) y aparecerás en un mapa de 20×10 casillas. Tu personaje es un entrenador 2D que lleva en la **cabeza al pokememe activo** (cámbialo tocando a un miembro del equipo). El mapa se ve a través de una **ventana de cámara estilo Game Boy**: si el mapa es más grande que la pantalla, la vista sigue al jugador en cada paso (arriba, abajo y a los lados).
 2. Al oeste está **PUEBLO BIGATO**, de 10×9 casillas (el tamaño exacto de la pantalla de los primeros Pokémon de Game Boy):
    - 🏪 **TIENDA**: compra con monedas 💰 (🧪 Poción 30, 👟 Zapato Dorado 50, 🍬 Caramelo Raro 80).
    - 🏥 **Centro Pokememe** (casa roja): cura a tu equipo gratis.
