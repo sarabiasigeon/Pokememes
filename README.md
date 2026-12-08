@@ -85,11 +85,25 @@ Pulsa **🗺️ EXPLORAR EL MAPA** en el título para jugar el modo de exploraci
 
 Subir de nivel importa: un Pigeon Nv. 5 tiene 147 HP; a Nv. 14 ya llega con 219 HP y mucho más ataque.
 
+## RÍO BIGATO 🌊 entre los dos pueblos
+
+De camino de PUEBLO BIGATO a PUEBLO MACHACA cruzas un área nueva: la **arena serpenteante junto al RÍO**:
+
+1. El **río va en zigzag** arriba-abajo (a veces se acerca a ti, a veces se aleja) y **no se puede caminar sobre el agua**: solo pisas la **orilla de arena** que lo acompaña en todo el recorrido.
+2. Al otro lado de la arena está el **BOSQUE** 🌲: árboles por todas partes que no se dejan (solo se atraviesa por la arena).
+3. En medio del recorrido hay un **pequeño prado** de hierba alta con **zonas oscuras** 🌑 de pokememes **Nv. 3–6** (un poco más fuertes que en la ruta). Ahí mismo, bien escondido entre la hierba, brilla un **👟 Zapato Dorado** tirado.
+4. Más **objetos tirados por la arena**: una 🧪 Poción al entrar y un 🍬 Caramelo Raro al final.
+5. **4 entrenadores nuevos** te bloquean el paso:
+   - 🎣 **PESCADOR TRUCHA**: Jelly Fit Nv. 6 + Fantacaldo Nv. 7 (80 💰).
+   - 🎣 **PESCADOR RED**: Jelly Fit Nv. 7 + Banana Negra Nv. 6 (80 💰).
+   - 🪓 **LEÑADOR ROBLE**: Masca Huevos Nv. 6 + Pigeon Nv. 6 (70 💰).
+   - 🪓 **LEÑADOR PIÑA**: Banana Negra Nv. 7 + Masca Huevos Nv. 7 (90 💰).
+
 ## Pueblo Machaca 🏟️ y el Líder Migra
 
-Camina hasta el **borde derecho** del mapa y lo cruzarás directo al siguiente área (también puedes volver pisando el borde izquierdo):
+Al final de la arena del río, cruzando el **borde derecho**, llega el siguiente área (también puedes volver pisando el borde izquierdo):
 
-1. Al este de la RUTA BIGATO, al otro lado del prado, queda **PUEBLO MACHACA**, con casas nuevas (Doña Marta y el Novato Chino te ponen en contexto) y el **GIMNASIO** 🏟️ de color morado.
+1. Al este del RÍO BIGATO queda **PUEBLO MACHACA**, con casas nuevas (Doña Marta y el Novato Chino te ponen en contexto) y el **GIMNASIO** 🏟️ de color morado., con casas nuevas (Doña Marta y el Novato Chino te ponen en contexto) y el **GIMNASIO** 🏟️ de color morado.
 2. Choca contra **LÍDER MIGRA** 👨🏾 (puedes hablarle, pero si quieres la medalla tienes que pelear): batalla de gimnasio contra **2 pokememes seguidos** — Incapie Nv. 9 y Machete Oxidado Nv. 10 — sin opción de captura.
 3. Si le ganas: 🏅 **MEDALLA BIGATA** + **200 💰**, y la medalla se queda luciendo en tu mochila para siempre.
 4. Si pierdes, Migra te cura el equipo y te manda a entrenar a las zonas oscuras (puedes reintentar cuando quieras).

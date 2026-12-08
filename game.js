@@ -282,7 +282,20 @@ const PRADO = new Set();
 [[14, 19, 0, 9], [13, 19, 2, 7]].forEach(([x0, x1, y0, y1]) => {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) PRADO.add(x + "," + y);
 });
-const NOMBRES_AREA = { 1: "RUTA BIGATO", 3: "PUEBLO MACHACA" };
+const SAND2 = new Set();
+[[0, 2, 4, 5], [3, 5, 5, 6], [6, 8, 6, 7], [9, 11, 5, 6], [12, 14, 4, 5], [15, 17, 5, 6], [18, 19, 6, 7]].forEach(([x0, x1, y0, y1]) => {
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) SAND2.add(x + "," + y);
+});
+const PRADO2 = new Set();
+[[6, 8, 8, 9], [9, 11, 7, 8]].forEach(([x0, x1, y0, y1]) => {
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) PRADO2.add(x + "," + y);
+});
+const RIO = new Set();
+[[0, 2, 1, 3], [3, 5, 2, 4], [6, 8, 3, 5], [9, 11, 2, 4], [12, 14, 1, 3], [15, 17, 2, 4], [18, 19, 3, 5]].forEach(([x0, x1, y0, y1]) => {
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) RIO.add(x + "," + y);
+});
+const RUTA2 = new Set([...SAND2, ...PRADO2]);
+const NOMBRES_AREA = { 1: "RUTA BIGATO", 2: "RÍO BIGATO", 3: "PUEBLO MACHACA" };
 const EDIFICIOS = [
   { area: 1, tipo: "tienda", x: 2, y: 1, w: 3, h: 2, puerta: { x: 3, y: 2 } },
   { area: 1, tipo: "casa", x: 7, y: 1, w: 2, h: 2, puerta: { x: 8, y: 2 } },
@@ -325,6 +338,22 @@ const NPCS = [
     "En el PRADO ALTO la hierba esconde pokememes cada vez más fuertes.",
     "Yo entré caminando y salí corriendo.",
     "Cuando le ganes a Migra, ¡enséñame la medalla!"
+  ]},
+  { area: 2, x: 3, y: 6, cara: "🎣", nombre: "PESCADOR TRUCHA", entrenador: true, premio: 80, pixel: { gorra: "#3a76c4", piel: "#e8b98a", camisa: "#f2c531", pantalon: "#2b5a9e" }, equipo: [["jellyfit", 6], ["fantacaldo", 7]], lineas: [
+    "¡Chsss! Me espantas a los peces.",
+    "El RÍO esconde Jelly Fit y hasta algún Fantacaldo."
+  ]},
+  { area: 2, x: 13, y: 4, cara: "🎣", nombre: "PESCADOR RED", entrenador: true, premio: 80, pixel: { gorra: "#2b8a4a", piel: "#c98a5a", camisa: "#d9d3c0", pantalon: "#4a5a3a" }, equipo: [["jellyfit", 7], ["banana", 6]], lineas: [
+    "Mi red viene llena hoy.",
+    "Casi pesco una Banana Negra. ¡Casi!"
+  ]},
+  { area: 2, x: 7, y: 7, cara: "🪓", nombre: "LEÑADOR ROBLE", entrenador: true, premio: 70, pixel: { gorra: "#d9482e", piel: "#f0c9a0", camisa: "#8a5528", pantalon: "#3a3f47" }, equipo: [["mascuevos", 6], ["pigeon", 6]], lineas: [
+    "Yo solo talo árboles, no prados.",
+    "Mis Masca Huevos son duros como el roble."
+  ]},
+  { area: 2, x: 16, y: 6, cara: "🪓", nombre: "LEÑADOR PIÑA", entrenador: true, premio: 90, pixel: { gorra: "#e5a83d", piel: "#e8b98a", camisa: "#4a7c3f", pantalon: "#5d4037" }, equipo: [["banana", 7], ["mascuevos", 7]], lineas: [
+    "Este bosque es mi oficina.",
+    "Ni la Banana Negra se me escapa."
   ]},
 ];
 const OBJETO_ICONO = { pocion: "🧪", caramelo: "🍬", zapato: "👟" };
@@ -983,6 +1012,60 @@ const PIX_PERSONA = [
 ".KKK..KKK...",
 ".KKK..KKK..."
 ];
+const PIX_AGUA = [
+  "AAAAAAAAAAAAAAAA",
+  "AALLAAAAAALLAAAA",
+  "ALLLLAAAALLLLAAA",
+  "AALLAAAAAALLAAAA",
+  "AAAAAAAAAAAAAAAA",
+  "AAAAAAAALLAAAAAA",
+  "AAAAAAALLLLAAAAA",
+  "AAAAAAAALLAAAAAA",
+  "AAAAAAAAAAAAAAAA",
+  "ALLAAAAAALLAAAAA",
+  "ALLLAAAALLLLAAAA",
+  "ALLAAAAAALLAAAAA",
+  "AAAAAAAAAAAAAAAA",
+  "AAAAAWAAAAWAAAAA",
+  "AAWWAAAAAWWWAAAA",
+  "AAAAAWAAAAWAAAAA"
+];
+const PIX_ARENA = [
+  "AAAAAAAAAAAAAAAA",
+  "AAOAAAAAAAOAAAAA",
+  "AAAAAADAAAAAAAAA",
+  "AAAAAAAAAAOOAAAA",
+  "AAAAAAAAAAAAAAAA",
+  "OAAAAAADAAAAOAAA",
+  "AAAAAAAAAAAAAAAA",
+  "AAADAAAAAAADAAAA",
+  "AAAAAAAAAAAAAAAA",
+  "AAAAOAAAAAAAOAAA",
+  "AAAAAAADAAAAAAAA",
+  "AAAAAAAAAAAAAAAA",
+  "ADAAAAAADAAAAAAD",
+  "AAAAAAAAAAAAAAAA",
+  "AAAADAAAAAOAAAAA",
+  "AAAAAAAAAAAAAAAA"
+];
+const PIX_ARBOL = [
+  "KKKKKKKKKKKKKKKK",
+  "KKKKCCCCCCCCKKKK",
+  "KKCCcccCCcccCCKK",
+  "KCccccCCccccccCK",
+  "KCccccCccccccccK",
+  "KCcCcccCcccCccCK",
+  "KKCCccccccCccCKK",
+  "KKKCCccccccCCKKK",
+  "KKKKKCCcccCCKKKK",
+  "KKKKKKCCCCKKKKKK",
+  "KKKKKKKTTKKKKKKK",
+  "KKKKKKTTTTKKKKKK",
+  "KKKKKKTTTTKKKKKK",
+  "KKKKKKTTTTKKKKKK",
+  "KKKKKTTTTTTKKKKK",
+  "KKKKKKKKKKKKKKKK"
+];
 const PIX_PALETAS = {
   hierba: [{ G: "#7fbf5a", g: "#5e9c40", F: "#e5484d", Y: "#ffd93b" }, { G: "#86c663", g: "#65a548", F: "#e5484d", Y: "#ffd93b" }],
   hierbaOscura: [{ G: "#3c5a30", g: "#2c451f", F: "#7a2e31", Y: "#9c8530" }, { G: "#416130", g: "#304d24", F: "#7a2e31", Y: "#9c8530" }],
@@ -995,7 +1078,10 @@ const PIX_PALETAS = {
   muroCentro: { M: "#e57373", m: "#a84f4f", D: "#964545", V: "#5a2d2d", W: "#fdf6f0", R: "#e5484d", w: "#ffffff" },
   muroGimnasio: { M: "#7b5cd6", m: "#513aa0", D: "#4a3785", V: "#2e2160", W: "#d9d2f2", w: "#f2eefc" },
   puerta: { D: "#5d3a1e", H: "#8a5a2e", K: "#4a2c12", W: "#ffd93b", L: "#a3885a" },
-  toldo: { M: "#d98f4e", m: "#a56a34", B: "#3a76c4", W: "#f2f4f8", b: "#2b5a9e" }
+  toldo: { M: "#d98f4e", m: "#a56a34", B: "#3a76c4", W: "#f2f4f8", b: "#2b5a9e" },
+  agua: [{ A: "#4a7fc9", L: "#6fa3dd", W: "#d6e9f7" }, { A: "#4376bd", L: "#6899d3", W: "#cde2f2" }],
+  arena: [{ A: "#ecd9a0", O: "#d9bd7f", D: "#c8a860" }, { A: "#e7d298", O: "#d3b577", D: "#c19f57" }],
+  bosque: [{ C: "#2e7d32", c: "#66bb6a", T: "#5d4037", K: "#1b4d1b" }, { C: "#2a7530", c: "#5fb463", T: "#573a32", K: "#194718" }]
 };
 const PIX_TECHOS = {
   tienda: { T: "#a8602a", t: "#8a4d20", D: "#6e3d19", L: "#c47a3c" },
@@ -1027,6 +1113,12 @@ function fondoCasilla(x, y) {
     if (ed.tipo === "gimnasio") return fondoPixel("muro-gimnasio", PIX_MURO_VENTANA, PIX_PALETAS.muroGimnasio);
     const liso = ed.tipo === "casa" && (x - ed.x) === 0 && y === ed.y + 1;
     return fondoPixel("muro-" + ed.tipo + (liso ? "-v" : ""), liso ? PIX_MURO_VENTANA : MURO_TILES[ed.tipo], PIX_PALETAS["muro" + ed.tipo.charAt(0).toUpperCase() + ed.tipo.slice(1)]);
+  }
+  if (estado.area === 2) {
+    if (RIO.has(x + "," + y)) return fondoPixel("agua" + variante, PIX_AGUA, PIX_PALETAS.agua[variante]);
+    if (PRADO2.has(x + "," + y)) return fondoPixel("prado2" + variante, variante === 0 ? PIX_HIERBA_ALTA_A : PIX_HIERBA_ALTA_B, PIX_PALETAS.hierba[variante]);
+    if (SAND2.has(x + "," + y)) return fondoPixel("arena" + variante, PIX_ARENA, PIX_PALETAS.arena[variante]);
+    return fondoPixel("bosque" + variante, PIX_ARBOL, PIX_PALETAS.bosque[variante]);
   }
   if (x < (estado.area === 3 ? PUEBLO2.w : PUEBLO.w) && y < PUEBLO.h) return fondoPixel("piso" + variante, PIX_PISO, PIX_PALETAS.piso[variante]);
   if (PRADO.has(x + "," + y)) {
@@ -1614,13 +1706,19 @@ function cambiarArea(nueva, entrada) {
   if (g) {
     estado.zonas = g.zonas.filter((z) => !(z.id in estado.equipo));
     estado.objetos = g.objetos;
+  } else if (nueva === 2) {
+    generarZonas(6, PRADO2, 3, 1);
+    generarObjetos(0, RUTA2, 2);
+    [["1,5", "pocion"], ["10,8", "zapato"], ["18,7", "caramelo"]].forEach(([celda, tipo]) => {
+      if (!estado.objetos.some((o) => o.x + "," + o.y === celda)) estado.objetos.push({ x: +celda.split(",")[0], y: +celda.split(",")[1], tipo });
+    });
   } else {
     generarZonas(13, PRADO);
     generarObjetos();
   }
   cerrarTienda();
   pintarMapa();
-  $("#mapa-mensaje").textContent = `🚶 Llegaste a ${NOMBRES_AREA[nueva]}.` + (nueva === 3 ? " El GIMNASIO 🏟️ está aquí. Su líder: MIGRA." : " ¡De vuelta a casa!");
+  $("#mapa-mensaje").textContent = `🚶 Llegaste a ${NOMBRES_AREA[nueva]}.` + (nueva === 2 ? " La arena serpentea junto al RÍO 🌊 y el bosque 🌲. ¡Cuidado con los pescadores!" : nueva === 3 ? " El GIMNASIO 🏟️ está aquí. Su líder: MIGRA." : " ¡De vuelta a casa!");
   sonar("area");
 }
 
@@ -1776,6 +1874,11 @@ function pintarMapa() {
         if (ed.puerta.x === x && ed.puerta.y === y) c.classList.add("puerta");
       } else if (x < (estado.area === 3 ? PUEBLO2.w : PUEBLO.w) && y < PUEBLO.h) {
         c.classList.add("pueblo");
+      } else if (estado.area === 2) {
+        if (RIO.has(x + "," + y)) c.classList.add("agua");
+        else if (PRADO2.has(x + "," + y)) c.classList.add("prado2");
+        else if (SAND2.has(x + "," + y)) c.classList.add("arena");
+        else c.classList.add("bosque");
       }
       c.style.backgroundImage = fondoCasilla(x, y);
       const npc = NPCS.find((n) => n.area === estado.area && n.x === x && n.y === y);
@@ -1793,7 +1896,7 @@ function pintarMapa() {
       if (enZona) {
         c.classList.add("oscura");
         const variante = (x * 7 + y * 13) % 2;
-        const enPradoZona = PRADO.has(x + "," + y);
+        const enPradoZona = PRADO.has(x + "," + y) || PRADO2.has(x + "," + y);
         c.style.backgroundImage = enPradoZona
           ? fondoPixel("pradoOscuro" + variante, variante === 0 ? PIX_HIERBA_ALTA_A : PIX_HIERBA_ALTA_B, PIX_PALETAS.hierbaOscura[variante])
           : fondoPixel("caminoOscuro" + variante, PIX_TIERRA, PIX_PALETAS.caminoOscuro[variante]);
@@ -1807,10 +1910,11 @@ function pintarMapa() {
         const enEd = EDIFICIOS.some((e) => e.area === estado.area && x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
         const enPiso = x < (estado.area === 3 ? PUEBLO2.w : PUEBLO.w) && y < PUEBLO.h;
         const varianteCasilla = (x * 7 + y * 13) % 2;
-        if (!enEd && !enPiso) {
+        const enPrado2 = estado.area === 2 && PRADO2.has(x + "," + y);
+        if ((!enEd && !enPiso) || enPrado2) {
           const frente = document.createElement("div");
           frente.className = "hierba-frente";
-          const enPrado = PRADO.has(x + "," + y);
+          const enPrado = enPrado2 || PRADO.has(x + "," + y);
           frente.style.backgroundImage = fondoPixel((enPrado ? "pradoFrente" : "hierbaFrente") + varianteCasilla, enPrado ? (varianteCasilla === 0 ? PIX_HIERBA_ALTA_A : PIX_HIERBA_ALTA_B) : (varianteCasilla === 0 ? PIX_HIERBA_A : PIX_HIERBA_B), PIX_PALETAS.hierba[varianteCasilla]);
           c.appendChild(frente);
         }
@@ -1829,16 +1933,23 @@ function mover(dx, dy) {
   if (!$("#pantalla-mapa").classList.contains("activa") || estado.salvaje || estado.jefatura) return;
   cerrarTienda();
   if (estado.posJugador.x === MAPA_COLS - 1 && dx === 1) {
-    if (estado.area === 1) cambiarArea(3, { x: 0, y: 3 });
+    if (estado.area === 1) cambiarArea(2, { x: 0, y: 5 });
+    else if (estado.area === 2) cambiarArea(3, { x: 0, y: 6 });
     return;
   }
   if (estado.posJugador.x === 0 && dx === -1) {
-    if (estado.area === 3) cambiarArea(1, { x: MAPA_COLS - 1, y: Math.min(MAPA_FILAS - 1, Math.max(0, estado.posJugador.y)) });
+    if (estado.area === 3) cambiarArea(2, { x: MAPA_COLS - 1, y: 6 });
+    else if (estado.area === 2) cambiarArea(1, { x: MAPA_COLS - 1, y: Math.min(MAPA_FILAS - 1, Math.max(0, estado.posJugador.y)) });
     return;
   }
   let nx = Math.min(MAPA_COLS - 1, Math.max(0, estado.posJugador.x + dx));
   let ny = Math.min(MAPA_FILAS - 1, Math.max(0, estado.posJugador.y + dy));
   if (nx === estado.posJugador.x && ny === estado.posJugador.y) return;
+  if (estado.area === 2 && !SAND2.has(nx + "," + ny) && !PRADO2.has(nx + "," + ny)) {
+    sonar("bloqueo");
+    $("#mapa-mensaje").textContent = RIO.has(nx + "," + ny) ? "🌊 ¡No puedes caminar sobre el agua!" : "🌲 Los árboles no se dejan.";
+    return;
+  }
   const npc = NPCS.find((n) => n.area === estado.area && n.x === nx && n.y === ny);
   if (npc) {
     if (npc.entrenador && !estado.vencidos[npc.nombre]) {
