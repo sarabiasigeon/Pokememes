@@ -271,11 +271,16 @@ h1.logo span { color: var(--rojo); text-shadow: 3px 3px 0 #fff; }
 
 .mapa-mensaje { text-align: center; font-size: .85rem; color: #555; min-height: 22px; margin-bottom: 10px; font-weight: bold; }
 
-#minimapa-caja { display: flex; align-items: center; gap: 12px; margin: 4px 0 8px; }
-#minimapa-titulo { font-size: .8rem; font-weight: bold; color: #444; letter-spacing: 1px; }
-#minimapa { display: grid; grid-template-columns: repeat(20, 8px); grid-auto-rows: 8px; gap: 1px; background: #2b2b2b; padding: 2px; border: 2px solid #2b2b2b; border-radius: 4px; }
-#minimapa .m { width: 8px; height: 8px; }
-#minimapa .m.yo { box-shadow: 0 0 0 1.5px #fff; animation: minimapa-parpadeo 1s steps(2) infinite; }
+#minimapa-caja { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 10px; }
+.mini-area { display: flex; align-items: center; gap: 12px; opacity: .5; }
+.mini-area.activa { opacity: 1; }
+.mini-titulo { font-size: .78rem; font-weight: bold; color: #444; letter-spacing: 1px; }
+.mini-area.activa .mini-titulo { color: var(--rojo); }
+.mini-grid { display: grid; grid-template-columns: repeat(20, 8px); grid-auto-rows: 8px; gap: 1px; background: #2b2b2b; padding: 2px; border: 2px solid #2b2b2b; border-radius: 4px; }
+.mini-area:not(.activa) .mini-grid { grid-template-columns: repeat(20, 5px); grid-auto-rows: 5px; gap: 1px; }
+.mini-grid .m { width: 8px; height: 8px; }
+.mini-area:not(.activa) .mini-grid .m { width: 5px; height: 5px; }
+.mini-grid .m.yo { box-shadow: 0 0 0 1.5px #fff; animation: minimapa-parpadeo 1s steps(2) infinite; }
 @keyframes minimapa-parpadeo { 50% { filter: brightness(1.8); } }
 
 .equipo { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
@@ -459,7 +464,7 @@ h1.logo span { color: var(--rojo); text-shadow: 3px 3px 0 #fff; }
     <section id="pantalla-mapa" class="pantalla">
       <h2>🗺️ Mapa experimental</h2>
       <div id="mapa-mensaje" class="mapa-mensaje"></div>
-      <div id="minimapa-caja"><span id="minimapa-titulo"></span><div id="minimapa"></div></div>
+      <div id="minimapa-caja"></div>
       <div id="equipo" class="equipo"></div>
       <div id="mochila" class="mochila"></div>
       <div id="mapa-camara"><div id="mapa" class="mapa"></div></div>
@@ -2308,38 +2313,60 @@ function pintarEquipo() {
   });
 }
 
-function colorMinimapa(x, y) {
-  if (estado.area === 2) {
+function zonasDeArea(area) {
+  return area === estado.area ? estado.zonas : (estado.guardado[area] ? estado.guardado[area].zonas : []);
+}
+
+function objetosDeArea(area) {
+  return area === estado.area ? estado.objetos : (estado.guardado[area] ? estado.guardado[area].objetos : []);
+}
+
+function colorMinimapaArea(area, x, y) {
+  if (area === 2) {
     if (VALLAS.has(x + "," + y)) return "#d9b13b";
     if (PRADO2.has(x + "," + y)) return "#3f6d28";
     if (CAMINO.has(x + "," + y)) return "#b09a6f";
     return "#565d68";
   }
-  const ed = EDIFICIOS.find((e) => e.area === estado.area && x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
+  const ed = EDIFICIOS.find((e) => e.area === area && x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
   if (ed) return ed.tipo === "gimnasio" ? "#7b5cd6" : ed.tipo === "centro" ? "#e05252" : ed.tipo === "tienda" ? "#4d9de0" : "#a97c50";
-  if (x < (estado.area === 3 ? PUEBLO2.w : PUEBLO.w) && y < PUEBLO.h) return "#8fbf6b";
-  if (estado.zonas.some((z) => z.celdas.some((celda) => celda.x === x && celda.y === y))) return "#2e2e2e";
+  if (x < (area === 3 ? PUEBLO2.w : PUEBLO.w) && y < PUEBLO.h) return "#8fbf6b";
+  if (area === 1 && PRADO.has(x + "," + y)) return "#7fbf5a";
+  if (zonasDeArea(area).some((z) => z.celdas.some((celda) => celda.x === x && celda.y === y))) return "#2e2e2e";
   return "#a8d48a";
 }
 
 function pintarMinimapa() {
-  const cont = $("#minimapa");
-  if (!cont) return;
-  const titulo = $("#minimapa-titulo");
-  if (titulo) titulo.textContent = NOMBRES_AREA[estado.area] || "";
-  cont.innerHTML = "";
-  for (let y = 0; y < MAPA_FILAS; y++) {
-    for (let x = 0; x < MAPA_COLS; x++) {
-      const m = document.createElement("div");
-      m.className = "m";
-      m.style.background = colorMinimapa(x, y);
-      if (estado.objetos.some((o) => o.x === x && o.y === y)) m.style.background = "#ffd23b";
-      if (estado.posJugador.x === x && estado.posJugador.y === y) {
-        m.style.background = "#ff3b3b";
-        m.classList.add("yo");
+  const caja = $("#minimapa-caja");
+  if (!caja) return;
+  caja.innerHTML = "";
+  for (let area = 1; area <= 3; area++) {
+    const bloque = document.createElement("div");
+    bloque.classList.add("mini-area");
+    if (area === estado.area) bloque.classList.add("activa");
+    const titulo = document.createElement("span");
+    titulo.classList.add("mini-titulo");
+    titulo.textContent = NOMBRES_AREA[area] || "";
+    const grid = document.createElement("div");
+    grid.classList.add("mini-grid");
+    const objs = objetosDeArea(area);
+    for (let y = 0; y < MAPA_FILAS; y++) {
+      for (let x = 0; x < MAPA_COLS; x++) {
+        const m = document.createElement("div");
+        m.className = "m";
+        let col = colorMinimapaArea(area, x, y);
+        if (objs.some((o) => o.x === x && o.y === y)) col = "#ffd23b";
+        if (area === estado.area && estado.posJugador.x === x && estado.posJugador.y === y) {
+          col = "#ff3b3b";
+          m.classList.add("yo");
+        }
+        m.style.background = col;
+        grid.appendChild(m);
       }
-      cont.appendChild(m);
     }
+    bloque.appendChild(titulo);
+    bloque.appendChild(grid);
+    caja.appendChild(bloque);
   }
 }
 

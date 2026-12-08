@@ -1809,38 +1809,60 @@ function pintarEquipo() {
   });
 }
 
-function colorMinimapa(x, y) {
-  if (estado.area === 2) {
+function zonasDeArea(area) {
+  return area === estado.area ? estado.zonas : (estado.guardado[area] ? estado.guardado[area].zonas : []);
+}
+
+function objetosDeArea(area) {
+  return area === estado.area ? estado.objetos : (estado.guardado[area] ? estado.guardado[area].objetos : []);
+}
+
+function colorMinimapaArea(area, x, y) {
+  if (area === 2) {
     if (VALLAS.has(x + "," + y)) return "#d9b13b";
     if (PRADO2.has(x + "," + y)) return "#3f6d28";
     if (CAMINO.has(x + "," + y)) return "#b09a6f";
     return "#565d68";
   }
-  const ed = EDIFICIOS.find((e) => e.area === estado.area && x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
+  const ed = EDIFICIOS.find((e) => e.area === area && x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
   if (ed) return ed.tipo === "gimnasio" ? "#7b5cd6" : ed.tipo === "centro" ? "#e05252" : ed.tipo === "tienda" ? "#4d9de0" : "#a97c50";
-  if (x < (estado.area === 3 ? PUEBLO2.w : PUEBLO.w) && y < PUEBLO.h) return "#8fbf6b";
-  if (estado.zonas.some((z) => z.celdas.some((celda) => celda.x === x && celda.y === y))) return "#2e2e2e";
+  if (x < (area === 3 ? PUEBLO2.w : PUEBLO.w) && y < PUEBLO.h) return "#8fbf6b";
+  if (area === 1 && PRADO.has(x + "," + y)) return "#7fbf5a";
+  if (zonasDeArea(area).some((z) => z.celdas.some((celda) => celda.x === x && celda.y === y))) return "#2e2e2e";
   return "#a8d48a";
 }
 
 function pintarMinimapa() {
-  const cont = $("#minimapa");
-  if (!cont) return;
-  const titulo = $("#minimapa-titulo");
-  if (titulo) titulo.textContent = NOMBRES_AREA[estado.area] || "";
-  cont.innerHTML = "";
-  for (let y = 0; y < MAPA_FILAS; y++) {
-    for (let x = 0; x < MAPA_COLS; x++) {
-      const m = document.createElement("div");
-      m.className = "m";
-      m.style.background = colorMinimapa(x, y);
-      if (estado.objetos.some((o) => o.x === x && o.y === y)) m.style.background = "#ffd23b";
-      if (estado.posJugador.x === x && estado.posJugador.y === y) {
-        m.style.background = "#ff3b3b";
-        m.classList.add("yo");
+  const caja = $("#minimapa-caja");
+  if (!caja) return;
+  caja.innerHTML = "";
+  for (let area = 1; area <= 3; area++) {
+    const bloque = document.createElement("div");
+    bloque.classList.add("mini-area");
+    if (area === estado.area) bloque.classList.add("activa");
+    const titulo = document.createElement("span");
+    titulo.classList.add("mini-titulo");
+    titulo.textContent = NOMBRES_AREA[area] || "";
+    const grid = document.createElement("div");
+    grid.classList.add("mini-grid");
+    const objs = objetosDeArea(area);
+    for (let y = 0; y < MAPA_FILAS; y++) {
+      for (let x = 0; x < MAPA_COLS; x++) {
+        const m = document.createElement("div");
+        m.className = "m";
+        let col = colorMinimapaArea(area, x, y);
+        if (objs.some((o) => o.x === x && o.y === y)) col = "#ffd23b";
+        if (area === estado.area && estado.posJugador.x === x && estado.posJugador.y === y) {
+          col = "#ff3b3b";
+          m.classList.add("yo");
+        }
+        m.style.background = col;
+        grid.appendChild(m);
       }
-      cont.appendChild(m);
     }
+    bloque.appendChild(titulo);
+    bloque.appendChild(grid);
+    caja.appendChild(bloque);
   }
 }
 
