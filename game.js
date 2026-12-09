@@ -1904,6 +1904,8 @@ function camara() {
   const pasoY = cell.offsetHeight + 2;
   const px = 6 + estado.posJugador.x * pasoX + cell.offsetWidth / 2;
   const py = 6 + estado.posJugador.y * pasoY + cell.offsetHeight / 2;
+  cam.scrollLeft = 0;
+  cam.scrollTop = 0;
   const mw = mapa.offsetWidth, mh = mapa.offsetHeight;
   const vw = cam.clientWidth, vh = cam.clientHeight;
   if (!vw || !vh || !mw || !mh) return;
@@ -1992,8 +1994,6 @@ function pintarMapa() {
     }
   }
   camara();
-  const celdaJugador = cont.children[estado.posJugador.y * MAPA_COLS + estado.posJugador.x];
-  if (celdaJugador && typeof celdaJugador.scrollIntoView === "function") celdaJugador.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
 }
 
 window.addEventListener("resize", camara);
