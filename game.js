@@ -282,18 +282,48 @@ const PRADO = new Set();
 [[14, 19, 0, 9], [13, 19, 2, 7]].forEach(([x0, x1, y0, y1]) => {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) PRADO.add(x + "," + y);
 });
-const SAND2 = new Set();
-[[0, 2, 4, 5], [3, 5, 5, 6], [6, 8, 6, 7], [9, 11, 5, 6], [12, 14, 4, 5], [15, 17, 5, 6], [18, 19, 6, 7]].forEach(([x0, x1, y0, y1]) => {
-  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) SAND2.add(x + "," + y);
-});
-const PRADO2 = new Set();
-[[6, 8, 8, 9], [9, 11, 7, 8]].forEach(([x0, x1, y0, y1]) => {
-  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) PRADO2.add(x + "," + y);
-});
-const RIO = new Set();
-[[0, 2, 1, 3], [3, 5, 2, 4], [6, 8, 3, 5], [9, 11, 2, 4], [12, 14, 1, 3], [15, 17, 2, 4], [18, 19, 3, 5]].forEach(([x0, x1, y0, y1]) => {
-  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) RIO.add(x + "," + y);
-});
+function construirColumnas(cols) {
+  const capas = { agua: new Set(), arena: new Set(), prado: new Set(), bosque: new Set() };
+  cols.forEach((col) => {
+    const x = col.x;
+    for (let y = 0; y < MAPA_FILAS; y++) {
+      const enAgua = col.agua && y >= col.agua[0] && y <= col.agua[1];
+      const enArena = col.arena && y >= col.arena[0] && y <= col.arena[1];
+      const enPrado = col.prado && col.prado.some(([a, b]) => y >= a && y <= b);
+      if (enAgua) capas.agua.add(x + "," + y);
+      else if (enArena) capas.arena.add(x + "," + y);
+      else if (enPrado) capas.prado.add(x + "," + y);
+      else capas.bosque.add(x + "," + y);
+    }
+  });
+  return capas;
+}
+const GEO_RIO = construirColumnas([
+  { x: 0, agua: [1, 3], arena: [4, 5] },
+  { x: 1, agua: [1, 3], arena: [4, 5] },
+  { x: 2, agua: [1, 3], arena: [4, 5] },
+  { x: 3, agua: [2, 4], arena: [5, 6] },
+  { x: 4, agua: [2, 4], arena: [5, 6] },
+  { x: 5, agua: [2, 4], arena: [5, 6] },
+  { x: 6, agua: [3, 5], arena: [6, 7], prado: [[8, 9]] },
+  { x: 7, agua: [3, 5], arena: [6, 7], prado: [[8, 9]] },
+  { x: 8, agua: [3, 5], arena: [6, 7], prado: [[8, 9]] },
+  { x: 9, agua: [2, 4], arena: [5, 6], prado: [[7, 8]] },
+  { x: 10, agua: [2, 4], arena: [5, 6], prado: [[7, 8]] },
+  { x: 11, agua: [2, 4], arena: [5, 6], prado: [[7, 8]] },
+  { x: 12, agua: [1, 3], arena: [4, 5] },
+  { x: 13, agua: [1, 3], arena: [4, 5] },
+  { x: 14, agua: [1, 3], arena: [4, 5] },
+  { x: 15, agua: [2, 4], arena: [5, 6] },
+  { x: 16, agua: [2, 4], arena: [5, 6] },
+  { x: 17, agua: [2, 4], arena: [5, 6] },
+  { x: 18, agua: [3, 5], arena: [6, 7] },
+  { x: 19, agua: [3, 5], arena: [6, 7] }
+]);
+const RIO = GEO_RIO.agua;
+const SAND2 = GEO_RIO.arena;
+const PRADO2 = GEO_RIO.prado;
+const BOSQUE2 = GEO_RIO.bosque;
 const RUTA2 = new Set([...SAND2, ...PRADO2]);
 const NOMBRES_AREA = { 1: "RUTA BIGATO", 2: "RÍO BIGATO", 3: "PUEBLO MACHACA" };
 const EDIFICIOS = [
@@ -1030,6 +1060,24 @@ const PIX_AGUA = [
   "AAWWAAAAAWWWAAAA",
   "AAAAAWAAAAWAAAAA"
 ];
+const PIX_AGUA_ORILLA = [
+  "WWWWWWWWWWWWWWWW",
+  "WAAWWWWAAAWWWAAW",
+  "AALLAAAAAALLAAAA",
+  "ALLLLAAAALLLLAAA",
+  "AALLAAAAAALLAAAA",
+  "AAAAAAAAAAAAAAAA",
+  "AAAAAAAALLAAAAAA",
+  "AAAAAAALLLLAAAAA",
+  "AAAAAAAALLAAAAAA",
+  "AAAAAAAAAAAAAAAA",
+  "ALLAAAAAALLAAAAA",
+  "ALLLAAAALLLLAAAA",
+  "ALLAAAAAALLAAAAA",
+  "AAAAAAAAAAAAAAAA",
+  "AAAAAWAAAAWAAAAA",
+  "AAWWAAAAAWWWAAAA"
+];
 const PIX_ARENA = [
   "AAAAAAAAAAAAAAAA",
   "AAOAAAAAAAOAAAAA",
@@ -1115,7 +1163,10 @@ function fondoCasilla(x, y) {
     return fondoPixel("muro-" + ed.tipo + (liso ? "-v" : ""), liso ? PIX_MURO_VENTANA : MURO_TILES[ed.tipo], PIX_PALETAS["muro" + ed.tipo.charAt(0).toUpperCase() + ed.tipo.slice(1)]);
   }
   if (estado.area === 2) {
-    if (RIO.has(x + "," + y)) return fondoPixel("agua" + variante, PIX_AGUA, PIX_PALETAS.agua[variante]);
+    if (RIO.has(x + "," + y)) {
+      if (!RIO.has(x + "," + (y - 1))) return fondoPixel("aguaorilla" + variante, PIX_AGUA_ORILLA, PIX_PALETAS.agua[variante]);
+      return fondoPixel("agua" + variante, PIX_AGUA, PIX_PALETAS.agua[variante]);
+    }
     if (PRADO2.has(x + "," + y)) return fondoPixel("prado2" + variante, variante === 0 ? PIX_HIERBA_ALTA_A : PIX_HIERBA_ALTA_B, PIX_PALETAS.hierba[variante]);
     if (SAND2.has(x + "," + y)) return fondoPixel("arena" + variante, PIX_ARENA, PIX_PALETAS.arena[variante]);
     return fondoPixel("bosque" + variante, PIX_ARBOL, PIX_PALETAS.bosque[variante]);
