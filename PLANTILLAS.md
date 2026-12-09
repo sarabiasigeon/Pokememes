@@ -57,3 +57,4 @@ const seguir = activarCamara("mapa-camara", "mapa",
 - El cuarto parametro bloquea la camara (por ejemplo durante batallas); pasa `null` si no lo necesitas.
 - Llama `seguir()` cada vez que el jugador cambie de casilla (al final de pintar el mapa). El `resize` ya queda conectado solo.
 - El `transition: transform .16s ease-out` del CSS hace que el seguimiento sea suave.
+- `camaraSeguir` centra al jugador siempre. En el juego vivo (`game.js`, funcion `camara`) hay una variante **camara gigante con zona muerta**: el visor muestra 9 filas, la camara se queda quieta mientras el jugador camina por lo visible y solo se desliza cuando se acerca a lo que no alcanza a ver (margen de 2 casillas, reiniciada en cada cambio de area).

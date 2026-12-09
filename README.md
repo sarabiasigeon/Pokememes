@@ -64,7 +64,7 @@ Extras: golpes críticos, envenenamiento por óxido, curaciones, chips de estado
 
 Pulsa **🗺️ EXPLORAR EL MAPA** en el título para jugar el modo de exploración:
 
-1. Elige tu monstruo inicial (Nv. 5) y aparecerás en un mapa de 20×10 casillas. Tu personaje es un entrenador 2D que lleva en la **cabeza al pokememe activo** (cámbialo tocando a un miembro del equipo). El mapa se ve **completo en vertical** (las 10 filas de una vez) y si tu pantalla es estrecha, la cámara sigue al jugador hacia los lados. Pulsa el botón **📦 MOCHILA** para abrir tu inventario: ahí están los objetos (poción, zapato, caramelo), las monedas 💰 y la medalla 🏅.
+1. Elige tu monstruo inicial (Nv. 5) y aparecerás en un mapa de 20×10 casillas. Tu personaje es un entrenador 2D que lleva en la **cabeza al pokememe activo** (cámbialo tocando a un miembro del equipo). La **cÁMARA GIGANTE** abarca gran parte del camino (9 filas de alto) y se queda quieta mientras caminas; solo se desliza hacia donde vas cuando el jugador se acerca a la parte que no alcanza a ver. Pulsa el botón **📦 MOCHILA** para abrir tu inventario: ahí están los objetos (poción, zapato, caramelo), las monedas 💰 y la medalla 🏅.
 2. Al oeste está **PUEBLO BIGATO**, de 10×9 casillas (el tamaño exacto de la pantalla de los primeros Pokémon de Game Boy):
    - 🏪 **TIENDA**: compra con monedas 💰 (🧪 Poción 30, 👟 Zapato Dorado 50, 🍬 Caramelo Raro 80).
    - 🏥 **Centro Pokememe** (casa roja): cura a tu equipo gratis.
