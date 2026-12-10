@@ -291,10 +291,7 @@ h1.logo span { color: var(--rojo); text-shadow: 3px 3px 0 #fff; }
 .casilla.edificio-gimnasio { background: #7b5cd6; }
 .casilla.npc.jefe { box-shadow: inset 0 0 0 2px var(--amarillo); }
 .casilla.npc.entrenador { box-shadow: inset 0 0 0 2px var(--rojo); }
-.casilla.agua { background: #4a7fc9; }
-.casilla.arena { background: #ecd9a0; }
-.casilla.bosque { background: #1b4d1b; }
-.casilla.prado2 { background: #7fbf5a; border-radius: 1px; }
+.casilla.letrero { background: #b59a6a; }
 .casilla.tierra { background: #b59a6a; }
 .casilla.roca { background: #4a4f58; }
 .casilla.prado4 { background: #7fbf5a; border-radius: 1px; }
@@ -478,7 +475,7 @@ h1.logo span { color: var(--rojo); text-shadow: 3px 3px 0 #fff; }
         <button id="btn-mapa-titulo" class="btn-grande secundario">🏠 Título</button>
         <button class="btn-audio btn-chico">🔊 SONIDO ON</button>
       </div>
-      <p class="nota">Todo en PIXEL ART por casillas, como los juegos originales. Sal por el ESTE: PRADO ALTO, el RÍO BIGATO 🌊 en zigzag, PUEBLO MACHACA 🏟️ con el LÍDER MIGRA, y sigue por la RUTA BRAVA 🪨 hasta PUEBLO BRAVO, donde te espera el LÍDER TORMENTA 💨 en el SEGUNDO GIMNASIO (¡y una tienda con Super Pociones 💊 y Super Zapatos 🥾!).</p>
+      <p class="nota">Todo en PIXEL ART por casillas, como los juegos originales. Cada pueblo tiene sus TRES CAMINOS medianos (norte 🧭, centro 🌿 y sur 🌄) con letreros 🪧, flores, entrenadores y objetos: PUEBLO BIGATO ↔ PUEBLO MACHACA 🏟️ (LÍDER MIGRA) ↔ RUTA BRAVA 🪨 ↔ PUEBLO BRAVO (LÍDER TORMENTA 💨 y tienda con Super Pociones 💊 y Super Zapatos 🥾).</p>
     </section>
 
     <section id="pantalla-final" class="pantalla">
@@ -778,55 +775,47 @@ function anchoPueblo() {
   return estado.area === 1 || estado.area === 3 || estado.area === 5 ? PUEBLO.w : 0;
 }
 const PRADO = new Set();
-[[14, 19, 0, 9], [13, 19, 2, 7]].forEach(([x0, x1, y0, y1]) => {
+[[13, 19, 3, 6]].forEach(([x0, x1, y0, y1]) => {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) PRADO.add(x + "," + y);
 });
-function construirColumnas(cols) {
-  const capas = { agua: new Set(), arena: new Set(), prado: new Set(), bosque: new Set() };
-  cols.forEach((col) => {
-    const x = col.x;
-    for (let y = 0; y < MAPA_FILAS; y++) {
-      const enAgua = col.agua && y >= col.agua[0] && y <= col.agua[1];
-      const enArena = col.arena && y >= col.arena[0] && y <= col.arena[1];
-      const enPrado = col.prado && col.prado.some(([a, b]) => y >= a && y <= b);
-      if (enAgua) capas.agua.add(x + "," + y);
-      else if (enArena) capas.arena.add(x + "," + y);
-      else if (enPrado) capas.prado.add(x + "," + y);
-      else capas.bosque.add(x + "," + y);
-    }
-  });
-  return capas;
-}
-const GEO_RIO = construirColumnas([
-  { x: 0, agua: [1, 3], arena: [4, 5] },
-  { x: 1, agua: [1, 3], arena: [4, 5] },
-  { x: 2, agua: [1, 3], arena: [4, 5] },
-  { x: 3, agua: [2, 4], arena: [5, 6] },
-  { x: 4, agua: [2, 4], arena: [5, 6] },
-  { x: 5, agua: [2, 4], arena: [5, 6] },
-  { x: 6, agua: [3, 5], arena: [6, 7], prado: [[8, 9]] },
-  { x: 7, agua: [3, 5], arena: [6, 7], prado: [[8, 9]] },
-  { x: 8, agua: [3, 5], arena: [6, 7], prado: [[8, 9]] },
-  { x: 9, agua: [2, 4], arena: [5, 6], prado: [[7, 8]] },
-  { x: 10, agua: [2, 4], arena: [5, 6], prado: [[7, 8]] },
-  { x: 11, agua: [2, 4], arena: [5, 6], prado: [[7, 8]] },
-  { x: 12, agua: [1, 3], arena: [4, 5] },
-  { x: 13, agua: [1, 3], arena: [4, 5] },
-  { x: 14, agua: [1, 3], arena: [4, 5] },
-  { x: 15, agua: [2, 4], arena: [5, 6] },
-  { x: 16, agua: [2, 4], arena: [5, 6] },
-  { x: 17, agua: [2, 4], arena: [5, 6] },
-  { x: 18, agua: [3, 5], arena: [6, 7] },
-  { x: 19, agua: [3, 5], arena: [6, 7] }
-]);
-const RIO = GEO_RIO.agua;
-const SAND2 = GEO_RIO.arena;
-const PRADO2 = GEO_RIO.prado;
-const BOSQUE2 = GEO_RIO.bosque;
-const RUTA2 = new Set([...SAND2, ...PRADO2]);
+const CAMINOS1 = new Set();
+[[10, 19, 0, 2], [10, 12, 3, 6], [10, 19, 7, 9]].forEach(([x0, x1, y0, y1]) => {
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) CAMINOS1.add(x + "," + y);
+});
+const CAMINOS3 = new Set();
+[[10, 19, 0, 2], [10, 12, 3, 6], [10, 19, 7, 9]].forEach(([x0, x1, y0, y1]) => {
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) CAMINOS3.add(x + "," + y);
+});
+const CAMINOS5 = new Set();
+[[10, 19, 0, 2], [10, 19, 4, 6], [10, 19, 7, 9]].forEach(([x0, x1, y0, y1]) => {
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) CAMINOS5.add(x + "," + y);
+});
+const CAMINOS_TOWN = { 1: CAMINOS1, 3: CAMINOS3, 5: CAMINOS5 };
+const LETREROS = {
+  1: {
+    "10,1": "🪧 'CAMINO DEL NORTE — ruta tranquila hacia PUEBLO MACHACA.'",
+    "10,4": "🪧 'PRADO ALTO: atajo del centro. Hierba alta, pokememes valientes.'",
+    "10,8": "🪧 'CAMINO DEL SUR — ruta tranquila hacia PUEBLO MACHACA.'"
+  },
+  3: {
+    "10,1": "🪧 'CAMINO DEL NORTE — vuelta tranquila a PUEBLO BIGATO.'",
+    "10,4": "🪧 'PRADO DEL ESTE y, más allá, la RUTA BRAVA 🪨.'",
+    "10,8": "🪧 'CAMINO DEL SUR — vuelta tranquila a PUEBLO BIGATO.'"
+  },
+  4: {
+    "10,5": "🪧 'RUTA BRAVA: tierra, rocas y montañeros. Al este, PUEBLO BRAVO.'",
+    "12,0": "🪧 'Mirador del norte: algo brilla al final del camino.'",
+    "12,9": "🪧 'Camino del sur: silencio… y tesoros.'"
+  },
+  5: {
+    "10,1": "🪧 'CAMINO DEL NORTE: acaba en algo brillante.'",
+    "10,5": "🪧 'PUEBLO BRAVO — fin del mundo conocido. ¡Por ahora!'",
+    "10,8": "🪧 'CAMINO DEL SUR: aquí ronda el CAZADOR BRAVO.'"
+  }
+};
 const GEO_BRAVA = construirColumnas([
-  { x: 0, arena: [4, 6] },
-  { x: 1, arena: [4, 6] },
+  { x: 0, arena: [0, 9] },
+  { x: 1, arena: [0, 9] },
   { x: 2, arena: [3, 5], prado: [[6, 8]] },
   { x: 3, arena: [3, 5], prado: [[6, 8]] },
   { x: 4, arena: [3, 5], prado: [[6, 8]] },
@@ -849,8 +838,32 @@ const GEO_BRAVA = construirColumnas([
 const CAMINO4 = GEO_BRAVA.arena;
 const PRADO4 = GEO_BRAVA.prado;
 const ROCA4 = GEO_BRAVA.bosque;
-const RUTA4 = new Set([...CAMINO4, ...PRADO4]);
-const NOMBRES_AREA = { 1: "RUTA BIGATO", 2: "RÍO BIGATO", 3: "PUEBLO MACHACA", 4: "RUTA BRAVA", 5: "PUEBLO BRAVO" };
+const CAMINO4N = new Set();
+[[10, 19, 0, 1]].forEach(([x0, x1, y0, y1]) => {
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) CAMINO4N.add(x + "," + y);
+});
+const CAMINO4S = new Set();
+[[10, 19, 8, 9]].forEach(([x0, x1, y0, y1]) => {
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) CAMINO4S.add(x + "," + y);
+});
+const RUTA4 = new Set([...CAMINO4, ...PRADO4, ...CAMINO4N, ...CAMINO4S]);
+function construirColumnas(cols) {
+  const capas = { agua: new Set(), arena: new Set(), prado: new Set(), bosque: new Set() };
+  cols.forEach((col) => {
+    const x = col.x;
+    for (let y = 0; y < MAPA_FILAS; y++) {
+      const enAgua = col.agua && y >= col.agua[0] && y <= col.agua[1];
+      const enArena = col.arena && y >= col.arena[0] && y <= col.arena[1];
+      const enPrado = col.prado && col.prado.some(([a, b]) => y >= a && y <= b);
+      if (enAgua) capas.agua.add(x + "," + y);
+      else if (enArena) capas.arena.add(x + "," + y);
+      else if (enPrado) capas.prado.add(x + "," + y);
+      else capas.bosque.add(x + "," + y);
+    }
+  });
+  return capas;
+}
+const NOMBRES_AREA = { 1: "RUTA BIGATO", 3: "PUEBLO MACHACA", 4: "RUTA BRAVA", 5: "PUEBLO BRAVO" };
 const EDIFICIOS = [
   { area: 1, tipo: "tienda", x: 2, y: 1, w: 3, h: 2, puerta: { x: 3, y: 2 } },
   { area: 1, tipo: "casa", x: 7, y: 1, w: 2, h: 2, puerta: { x: 8, y: 2 } },
@@ -897,21 +910,21 @@ const NPCS = [
     "Yo entré caminando y salí corriendo.",
     "Cuando le ganes a Migra, ¡enséñame la medalla!"
   ]},
-  { area: 2, x: 3, y: 6, cara: "🎣", nombre: "PESCADOR TRUCHA", entrenador: true, premio: 80, pixel: { gorra: "#3a76c4", piel: "#e8b98a", camisa: "#f2c531", pantalon: "#2b5a9e" }, equipo: [["jellyfit", 6], ["fantacaldo", 7]], lineas: [
-    "¡Chsss! Me espantas a los peces.",
-    "El RÍO esconde Jelly Fit y hasta algún Fantacaldo."
+  { area: 1, x: 15, y: 1, cara: "🏃", nombre: "CORREDOR RURA", entrenador: true, premio: 50, pixel: { gorra: "#e5484d", piel: "#e8b98a", camisa: "#f2f4f8", pantalon: "#3b4a63" }, equipo: [["pigeon", 4], ["nopal", 4]], lineas: [
+    "¡Entreno corriendo el CAMINO DEL NORTE!",
+    "¡Ni el norte ni el sur me ganan!"
   ]},
-  { area: 2, x: 13, y: 4, cara: "🎣", nombre: "PESCADOR RED", entrenador: true, premio: 80, pixel: { gorra: "#2b8a4a", piel: "#c98a5a", camisa: "#d9d3c0", pantalon: "#4a5a3a" }, equipo: [["jellyfit", 7], ["banana", 6]], lineas: [
-    "Mi red viene llena hoy.",
-    "Casi pesco una Banana Negra. ¡Casi!"
+  { area: 1, x: 14, y: 8, cara: "🚶", nombre: "PASEANTE BONGO", entrenador: true, premio: 60, pixel: { pelo: "#2b2b2b", piel: "#7a4a22", camisa: "#5cb85c", pantalon: "#6b5540" }, equipo: [["mascuevos", 5], ["pigeon", 4]], lineas: [
+    "Paso el rato caminando el CAMINO DEL SUR.",
+    "Mi Masca Huevos me sigue a todas partes."
   ]},
-  { area: 2, x: 7, y: 7, cara: "🪓", nombre: "LEÑADOR ROBLE", entrenador: true, premio: 70, pixel: { gorra: "#d9482e", piel: "#f0c9a0", camisa: "#8a5528", pantalon: "#3a3f47" }, equipo: [["mascuevos", 6], ["pigeon", 6]], lineas: [
-    "Yo solo talo árboles, no prados.",
-    "Mis Masca Huevos son duros como el roble."
+  { area: 3, x: 15, y: 1, cara: "🎒", nombre: "VIGIA MACHACA", entrenador: true, premio: 90, pixel: { gorra: "#3a76c4", piel: "#c98a5a", camisa: "#d9d3c0", pantalon: "#4a5a3a" }, equipo: [["fantacaldo", 8]], lineas: [
+    "Vigilo el CAMINO DEL NORTE desde aquí.",
+    "Mi Fantacaldo vigila contigo… ¡pelea!"
   ]},
-  { area: 2, x: 16, y: 6, cara: "🪓", nombre: "LEÑADOR PIÑA", entrenador: true, premio: 90, pixel: { gorra: "#e5a83d", piel: "#e8b98a", camisa: "#4a7c3f", pantalon: "#5d4037" }, equipo: [["banana", 7], ["mascuevos", 7]], lineas: [
-    "Este bosque es mi oficina.",
-    "Ni la Banana Negra se me escapa."
+  { area: 3, x: 16, y: 8, cara: "🧓", nombre: "DOÑA CAMPO", entrenador: true, premio: 100, pixel: { pelo: "#e8e8e8", piel: "#e8c39a", camisa: "#8e6bb5", pantalon: "#55516b" }, equipo: [["nopal", 8], ["banana", 8]], lineas: [
+    "Yo cuido el CAMINO DEL SUR.",
+    "Un Nopal y una Banana bien criados no pierden."
   ]},
   { area: 4, x: 3, y: 4, cara: "🧗", nombre: "MONTAÑERO PEDRO", entrenador: true, premio: 120, pixel: { gorra: "#c9622e", piel: "#c98a5a", camisa: "#8a5528", pantalon: "#4a5a3a" }, equipo: [["machete", 10], ["incapie", 10]], lineas: [
     "¡La RUTA BRAVA no perdona a los blandos!",
@@ -943,6 +956,19 @@ const NPCS = [
     "TORMENTA tiene tres pokememes: Jelly Fit, Machete y una Valla Dolid bien molesta.",
     "Si te gana, el Centro Pokememe 🏥 de al lado cura gratis.",
     "¡Dicen que la MEDALLA TORMENTA vale el doble que la Bigata!"
+  ]},
+  { area: 5, x: 18, y: 1, cara: "🧗", nombre: "EXPLORADOR BRAVO", entrenador: true, premio: 180, pixel: { gorra: "#2fa8a0", piel: "#f0c9a0", camisa: "#4a7c3f", pantalon: "#3a3f47" }, equipo: [["valla", 13], ["jellyfit", 13]], lineas: [
+    "Exploré los TRES caminos de todos los pueblos.",
+    "El del norte de BRAVO acaba en algo brillante. ¡Pero primero yo!"
+  ]},
+  { area: 5, x: 18, y: 8, cara: "🏹", nombre: "CAZADOR BRAVO", entrenador: true, premio: 200, pixel: { pelo: "#5d4037", piel: "#c98a5a", camisa: "#8a5528", pantalon: "#3b4a63" }, equipo: [["machete", 14]], lineas: [
+    "Cazo en el CAMINO DEL SUR.",
+    "Mi Machete Nv. 14 no perdona a despistados."
+  ]},
+  { area: 5, x: 14, y: 5, cara: "🧕", nombre: "VIAJERA CANSADA", pixel: { pelo: "#2b2b2b", piel: "#e8b98a", camisa: "#e58fb1", pantalon: "#6b5540" }, lineas: [
+    "Uf… ya caminé los TRES caminos de CADA pueblo.",
+    "Cada pueblo tiene su camino del norte, del centro y del sur. ¡Con letreros y todo!",
+    "Los caminos de tierra son tranquilos; los prados, no tanto."
   ]},
 ];
 const OBJETO_ICONO = { pocion: "🧪", caramelo: "🍬", zapato: "👟", superpocion: "💊", superzapato: "🥾" };
@@ -1601,77 +1627,41 @@ const PIX_PERSONA = [
 ".KKK..KKK...",
 ".KKK..KKK..."
 ];
-const PIX_AGUA = [
-  "AAAAAAAAAAAAAAAA",
-  "AALLAAAAAALLAAAA",
-  "ALLLLAAAALLLLAAA",
-  "AALLAAAAAALLAAAA",
-  "AAAAAAAAAAAAAAAA",
-  "AAAAAAAALLAAAAAA",
-  "AAAAAAALLLLAAAAA",
-  "AAAAAAAALLAAAAAA",
-  "AAAAAAAAAAAAAAAA",
-  "ALLAAAAAALLAAAAA",
-  "ALLLAAAALLLLAAAA",
-  "ALLAAAAAALLAAAAA",
-  "AAAAAAAAAAAAAAAA",
-  "AAAAAWAAAAWAAAAA",
-  "AAWWAAAAAWWWAAAA",
-  "AAAAAWAAAAWAAAAA"
+const PIX_LETRERO = [
+  "TTTTTTTTTTTTTTTT",
+  "TTtTTTTTTTTTTtTT",
+  "TTTTTTTTTTTTTTTT",
+  "TTDDDDDDDDDDDDTT",
+  "TTDWWWWWWWWWWDTT",
+  "TTDWddWWdddWWDTT",
+  "TTDWWWWWWWWWWDTT",
+  "TTDDDDDDDDDDDDTT",
+  "TTTTTTDDTTTTTTTT",
+  "TTTTTTDDTTTTTTTT",
+  "TTTTTTDDTTTTTTTT",
+  "TTTTTTDDTTTTTTTT",
+  "TTTTTDDDDTTTTTTT",
+  "TTTTTTTTTTTTTTTT",
+  "TTTTTTTdTTTTTTTT",
+  "TTTTTTTTTTTTTTTT"
 ];
-const PIX_AGUA_ORILLA = [
-  "WWWWWWWWWWWWWWWW",
-  "WAAWWWWAAAWWWAAW",
-  "AALLAAAAAALLAAAA",
-  "ALLLLAAAALLLLAAA",
-  "AALLAAAAAALLAAAA",
-  "AAAAAAAAAAAAAAAA",
-  "AAAAAAAALLAAAAAA",
-  "AAAAAAALLLLAAAAA",
-  "AAAAAAAALLAAAAAA",
-  "AAAAAAAAAAAAAAAA",
-  "ALLAAAAAALLAAAAA",
-  "ALLLAAAALLLLAAAA",
-  "ALLAAAAAALLAAAAA",
-  "AAAAAAAAAAAAAAAA",
-  "AAAAAWAAAAWAAAAA",
-  "AAWWAAAAAWWWAAAA"
-];
-const PIX_ARENA = [
-  "AAAAAAAAAAAAAAAA",
-  "AAOAAAAAAAOAAAAA",
-  "AAAAAADAAAAAAAAA",
-  "AAAAAAAAAAOOAAAA",
-  "AAAAAAAAAAAAAAAA",
-  "OAAAAAADAAAAOAAA",
-  "AAAAAAAAAAAAAAAA",
-  "AAADAAAAAAADAAAA",
-  "AAAAAAAAAAAAAAAA",
-  "AAAAOAAAAAAAOAAA",
-  "AAAAAAADAAAAAAAA",
-  "AAAAAAAAAAAAAAAA",
-  "ADAAAAAADAAAAAAD",
-  "AAAAAAAAAAAAAAAA",
-  "AAAADAAAAAOAAAAA",
-  "AAAAAAAAAAAAAAAA"
-];
-const PIX_ARBOL = [
-  "KKKKKKKKKKKKKKKK",
-  "KKKKCCCCCCCCKKKK",
-  "KKCCcccCCcccCCKK",
-  "KCccccCCccccccCK",
-  "KCccccCccccccccK",
-  "KCcCcccCcccCccCK",
-  "KKCCccccccCccCKK",
-  "KKKCCccccccCCKKK",
-  "KKKKKCCcccCCKKKK",
-  "KKKKKKCCCCKKKKKK",
-  "KKKKKKKTTKKKKKKK",
-  "KKKKKKTTTTKKKKKK",
-  "KKKKKKTTTTKKKKKK",
-  "KKKKKKTTTTKKKKKK",
-  "KKKKKTTTTTTKKKKK",
-  "KKKKKKKKKKKKKKKK"
+const PIX_TIERRA_FLOR = [
+  "LLLLLLLLLLLLLLLL",
+  "TTTTTTTTTTTTTTTT",
+  "TTTTTTTgTTTTTTTT",
+  "TTTTTFFgTTTTTTTT",
+  "TTTTTFYFFTTTTTTT",
+  "TTTTTTTgTTTTTTTT",
+  "TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTgTTTT",
+  "TTTTTTTTTTTgTTTT",
+  "TTTTTTTTTFFgTTTT",
+  "TTTTTTTTTFYFFTTT",
+  "TTTTTTTTTTTgTTTT",
+  "TTTTTTTTTTTTTTTT",
+  "TTTTddTTTTTTTTTT",
+  "TTTTTTTTTTTTtTTT",
+  "TTTTTTTTTTTTTTTT"
 ];
 const PIX_PALETAS = {
   hierba: [{ G: "#7fbf5a", g: "#5e9c40", F: "#e5484d", Y: "#ffd93b" }, { G: "#86c663", g: "#65a548", F: "#e5484d", Y: "#ffd93b" }],
@@ -1686,9 +1676,8 @@ const PIX_PALETAS = {
   muroGimnasio: { M: "#7b5cd6", m: "#513aa0", D: "#4a3785", V: "#2e2160", W: "#d9d2f2", w: "#f2eefc" },
   puerta: { D: "#5d3a1e", H: "#8a5a2e", K: "#4a2c12", W: "#ffd93b", L: "#a3885a" },
   toldo: { M: "#d98f4e", m: "#a56a34", B: "#3a76c4", W: "#f2f4f8", b: "#2b5a9e" },
-  agua: [{ A: "#4a7fc9", L: "#6fa3dd", W: "#d6e9f7" }, { A: "#4376bd", L: "#6899d3", W: "#cde2f2" }],
-  arena: [{ A: "#ecd9a0", O: "#d9bd7f", D: "#c8a860" }, { A: "#e7d298", O: "#d3b577", D: "#c19f57" }],
-  bosque: [{ C: "#2e7d32", c: "#66bb6a", T: "#5d4037", K: "#1b4d1b" }, { C: "#2a7530", c: "#5fb463", T: "#573a32", K: "#194718" }]
+  letrero: { T: "#b59a6a", t: "#a3885a", D: "#6e4523", W: "#e8d9b0", d: "#8a6f44" },
+  tierraflor: { T: "#b59a6a", t: "#a3885a", L: "#cbb287", d: "#8f7448", F: "#e5484d", Y: "#ffd93b", g: "#5e9c40" }
 };
 const PIX_TECHOS = {
   tienda: { T: "#a8602a", t: "#8a4d20", D: "#6e3d19", L: "#c47a3c" },
@@ -1711,6 +1700,12 @@ function paletaPersona(npc) {
 function paletaJugador() {
   return { R: "#d94f52", W: "#f5f0e6", S: "#e8b98a", C: "#d94f52", B: "#5a3a1e", P: "#3b5b8f", K: "#2b2b2b" };
 }
+function fondoCamino(x, y, variante) {
+  const cartel = (LETREROS[estado.area] || {})[x + "," + y];
+  if (cartel) return fondoPixel("letrero" + variante, PIX_LETRERO, PIX_PALETAS.letrero);
+  if ((x * 3 + y * 7) % 9 === 2) return fondoPixel("camiflor" + variante, PIX_TIERRA_FLOR, PIX_PALETAS.tierraflor);
+  return fondoPixel("tierra" + variante, PIX_TIERRA, PIX_PALETAS.camino[variante]);
+}
 function fondoCasilla(x, y) {
   const variante = (x * 7 + y * 13) % 2;
   const ed = EDIFICIOS.find((e) => e.area === estado.area && x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
@@ -1724,20 +1719,13 @@ function fondoCasilla(x, y) {
     return fondoPixel("muro-" + ed.tipo + (liso ? "-v" : ""), liso ? PIX_MURO_VENTANA : MURO_TILES[ed.tipo], PIX_PALETAS["muro" + ed.tipo.charAt(0).toUpperCase() + ed.tipo.slice(1)]);
   }
   if (estado.area === 4) {
-    if (ROCA4.has(x + "," + y)) return fondoPixel("roca" + variante, PIX_ROCA, PIX_PALETAS.roca[variante]);
     if (PRADO4.has(x + "," + y)) return fondoPixel("prado4" + variante, variante === 0 ? PIX_HIERBA_ALTA_A : PIX_HIERBA_ALTA_B, PIX_PALETAS.hierba[variante]);
+    if (CAMINO4N.has(x + "," + y) || CAMINO4S.has(x + "," + y) || CAMINO4.has(x + "," + y)) return fondoCamino(x, y, variante);
+    if (ROCA4.has(x + "," + y)) return fondoPixel("roca" + variante, PIX_ROCA, PIX_PALETAS.roca[variante]);
     return fondoPixel("tierra" + variante, PIX_TIERRA, PIX_PALETAS.camino[variante]);
   }
-  if (estado.area === 2) {
-    if (RIO.has(x + "," + y)) {
-      if (!RIO.has(x + "," + (y - 1))) return fondoPixel("aguaorilla" + variante, PIX_AGUA_ORILLA, PIX_PALETAS.agua[variante]);
-      return fondoPixel("agua" + variante, PIX_AGUA, PIX_PALETAS.agua[variante]);
-    }
-    if (PRADO2.has(x + "," + y)) return fondoPixel("prado2" + variante, variante === 0 ? PIX_HIERBA_ALTA_A : PIX_HIERBA_ALTA_B, PIX_PALETAS.hierba[variante]);
-    if (SAND2.has(x + "," + y)) return fondoPixel("arena" + variante, PIX_ARENA, PIX_PALETAS.arena[variante]);
-    return fondoPixel("bosque" + variante, PIX_ARBOL, PIX_PALETAS.bosque[variante]);
-  }
   if (x < anchoPueblo() && y < PUEBLO.h) return fondoPixel("piso" + variante, PIX_PISO, PIX_PALETAS.piso[variante]);
+  if (CAMINOS_TOWN[estado.area] && CAMINOS_TOWN[estado.area].has(x + "," + y)) return fondoCamino(x, y, variante);
   if ((estado.area === 1 || estado.area === 3) && PRADO.has(x + "," + y)) {
     if ((x * 5 + y * 3) % 7 === 3) return fondoPixel("pradoflor" + variante, PIX_HIERBA_FLOR, PIX_PALETAS.hierba[variante]);
     return fondoPixel("prado" + variante, variante === 0 ? PIX_HIERBA_ALTA_A : PIX_HIERBA_ALTA_B, PIX_PALETAS.hierba[variante]);
@@ -2234,19 +2222,22 @@ function generarZonas(xMin = PUEBLO.w, permitidas = null, maxIds = 99, bonusNive
 
 function generarObjetos(xMin = PUEBLO.w, permitidas = null, cantidad = 4) {
   const tipos = ["pocion", "pocion", "caramelo", "zapato", "caramelo", "pocion"].slice(0, cantidad);
-  estado.objetos = tipos.map((tipo) => {
+  const nuevos = [];
+  tipos.forEach((tipo) => {
     for (let i = 0; i < 300; i++) {
       const x = xMin + Math.floor(Math.random() * (MAPA_COLS - xMin));
       const y = Math.floor(Math.random() * MAPA_FILAS);
       if (estado.posJugador.x === x && estado.posJugador.y === y) continue;
       if (NPCS.some((n) => n.area === estado.area && n.x === x && n.y === y)) continue;
       if (permitidas && !permitidas.has(x + "," + y)) continue;
+      if ((LETREROS[estado.area] || {})[x + "," + y]) continue;
       if (estado.zonas.some((z) => z.celdas.some((c) => c.x === x && c.y === y))) continue;
-      if (estado.objetos.some((o) => o.x === x && o.y === y)) continue;
-      return { x, y, tipo };
+      if (nuevos.some((o) => o.x === x && o.y === y)) continue;
+      nuevos.push({ x, y, tipo });
+      return;
     }
-    return null;
-  }).filter(Boolean);
+  });
+  estado.objetos = nuevos;
 }
 
 function pintarMochila() {
@@ -2369,28 +2360,28 @@ function cambiarArea(nueva, entrada) {
   if (g) {
     estado.zonas = g.zonas.filter((z) => !(z.id in estado.equipo));
     estado.objetos = g.objetos;
-  } else if (nueva === 2) {
-    generarZonas(6, PRADO2, 3, 1);
-    generarObjetos(0, RUTA2, 2);
-    [["1,5", "pocion"], ["10,8", "zapato"], ["18,7", "caramelo"]].forEach(([celda, tipo]) => {
-      if (!estado.objetos.some((o) => o.x + "," + o.y === celda)) estado.objetos.push({ x: +celda.split(",")[0], y: +celda.split(",")[1], tipo });
-    });
   } else if (nueva === 4) {
     generarZonas(6, PRADO4, 4, 3);
     generarObjetos(0, RUTA4, 2);
-    [["2,8", "superpocion"], ["11,2", "superzapato"], ["15,8", "caramelo"]].forEach(([celda, tipo]) => {
+    [["2,8", "superpocion"], ["11,2", "superzapato"], ["15,8", "caramelo"], ["19,0", "caramelo"], ["19,9", "pocion"]].forEach(([celda, tipo]) => {
       if (!estado.objetos.some((o) => o.x + "," + o.y === celda)) estado.objetos.push({ x: +celda.split(",")[0], y: +celda.split(",")[1], tipo });
     });
   } else if (nueva === 5) {
     estado.zonas = [];
     estado.objetos = [];
+    [["19,1", "superpocion"], ["19,9", "superzapato"], ["19,4", "caramelo"]].forEach(([celda, tipo]) => {
+      if (!estado.objetos.some((o) => o.x + "," + o.y === celda)) estado.objetos.push({ x: +celda.split(",")[0], y: +celda.split(",")[1], tipo });
+    });
   } else {
     generarZonas(13, PRADO);
     generarObjetos();
+    if (nueva === 3) [["19,0", "caramelo"], ["19,9", "superpocion"]].forEach(([celda, tipo]) => {
+      if (!estado.objetos.some((o) => o.x + "," + o.y === celda)) estado.objetos.push({ x: +celda.split(",")[0], y: +celda.split(",")[1], tipo });
+    });
   }
   cerrarTienda();
   pintarMapa();
-  $("#mapa-mensaje").textContent = `🚶 Llegaste a ${NOMBRES_AREA[nueva]}.` + (nueva === 2 ? " La arena serpentea junto al RÍO 🌊 y el bosque 🌲. ¡Cuidado con los pescadores!" : nueva === 3 ? " El GIMNASIO 🏟️ está aquí. Su líder: MIGRA." : nueva === 4 ? " El camino de tierra 🥾 serpentea entre rocas 🪨. ¡Entrenadores de montaña a la vista!" : nueva === 5 ? " El SEGUNDO GIMNASIO 🏟️ está aquí. Su líder: TORMENTA." : " ¡De vuelta a casa!");
+  $("#mapa-mensaje").textContent = `🚶 Llegaste a ${NOMBRES_AREA[nueva]}.` + (nueva === 3 ? " El GIMNASIO 🏟️ está aquí. Su líder: MIGRA." : nueva === 4 ? " El camino de tierra 🥾 serpentea entre rocas 🪨. ¡Entrenadores de montaña a la vista!" : nueva === 5 ? " El SEGUNDO GIMNASIO 🏟️ está aquí. Su líder: TORMENTA." : " ¡De vuelta a casa!");
   sonar("area");
 }
 
@@ -2570,15 +2561,10 @@ function pintarMapa() {
         if (ed.puerta.x === x && ed.puerta.y === y) c.classList.add("puerta");
       } else if (x < anchoPueblo() && y < PUEBLO.h) {
         c.classList.add("pueblo");
-      } else if (estado.area === 2) {
-        if (RIO.has(x + "," + y)) c.classList.add("agua");
-        else if (PRADO2.has(x + "," + y)) c.classList.add("prado2");
-        else if (SAND2.has(x + "," + y)) c.classList.add("arena");
-        else c.classList.add("bosque");
       } else if (estado.area === 4) {
-        if (ROCA4.has(x + "," + y)) c.classList.add("roca");
-        else if (PRADO4.has(x + "," + y)) c.classList.add("prado4");
-        else c.classList.add("tierra");
+        if (PRADO4.has(x + "," + y)) c.classList.add("prado4");
+        else if (CAMINO4N.has(x + "," + y) || CAMINO4S.has(x + "," + y) || CAMINO4.has(x + "," + y)) c.classList.add("tierra");
+        else c.classList.add("roca");
       }
       c.style.backgroundImage = fondoCasilla(x, y);
       const npc = NPCS.find((n) => n.area === estado.area && n.x === x && n.y === y);
@@ -2596,7 +2582,7 @@ function pintarMapa() {
       if (enZona) {
         c.classList.add("oscura");
         const variante = (x * 7 + y * 13) % 2;
-        const enPradoZona = PRADO.has(x + "," + y) || PRADO2.has(x + "," + y) || PRADO4.has(x + "," + y);
+        const enPradoZona = PRADO.has(x + "," + y) || PRADO4.has(x + "," + y);
         c.style.backgroundImage = enPradoZona
           ? fondoPixel("pradoOscuro" + variante, variante === 0 ? PIX_HIERBA_ALTA_A : PIX_HIERBA_ALTA_B, PIX_PALETAS.hierbaOscura[variante])
           : fondoPixel("caminoOscuro" + variante, PIX_TIERRA, PIX_PALETAS.caminoOscuro[variante]);
@@ -2610,12 +2596,11 @@ function pintarMapa() {
         const enEd = EDIFICIOS.some((e) => e.area === estado.area && x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
         const enPiso = x < anchoPueblo() && y < PUEBLO.h;
         const varianteCasilla = (x * 7 + y * 13) % 2;
-        const enPrado2 = estado.area === 2 && PRADO2.has(x + "," + y);
         const enPrado4 = estado.area === 4 && PRADO4.has(x + "," + y);
-        if ((!enEd && !enPiso && estado.area !== 4) || enPrado2 || enPrado4) {
+        if ((!enEd && !enPiso && estado.area !== 4) || enPrado4) {
           const frente = document.createElement("div");
           frente.className = "hierba-frente";
-          const enPrado = enPrado2 || enPrado4 || (estado.area !== 4 && PRADO.has(x + "," + y));
+          const enPrado = enPrado4 || (estado.area !== 4 && PRADO.has(x + "," + y));
           frente.style.backgroundImage = fondoPixel((enPrado ? "pradoFrente" : "hierbaFrente") + varianteCasilla, enPrado ? (varianteCasilla === 0 ? PIX_HIERBA_ALTA_A : PIX_HIERBA_ALTA_B) : (varianteCasilla === 0 ? PIX_HIERBA_A : PIX_HIERBA_B), PIX_PALETAS.hierba[varianteCasilla]);
           c.appendChild(frente);
         }
@@ -2632,32 +2617,20 @@ function mover(dx, dy) {
   if (!$("#pantalla-mapa").classList.contains("activa") || estado.salvaje || estado.jefatura) return;
   cerrarTienda();
   if (estado.posJugador.x === MAPA_COLS - 1 && dx === 1) {
-    if (estado.area === 1) cambiarArea(2, { x: 0, y: 5 });
-    else if (estado.area === 2) cambiarArea(3, { x: 0, y: 6 });
-    else if (estado.area === 3) cambiarArea(4, { x: 0, y: 5 });
+    if (estado.area === 1) cambiarArea(3, { x: 0, y: Math.min(MAPA_FILAS - 1, Math.max(0, estado.posJugador.y)) });
+    else if (estado.area === 3) cambiarArea(4, { x: 0, y: Math.min(MAPA_FILAS - 1, Math.max(0, estado.posJugador.y)) });
     else if (estado.area === 4) cambiarArea(5, { x: 0, y: 5 });
     return;
   }
   if (estado.posJugador.x === 0 && dx === -1) {
     if (estado.area === 5) cambiarArea(4, { x: MAPA_COLS - 1, y: 5 });
     else if (estado.area === 4) cambiarArea(3, { x: MAPA_COLS - 1, y: Math.min(MAPA_FILAS - 1, Math.max(0, estado.posJugador.y)) });
-    else if (estado.area === 3) cambiarArea(2, { x: MAPA_COLS - 1, y: 6 });
-    else if (estado.area === 2) cambiarArea(1, { x: MAPA_COLS - 1, y: Math.min(MAPA_FILAS - 1, Math.max(0, estado.posJugador.y)) });
+    else if (estado.area === 3) cambiarArea(1, { x: MAPA_COLS - 1, y: Math.min(MAPA_FILAS - 1, Math.max(0, estado.posJugador.y)) });
     return;
   }
   let nx = Math.min(MAPA_COLS - 1, Math.max(0, estado.posJugador.x + dx));
   let ny = Math.min(MAPA_FILAS - 1, Math.max(0, estado.posJugador.y + dy));
   if (nx === estado.posJugador.x && ny === estado.posJugador.y) return;
-  if (estado.area === 2 && !SAND2.has(nx + "," + ny) && !PRADO2.has(nx + "," + ny)) {
-    sonar("bloqueo");
-    $("#mapa-mensaje").textContent = RIO.has(nx + "," + ny) ? "🌊 ¡No puedes caminar sobre el agua!" : "🌲 Los árboles no se dejan.";
-    return;
-  }
-  if (estado.area === 4 && !RUTA4.has(nx + "," + ny)) {
-    sonar("bloqueo");
-    $("#mapa-mensaje").textContent = "🪨 Las rocas no se mueven.";
-    return;
-  }
   const npc = NPCS.find((n) => n.area === estado.area && n.x === nx && n.y === ny);
   if (npc) {
     if (npc.entrenador && !estado.vencidos[npc.nombre]) {
@@ -2690,6 +2663,11 @@ function mover(dx, dy) {
   estado.dir = dy > 0 ? "abajo" : dy < 0 ? "arriba" : dx > 0 ? "der" : "izq";
   estado.paso = (estado.paso + 1) % 4;
   sonar("paso");
+  const cartel = (LETREROS[estado.area] || {})[nx + "," + ny];
+  if (cartel) {
+    sonar("habla");
+    $("#mapa-mensaje").textContent = cartel;
+  }
   const obj = estado.objetos.find((o) => o.x === nx && o.y === ny);
   if (obj) {
     estado.objetos = estado.objetos.filter((o) => o !== obj);
@@ -2705,7 +2683,7 @@ function mover(dx, dy) {
     if (Math.random() < 0.3) encontrarSalvaje(zona);
     return;
   }
-  if (((estado.area === 1 || estado.area === 3) && PRADO.has(nx + "," + ny) || (estado.area === 2 && PRADO2.has(nx + "," + ny)) || (estado.area === 4 && PRADO4.has(nx + "," + ny))) && Math.random() < 0.1) {
+  if (((estado.area === 1 || estado.area === 3) && PRADO.has(nx + "," + ny) || (estado.area === 4 && PRADO4.has(nx + "," + ny))) && Math.random() < 0.1) {
     const ids = Object.keys(MONSTRUOS).filter((id) => !(id in estado.equipo));
     const id = ids[Math.floor(Math.random() * ids.length)];
     if (id) encontrarSalvaje({ id, nivel: 2 + Math.floor(Math.random() * 4), celdas: [{ x: nx, y: ny }] });
@@ -2779,6 +2757,9 @@ function entrarMapa() {
   curarEquipo();
   generarZonas(13, PRADO);
   generarObjetos();
+  [["19,0", "caramelo"], ["19,9", "pocion"]].forEach(([celda, tipo]) => {
+    if (!estado.objetos.some((o) => o.x + "," + o.y === celda)) estado.objetos.push({ x: +celda.split(",")[0], y: +celda.split(",")[1], tipo });
+  });
   mostrarPantalla("mapa");
   cerrarTienda();
   pintarMapa();

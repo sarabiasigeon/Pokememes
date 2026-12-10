@@ -71,7 +71,7 @@ Pulsa **🗺️ EXPLORAR EL MAPA** en el título para jugar el modo de exploraci
    - 🏠 **Casa de Doña Yema**: consejos de abuela.
    - **4 NPCs** (Profe Ratón, Niño Turbo, Abuela Katia, Corredor Novato): chócalos para que te expliquen cómo funciona todo.
 3. Muévete con el **D-pad táctil** (en móvil) o con **WASD / flechas** del teclado.
-4. Los otros 8 pokememes se esconden en el **PRADO ALTO** 🌿: toda la maleza está junta en una sola mancha de hierba alta al este del pueblo (y otro prado igual al este de Pueblo Machaca). Dentro del prado, las **ZONAS OSCURAS** 🌑 te dicen **DÓNDE** viven pokememes más fuertes (Nv. 2–5), pero **NO CUÁL** te saltará. Y como en los juegos reales, **nada es obligatorio**: cada paso en la hierba tiene una **probabilidad aleatoria** de encuentro — ±30% dentro de las zonas oscuras (la "hierba oscura" de los originales) y ±10% en la hierba alta normal, con pokememe y nivel aleatorios. Puedes cruzar un prado entero sin que te salte nada… o no.
+4. Los otros 8 pokememes se esconden en el **PRADO del CENTRO** 🌿: la mancha de hierba alta del camino central al este de cada pueblo (Bigato y Machaca). Dentro del prado, las **ZONAS OSCURAS** 🌑 te dicen **DÓNDE** viven pokememes más fuertes (Nv. 2–5), pero **NO CUÁL** te saltará. Y como en los juegos reales, **nada es obligatorio**: cada paso en la hierba tiene una **probabilidad aleatoria** de encuentro — ±30% dentro de las zonas oscuras (la "hierba oscura" de los originales) y ±10% en la hierba alta normal, con pokememe y nivel aleatorios. Puedes cruzar un prado entero sin que te salte nada… o no.
 5. **Objetos sueltos** 🧪👟🍬 brillan por las rutas: písalos para guardarlos en la mochila (ábrela con el botón 📦 MOCHILA).
 6. Ganas **monedas** 💰 por derrotar (10 + nivel×4) o capturar (+15) pokememes.
 7. En las batallas silvestres aparece el botón **⚽ CAPTURAR**: lanza el Zapato Poké con estas probabilidades según el HP del rival:
@@ -85,25 +85,23 @@ Pulsa **🗺️ EXPLORAR EL MAPA** en el título para jugar el modo de exploraci
 
 Subir de nivel importa: un Pigeon Nv. 5 tiene 147 HP; a Nv. 14 ya llega con 219 HP y mucho más ataque.
 
-## RÍO BIGATO 🌊 entre los dos pueblos
+## TRES CAMINOS medianos en cada pueblo 🪧
 
-De camino de PUEBLO BIGATO a PUEBLO MACHACA cruzas un área nueva: la **arena serpenteante junto al RÍO**:
+El río desapareció: ahora **cada pueblo tiene sus TRES CAMINOS medianos** que salen por el este, con **letreros de madera** 🪧 en las entradas (písalos y te leen el cartel), **flores** entre la tierra y **objetos tirados** al final de varios caminos:
 
-1. El **río va en zigzag** arriba-abajo (a veces se acerca a ti, a veces se aleja) y **no se puede caminar sobre el agua**: solo pisas la **orilla de arena** que lo acompaña en todo el recorrido.
-2. Al otro lado de la arena está el **BOSQUE** 🌲: árboles por todas partes que no se dejan (solo se atraviesa por la arena).
-3. En medio del recorrido hay un **pequeño prado** de hierba alta con **zonas oscuras** 🌑 de pokememes **Nv. 3–6** (un poco más fuertes que en la ruta). Ahí mismo, bien escondido entre la hierba, brilla un **👟 Zapato Dorado** tirado.
-4. Más **objetos tirados por la arena**: una 🧪 Poción al entrar y un 🍬 Caramelo Raro al final.
-5. **4 entrenadores nuevos** te bloquean el paso:
-   - 🎣 **PESCADOR TRUCHA**: Jelly Fit Nv. 6 + Fantacaldo Nv. 7 (80 💰).
-   - 🎣 **PESCADOR RED**: Jelly Fit Nv. 7 + Banana Negra Nv. 6 (80 💰).
-   - 🪓 **LEÑADOR ROBLE**: Masca Huevos Nv. 6 + Pigeon Nv. 6 (70 💰).
-   - 🪓 **LEÑADOR PIÑA**: Banana Negra Nv. 7 + Masca Huevos Nv. 7 (90 💰).
+1. **CAMINO DEL NORTE** 🧭: ruta de tierra tranquila (fila de arriba). Con letrero, un entrenador suelto y un objeto brillando al final.
+2. **CAMINO DEL CENTRO** 🌿: el atajo por el **PRADO** de hierba alta, con **ZONAS OSCURAS** 🌙 y encuentros aleatorios (como siempre: ~30% en zonas oscuras, ~10% en hierba normal).
+3. **CAMINO DEL SUR** 🌄: la tercera ruta de tierra, también con su letrero, su entrenador y su premio.
+
+En **PUEBLO BIGATO** y **PUEBLO MACHACA** los tres caminos conectan un pueblo con el otro (los caminos paralelos se siguen de un área a la otra). En **RUTA BRAVA** hay dos caminos extra de exploración (norte y sur) y en **PUEBLO BRAVO** los tres caminos acaban en tesoros… y en entrenadores que te esperan.
+
+Entrenadores de los caminos: CORREDOR RURA 🏃 y PASEANTE BONGO 🚶 (Bigato), VIGIA MACHACA 🎒 y DOÑA CAMPO 🧓 (Machaca), EXPLORADOR BRAVO 🧗 y CAZADOR BRAVO 🏹 (Bravo).
 
 ## Pueblo Machaca 🏟️ y el Líder Migra
 
-Al final de la arena del río, cruzando el **borde derecho**, llega el siguiente área (también puedes volver pisando el borde izquierdo). Como en los juegos originales, pisar el borde es **un paso más**: sin pausas ni pantallas de carga — das el paso y ya estás caminando por la zona nueva con la cámara siguiéndote.
+Cruzando el **borde derecho** por cualquiera de los tres caminos, llega el siguiente área (también puedes volver pisando el borde izquierdo, y la casilla por la que sales es la misma por la que entras al otro lado). Como en los juegos originales, pisar el borde es **un paso más**: sin pausas ni pantallas de carga — das el paso y ya estás caminando por la zona nueva con la cámara siguiéndote.
 
-1. Al este del RÍO BIGATO queda **PUEBLO MACHACA**, con casas nuevas (Doña Marta y el Novato Chino te ponen en contexto) y el **GIMNASIO** 🏟️ de color morado.
+1. Al este de los caminos queda **PUEBLO MACHACA**, con casas nuevas (Doña Marta y el Novato Chino te ponen en contexto) y el **GIMNASIO** 🏟️ de color morado.
 2. Choca contra **LÍDER MIGRA** 👨🏾 (puedes hablarle, pero si quieres la medalla tienes que pelear): batalla de gimnasio contra **2 pokememes seguidos** — Incapie Nv. 9 y Machete Oxidado Nv. 10 — sin opción de captura.
 3. Si le ganas: 🏅 **MEDALLA BIGATA** + **200 💰**, y la medalla se queda luciendo en tu mochila para siempre.
 4. Si pierdes, Migra te cura el equipo y te manda a entrenar a las zonas oscuras (puedes reintentar cuando quieras).
@@ -111,7 +109,7 @@ Al final de la arena del río, cruzando el **borde derecho**, llega el siguiente
 
 ## RUTA BRAVA 🪨 y PUEBLO BRAVO 💨: el segundo gimnasio
 
-Sal por el **borde derecho** de Pueblo Machaca (un paso más, sin pausa) y entras en la **RUTA BRAVA**, un camino de montaña construido por columnas con el mismo sistema que el río:
+Sal por el **borde derecho** de Pueblo Machaca (un paso más, sin pausa) y entras en la **RUTA BRAVA**, un camino de montaña construido por columnas:
 
 1. **Camino de tierra** 🥾 serpenteante arriba-abajo entre **rocas** grises bloqueantes, con **parches de hierba alta** pegados al camino (Nv. 5–8 en sus zonas oscuras).
 2. **4 entrenadores de montaña**: MONTAÑERO PEDRO 🧗 (120 💰), VAQUERA ROSA 🤠 (130 💰), BUSCADOR NIDO 🧭 (140 💰) y MONTAÑERA CIMA 🧗 (160 💰), con equipos de Nv. 10–12.
@@ -119,7 +117,7 @@ Sal por el **borde derecho** de Pueblo Machaca (un paso más, sin pausa) y entra
 4. Al final, el **PUEBLO BRAVO**: gimnasio 2 🏟️, **Centro Pokememe** 🏥 (curación gratis) y una **TIENDA MEJORADA** 🏪 que vende **Super Poción** 💊 (70 💰) y **Super Zapato** 🥾 (90 💰), además de lo clásico.
 5. El jefe final del recorrido: **LÍDER TORMENTA** 💨, con **3 pokememes seguidos** — Jelly Fit Nv. 12, Machete Oxidado Nv. 13 y Valla Dolid Nv. 13. Si le ganas: 🌪️ **MEDALLA TORMENTA** + **400 💰**, y las dos medallas lucen juntas en tu mochila.
 
-Todo el recorrido es reversible: PUEBLO BIGATO ↔ RÍO BIGATO ↔ PUEBLO MACHACA ↔ RUTA BRAVA ↔ PUEBLO BRAVO.
+Todo el recorrido es reversible: PUEBLO BIGATO ↔ PUEBLO MACHACA ↔ RUTA BRAVA ↔ PUEBLO BRAVO.
 
 ## Estructura
 
