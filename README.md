@@ -103,11 +103,23 @@ De camino de PUEBLO BIGATO a PUEBLO MACHACA cruzas un área nueva: la **arena se
 
 Al final de la arena del río, cruzando el **borde derecho**, llega el siguiente área (también puedes volver pisando el borde izquierdo). Como en los juegos originales, pisar el borde es **un paso más**: sin pausas ni pantallas de carga — das el paso y ya estás caminando por la zona nueva con la cámara siguiéndote.
 
-1. Al este del RÍO BIGATO queda **PUEBLO MACHACA**, con casas nuevas (Doña Marta y el Novato Chino te ponen en contexto) y el **GIMNASIO** 🏟️ de color morado., con casas nuevas (Doña Marta y el Novato Chino te ponen en contexto) y el **GIMNASIO** 🏟️ de color morado.
+1. Al este del RÍO BIGATO queda **PUEBLO MACHACA**, con casas nuevas (Doña Marta y el Novato Chino te ponen en contexto) y el **GIMNASIO** 🏟️ de color morado.
 2. Choca contra **LÍDER MIGRA** 👨🏾 (puedes hablarle, pero si quieres la medalla tienes que pelear): batalla de gimnasio contra **2 pokememes seguidos** — Incapie Nv. 9 y Machete Oxidado Nv. 10 — sin opción de captura.
 3. Si le ganas: 🏅 **MEDALLA BIGATA** + **200 💰**, y la medalla se queda luciendo en tu mochila para siempre.
 4. Si pierdes, Migra te cura el equipo y te manda a entrenar a las zonas oscuras (puedes reintentar cuando quieras).
 5. Con la medalla en el bolsillo, Migra ya no da revancha: "¡Sigue cazando, campeón!".
+
+## RUTA BRAVA 🪨 y PUEBLO BRAVO 💨: el segundo gimnasio
+
+Sal por el **borde derecho** de Pueblo Machaca (un paso más, sin pausa) y entras en la **RUTA BRAVA**, un camino de montaña construido por columnas con el mismo sistema que el río:
+
+1. **Camino de tierra** 🥾 serpenteante arriba-abajo entre **rocas** grises bloqueantes, con **parches de hierba alta** pegados al camino (Nv. 5–8 en sus zonas oscuras).
+2. **4 entrenadores de montaña**: MONTAÑERO PEDRO 🧗 (120 💰), VAQUERA ROSA 🤠 (130 💰), BUSCADOR NIDO 🧭 (140 💰) y MONTAÑERA CIMA 🧗 (160 💰), con equipos de Nv. 10–12.
+3. **Objetos tirados** por el camino: una **Super Poción** 💊 (cura 90 PS), un **Super Zapato** 🥾 (+40% captura) y un Caramelo Raro.
+4. Al final, el **PUEBLO BRAVO**: gimnasio 2 🏟️, **Centro Pokememe** 🏥 (curación gratis) y una **TIENDA MEJORADA** 🏪 que vende **Super Poción** 💊 (70 💰) y **Super Zapato** 🥾 (90 💰), además de lo clásico.
+5. El jefe final del recorrido: **LÍDER TORMENTA** 💨, con **3 pokememes seguidos** — Jelly Fit Nv. 12, Machete Oxidado Nv. 13 y Valla Dolid Nv. 13. Si le ganas: 🌪️ **MEDALLA TORMENTA** + **400 💰**, y las dos medallas lucen juntas en tu mochila.
+
+Todo el recorrido es reversible: PUEBLO BIGATO ↔ RÍO BIGATO ↔ PUEBLO MACHACA ↔ RUTA BRAVA ↔ PUEBLO BRAVO.
 
 ## Estructura
 
