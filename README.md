@@ -95,6 +95,8 @@ El río desapareció: ahora **cada pueblo tiene sus TRES CAMINOS medianos** que 
 
 En **PUEBLO BIGATO** y **PUEBLO MACHACA** los tres caminos conectan un pueblo con el otro (los caminos paralelos se siguen de un área a la otra). En **RUTA BRAVA** hay dos caminos extra de exploración (norte y sur) y en **PUEBLO BRAVO** los tres caminos acaban en tesoros… y en entrenadores que te esperan.
 
+Además, la **plaza de cada pueblo ya no termina en un corte recto**: ahora el piso se mete entre los caminos con un **borde orgánico en forma de bahía** (como los pueblos de GBA de verdad) y llega hasta la última fila, así el pueblo se ve entero y no partido en dos mitades.
+
 Entrenadores de los caminos: CORREDOR RURA 🏃 y PASEANTE BONGO 🚶 (Bigato), VIGIA MACHACA 🎒 y DOÑA CAMPO 🧓 (Machaca), EXPLORADOR BRAVO 🧗 y CAZADOR BRAVO 🏹 (Bravo).
 
 ## Pueblo Machaca 🏟️ y el Líder Migra

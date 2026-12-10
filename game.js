@@ -279,6 +279,15 @@ const estado = {
 const MAPA_COLS = 20;
 const MAPA_FILAS = 10;
 const PUEBLO = { x0: 0, y0: 0, w: 10, h: 9 };
+const ANCHO_PISO = {
+  1: [12, 10, 13, 12, 10, 11, 11, 13, 10, 12],
+  3: [12, 10, 13, 12, 10, 11, 11, 13, 10, 12],
+  5: [12, 10, 13, 12, 11, 10, 11, 13, 10, 12]
+};
+function anchoPisoFila(y) {
+  const filas = ANCHO_PISO[estado.area];
+  return filas ? filas[y] || 0 : 0;
+}
 function anchoPueblo() {
   return estado.area === 1 || estado.area === 3 || estado.area === 5 ? PUEBLO.w : 0;
 }
@@ -1232,7 +1241,7 @@ function fondoCasilla(x, y) {
     if (ROCA4.has(x + "," + y)) return fondoPixel("roca" + variante, PIX_ROCA, PIX_PALETAS.roca[variante]);
     return fondoPixel("tierra" + variante, PIX_TIERRA, PIX_PALETAS.camino[variante]);
   }
-  if (x < anchoPueblo() && y < PUEBLO.h) return fondoPixel("piso" + variante, PIX_PISO, PIX_PALETAS.piso[variante]);
+  if (x < anchoPisoFila(y)) return fondoPixel("piso" + variante, PIX_PISO, PIX_PALETAS.piso[variante]);
   if (CAMINOS_TOWN[estado.area] && CAMINOS_TOWN[estado.area].has(x + "," + y)) return fondoCamino(x, y, variante);
   if ((estado.area === 1 || estado.area === 3) && PRADO.has(x + "," + y)) {
     if ((x * 5 + y * 3) % 7 === 3) return fondoPixel("pradoflor" + variante, PIX_HIERBA_FLOR, PIX_PALETAS.hierba[variante]);
@@ -2067,7 +2076,7 @@ function pintarMapa() {
       if (ed) {
         c.classList.add("edificio", "edificio-" + ed.tipo);
         if (ed.puerta.x === x && ed.puerta.y === y) c.classList.add("puerta");
-      } else if (x < anchoPueblo() && y < PUEBLO.h) {
+      } else if (x < anchoPisoFila(y)) {
         c.classList.add("pueblo");
       } else if (estado.area === 4) {
         if (PRADO4.has(x + "," + y)) c.classList.add("prado4");
@@ -2102,7 +2111,7 @@ function pintarMapa() {
         c.appendChild(s);
         insertarJugadorPixel(s, estado.activo, estado.dir, [0, 1, 0, 2][estado.paso]);
         const enEd = EDIFICIOS.some((e) => e.area === estado.area && x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
-        const enPiso = x < anchoPueblo() && y < PUEBLO.h;
+        const enPiso = x < anchoPisoFila(y);
         const varianteCasilla = (x * 7 + y * 13) % 2;
         const enPrado4 = estado.area === 4 && PRADO4.has(x + "," + y);
         if ((!enEd && !enPiso && estado.area !== 4) || enPrado4) {
