@@ -2042,24 +2042,10 @@ function camara() {
   const mw = mapa.offsetWidth, mh = mapa.offsetHeight;
   const vw = cam.clientWidth, vh = cam.clientHeight;
   if (!vw || !vh || !mw || !mh) return;
-  const centroX = Math.min(0, Math.max(vw - mw, vw / 2 - px));
-  const centroY = Math.min(0, Math.max(vh - mh, vh / 2 - py));
-  if (!CAMARA_POS) CAMARA_POS = { x: centroX, y: centroY };
-  const margenX = pasoX * 2;
-  const margenY = pasoY * 2;
-  let tx = CAMARA_POS.x;
-  let ty = CAMARA_POS.y;
-  const sx = px + tx;
-  const sy = py + ty;
-  if (sx < margenX) tx += margenX - sx;
-  if (sx > vw - margenX) tx -= sx - (vw - margenX);
-  if (sy < margenY) ty += margenY - sy;
-  if (sy > vh - margenY) ty -= sy - (vh - margenY);
-  tx = Math.min(0, Math.max(vw - mw, tx));
-  ty = Math.min(0, Math.max(vh - mh, ty));
+  const tx = Math.min(0, Math.max(vw - mw, vw / 2 - px));
+  const ty = Math.min(0, Math.max(vh - mh, vh / 2 - py));
   if (!isFinite(tx) || !isFinite(ty)) return;
-  CAMARA_POS.x = tx;
-  CAMARA_POS.y = ty;
+  CAMARA_POS = { x: tx, y: ty };
   mapa.style.transform = `translate(${tx}px, ${ty}px)`;
 }
 
