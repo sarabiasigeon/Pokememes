@@ -256,7 +256,7 @@ const estado = {
   zonas: [],
   zonaActiva: null,
   salvaje: false,
-  posJugador: { x: 1, y: 3 },
+  posJugador: { x: 1, y: 6 },
   dir: "abajo",
   paso: 0,
   modoSeleccion: "cadena",
@@ -277,12 +277,12 @@ const estado = {
 };
 
 const MAPA_COLS = 20;
-const MAPA_FILAS = 10;
-const PUEBLO = { x0: 0, y0: 0, w: 10, h: 9 };
+const MAPA_FILAS = 20;
+const PUEBLO = { x0: 0, y0: 0, w: 10, h: 18 };
 const ANCHO_PISO = {
-  1: [12, 10, 13, 12, 10, 11, 11, 13, 10, 12],
-  3: [12, 10, 13, 12, 10, 11, 11, 13, 10, 12],
-  5: [12, 10, 13, 12, 11, 10, 11, 13, 10, 12]
+  1: [12, 12, 10, 10, 13, 13, 12, 12, 10, 10, 11, 11, 11, 11, 13, 13, 10, 10, 12, 12],
+  3: [12, 12, 10, 10, 13, 13, 12, 12, 10, 10, 11, 11, 11, 11, 13, 13, 10, 10, 12, 12],
+  5: [12, 12, 10, 10, 13, 13, 12, 12, 11, 11, 10, 10, 11, 11, 13, 13, 10, 10, 12, 12]
 };
 function anchoPisoFila(y) {
   const filas = ANCHO_PISO[estado.area];
@@ -292,75 +292,75 @@ function anchoPueblo() {
   return estado.area === 1 || estado.area === 3 || estado.area === 5 ? PUEBLO.w : 0;
 }
 const PRADO = new Set();
-[[13, 19, 3, 6]].forEach(([x0, x1, y0, y1]) => {
+[[13, 19, 6, 13]].forEach(([x0, x1, y0, y1]) => {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) PRADO.add(x + "," + y);
 });
 const CAMINOS1 = new Set();
-[[10, 19, 0, 2], [10, 12, 3, 6], [10, 19, 7, 9]].forEach(([x0, x1, y0, y1]) => {
+[[10, 19, 0, 5], [10, 12, 6, 13], [10, 19, 14, 19]].forEach(([x0, x1, y0, y1]) => {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) CAMINOS1.add(x + "," + y);
 });
 const CAMINOS3 = new Set();
-[[10, 19, 0, 2], [10, 12, 3, 6], [10, 19, 7, 9]].forEach(([x0, x1, y0, y1]) => {
+[[10, 19, 0, 5], [10, 12, 6, 13], [10, 19, 14, 19]].forEach(([x0, x1, y0, y1]) => {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) CAMINOS3.add(x + "," + y);
 });
 const CAMINOS5 = new Set();
-[[10, 19, 0, 2], [10, 19, 4, 6], [10, 19, 7, 9]].forEach(([x0, x1, y0, y1]) => {
+[[10, 19, 0, 5], [10, 19, 8, 13], [10, 19, 14, 19]].forEach(([x0, x1, y0, y1]) => {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) CAMINOS5.add(x + "," + y);
 });
 const CAMINOS_TOWN = { 1: CAMINOS1, 3: CAMINOS3, 5: CAMINOS5 };
 const LETREROS = {
   1: {
-    "10,1": "🪧 'CAMINO DEL NORTE — ruta tranquila hacia PUEBLO MACHACA.'",
-    "10,4": "🪧 'PRADO ALTO: atajo del centro. Hierba alta, pokememes valientes.'",
-    "10,8": "🪧 'CAMINO DEL SUR — ruta tranquila hacia PUEBLO MACHACA.'"
+    "10,2": "🪧 'CAMINO DEL NORTE — ruta tranquila hacia PUEBLO MACHACA.'",
+    "10,8": "🪧 'PRADO ALTO: atajo del centro. Hierba alta, pokememes valientes.'",
+    "10,16": "🪧 'CAMINO DEL SUR — ruta tranquila hacia PUEBLO MACHACA.'"
   },
   3: {
-    "10,1": "🪧 'CAMINO DEL NORTE — vuelta tranquila a PUEBLO BIGATO.'",
-    "10,4": "🪧 'PRADO DEL ESTE y, más allá, la RUTA BRAVA 🪨.'",
-    "10,8": "🪧 'CAMINO DEL SUR — vuelta tranquila a PUEBLO BIGATO.'"
+    "10,2": "🪧 'CAMINO DEL NORTE — vuelta tranquila a PUEBLO BIGATO.'",
+    "10,8": "🪧 'PRADO DEL ESTE y, más allá, la RUTA BRAVA 🪨.'",
+    "10,16": "🪧 'CAMINO DEL SUR — vuelta tranquila a PUEBLO BIGATO.'"
   },
   4: {
-    "10,5": "🪧 'RUTA BRAVA: tierra, rocas y montañeros. Al este, PUEBLO BRAVO.'",
+    "10,10": "🪧 'RUTA BRAVA: tierra, rocas y montañeros. Al este, PUEBLO BRAVO.'",
     "12,0": "🪧 'Mirador del norte: algo brilla al final del camino.'",
-    "12,9": "🪧 'Camino del sur: silencio… y tesoros.'"
+    "12,18": "🪧 'Camino del sur: silencio… y tesoros.'"
   },
   5: {
-    "10,1": "🪧 'CAMINO DEL NORTE: acaba en algo brillante.'",
-    "10,5": "🪧 'PUEBLO BRAVO — fin del mundo conocido. ¡Por ahora!'",
-    "10,8": "🪧 'CAMINO DEL SUR: aquí ronda el CAZADOR BRAVO.'"
+    "10,2": "🪧 'CAMINO DEL NORTE: acaba en algo brillante.'",
+    "10,10": "🪧 'PUEBLO BRAVO — fin del mundo conocido. ¡Por ahora!'",
+    "10,16": "🪧 'CAMINO DEL SUR: aquí ronda el CAZADOR BRAVO.'"
   }
 };
 const GEO_BRAVA = construirColumnas([
-  { x: 0, arena: [0, 9] },
-  { x: 1, arena: [0, 9] },
-  { x: 2, arena: [3, 5], prado: [[6, 8]] },
-  { x: 3, arena: [3, 5], prado: [[6, 8]] },
-  { x: 4, arena: [3, 5], prado: [[6, 8]] },
-  { x: 5, arena: [2, 4], prado: [[5, 8]] },
-  { x: 6, arena: [2, 4], prado: [[5, 8]] },
-  { x: 7, arena: [2, 4], prado: [[5, 8]] },
-  { x: 8, arena: [4, 6], prado: [[1, 3]] },
-  { x: 9, arena: [4, 6], prado: [[1, 3]] },
-  { x: 10, arena: [4, 6], prado: [[1, 3]] },
-  { x: 11, arena: [5, 7], prado: [[1, 4]] },
-  { x: 12, arena: [5, 7], prado: [[1, 4]] },
-  { x: 13, arena: [5, 7], prado: [[1, 4]] },
-  { x: 14, arena: [3, 5], prado: [[6, 9]] },
-  { x: 15, arena: [3, 5], prado: [[6, 9]] },
-  { x: 16, arena: [3, 5], prado: [[6, 9]] },
-  { x: 17, arena: [4, 6] },
-  { x: 18, arena: [4, 6] },
-  { x: 19, arena: [4, 6] }
+  { x: 0, arena: [0, 19] },
+  { x: 1, arena: [0, 19] },
+  { x: 2, arena: [6, 11], prado: [[12, 17]] },
+  { x: 3, arena: [6, 11], prado: [[12, 17]] },
+  { x: 4, arena: [6, 11], prado: [[12, 17]] },
+  { x: 5, arena: [4, 9], prado: [[10, 17]] },
+  { x: 6, arena: [4, 9], prado: [[10, 17]] },
+  { x: 7, arena: [4, 9], prado: [[10, 17]] },
+  { x: 8, arena: [8, 13], prado: [[2, 7]] },
+  { x: 9, arena: [8, 13], prado: [[2, 7]] },
+  { x: 10, arena: [8, 13], prado: [[2, 7]] },
+  { x: 11, arena: [10, 15], prado: [[2, 9]] },
+  { x: 12, arena: [10, 15], prado: [[2, 9]] },
+  { x: 13, arena: [10, 15], prado: [[2, 9]] },
+  { x: 14, arena: [6, 11], prado: [[12, 19]] },
+  { x: 15, arena: [6, 11], prado: [[12, 19]] },
+  { x: 16, arena: [6, 11], prado: [[12, 19]] },
+  { x: 17, arena: [8, 13] },
+  { x: 18, arena: [8, 13] },
+  { x: 19, arena: [8, 13] }
 ]);
 const CAMINO4 = GEO_BRAVA.arena;
 const PRADO4 = GEO_BRAVA.prado;
 const ROCA4 = GEO_BRAVA.bosque;
 const CAMINO4N = new Set();
-[[10, 19, 0, 1]].forEach(([x0, x1, y0, y1]) => {
+[[10, 19, 0, 3]].forEach(([x0, x1, y0, y1]) => {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) CAMINO4N.add(x + "," + y);
 });
 const CAMINO4S = new Set();
-[[10, 19, 8, 9]].forEach(([x0, x1, y0, y1]) => {
+[[10, 19, 16, 19]].forEach(([x0, x1, y0, y1]) => {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) CAMINO4S.add(x + "," + y);
 });
 const RUTA4 = new Set([...CAMINO4, ...PRADO4, ...CAMINO4N, ...CAMINO4S]);
@@ -382,107 +382,107 @@ function construirColumnas(cols) {
 }
 const NOMBRES_AREA = { 1: "RUTA BIGATO", 3: "PUEBLO MACHACA", 4: "RUTA BRAVA", 5: "PUEBLO BRAVO" };
 const EDIFICIOS = [
-  { area: 1, tipo: "tienda", x: 2, y: 1, w: 3, h: 2, puerta: { x: 3, y: 2 } },
-  { area: 1, tipo: "casa", x: 7, y: 1, w: 2, h: 2, puerta: { x: 8, y: 2 } },
-  { area: 1, tipo: "centro", x: 2, y: 5, w: 2, h: 2, puerta: { x: 3, y: 6 } },
-  { area: 3, tipo: "gimnasio", x: 5, y: 2, w: 4, h: 3, puerta: { x: 7, y: 4 } },
-  { area: 3, tipo: "casa", x: 2, y: 2, w: 2, h: 2, puerta: { x: 3, y: 3 } },
-  { area: 5, tipo: "gimnasio", x: 5, y: 2, w: 4, h: 3, puerta: { x: 7, y: 4 } },
-  { area: 5, tipo: "tienda", x: 1, y: 5, w: 3, h: 2, puerta: { x: 2, y: 6 } },
-  { area: 5, tipo: "centro", x: 7, y: 5, w: 2, h: 2, puerta: { x: 8, y: 6 } }
+  { area: 1, tipo: "tienda", x: 2, y: 2, w: 3, h: 2, puerta: { x: 3, y: 3 } },
+  { area: 1, tipo: "casa", x: 7, y: 2, w: 2, h: 2, puerta: { x: 8, y: 3 } },
+  { area: 1, tipo: "centro", x: 2, y: 10, w: 2, h: 2, puerta: { x: 3, y: 11 } },
+  { area: 3, tipo: "gimnasio", x: 5, y: 4, w: 4, h: 3, puerta: { x: 7, y: 6 } },
+  { area: 3, tipo: "casa", x: 2, y: 4, w: 2, h: 2, puerta: { x: 3, y: 5 } },
+  { area: 5, tipo: "gimnasio", x: 5, y: 4, w: 4, h: 3, puerta: { x: 7, y: 6 } },
+  { area: 5, tipo: "tienda", x: 1, y: 10, w: 3, h: 2, puerta: { x: 2, y: 11 } },
+  { area: 5, tipo: "centro", x: 7, y: 10, w: 2, h: 2, puerta: { x: 8, y: 11 } }
 ];
 const NPCS = [
-  { area: 1, x: 6, y: 4, cara: "🧝", nombre: "Profe Ratón", pixel: { pelo: "#c8c8c8", piel: "#e8b98a", camisa: "#f0ede4", pantalon: "#6b7280" }, lineas: [
+  { area: 1, x: 6, y: 8, cara: "🧝", nombre: "Profe Ratón", pixel: { pelo: "#c8c8c8", piel: "#e8b98a", camisa: "#f0ede4", pantalon: "#6b7280" }, lineas: [
     "¡Hola! Bienvenido a PUEBLO BIGATO.",
     "En el PRADO ALTO del este se esconden pokememes salvajes: todos los arbustos estan juntos en una sola mancha de hierba alta.",
     "Verás DÓNDE están (casillas oscuras juntas), pero NO CUÁL te saltará. ¡Sorpresa!"
   ]},
-  { area: 1, x: 8, y: 6, cara: "👦", nombre: "Niño Turbo", pixel: { pelo: "#3d2b1f", piel: "#e8b98a", camisa: "#e5484d", pantalon: "#3b4a63" }, lineas: [
+  { area: 1, x: 8, y: 12, cara: "👦", nombre: "Niño Turbo", pixel: { pelo: "#3d2b1f", piel: "#e8b98a", camisa: "#e5484d", pantalon: "#3b4a63" }, lineas: [
     "¡Yo ya capturé uno! Primero le bajas la vida.",
     "Con HP en rojo, el Zapato Poké ⚽ atrapa 75% de las veces.",
     "Y con un Zapato Dorado 👟 de la tienda, +20% extra."
   ]},
-  { area: 1, x: 5, y: 7, cara: "👵", nombre: "Abuela Katia", pixel: { pelo: "#e8e8e8", piel: "#e8c39a", camisa: "#8e6bb5", pantalon: "#55516b" }, lineas: [
+  { area: 1, x: 5, y: 14, cara: "👵", nombre: "Abuela Katia", pixel: { pelo: "#e8e8e8", piel: "#e8c39a", camisa: "#8e6bb5", pantalon: "#55516b" }, lineas: [
     "Escúchame, niño: en la 🏪 TIENDA se compra con monedas 💰.",
     "Ganas monedas derrotando o capturando pokememes.",
     "La 🏥 CASA ROJA es el Centro Pokememe: entra y cura a tu equipo gratis."
   ]},
-  { area: 1, x: 3, y: 8, cara: "🏃", nombre: "Corredor Novato", pixel: { pelo: "#c98a3d", piel: "#f0c9a0", camisa: "#5cb85c", pantalon: "#d9d3c0" }, lineas: [
+  { area: 1, x: 3, y: 16, cara: "🏃", nombre: "Corredor Novato", pixel: { pelo: "#c98a3d", piel: "#f0c9a0", camisa: "#5cb85c", pantalon: "#d9d3c0" }, lineas: [
     "Cada victoria da PX y tus pokememes SUBEN DE NIVEL.",
     "Por nivel: +8 HP, +2 ATK, +2 DEF, +1 VEL.",
     "Toca a un miembro del equipo para que sea el activo: ¡tu personaje llevará su cabeza!"
   ]},
-  { area: 3, x: 8, y: 6, cara: "👨🏾", nombre: "LÍDER MIGRA", jefe: true, medalla: "medallaMigra", medallaNombre: "MEDALLA BIGATA", premioMedalla: 200, equipo: [["incapie", 9], ["machete", 10]], pixel: { gorra: "#7b5cd6", piel: "#7a4a22", camisa: "#2f2a45", pantalon: "#1c1c2a" }, lineas: [
+  { area: 3, x: 8, y: 12, cara: "👨🏾", nombre: "LÍDER MIGRA", jefe: true, medalla: "medallaMigra", medallaNombre: "MEDALLA BIGATA", premioMedalla: 200, equipo: [["incapie", 9], ["machete", 10]], pixel: { gorra: "#7b5cd6", piel: "#7a4a22", camisa: "#2f2a45", pantalon: "#1c1c2a" }, lineas: [
     "Soy MIGRA, líder del gimnasio de PUEBLO MACHACA.",
     "Mi equipo es puro acero y patadas de gigante.",
     "Si me ganas te doy la MEDALLA BIGATA 🏅. ¡A PELEAR!"
   ]},
-  { area: 3, x: 1, y: 6, cara: "🧕🏽", nombre: "Doña Marta", pixel: { pelo: "#2b2b2b", piel: "#c98a5a", camisa: "#e58fb1", pantalon: "#6b5540" }, lineas: [
+  { area: 3, x: 1, y: 12, cara: "🧕🏽", nombre: "Doña Marta", pixel: { pelo: "#2b2b2b", piel: "#c98a5a", camisa: "#e58fb1", pantalon: "#6b5540" }, lineas: [
     "PUEBLO MACHACA les da la bienvenida a los valientes.",
     "Nadie le gana a Migra: tiene un Incapie Nv. 9 y un Machete Nv. 10.",
     "Si te falta vida, el pasto del este tiene objetos tirados."
   ]},
-  { area: 3, x: 4, y: 8, cara: "🧒🏽", nombre: "Novato Chino", pixel: { gorra: "#f2c531", piel: "#c98a5a", camisa: "#3b82c4", pantalon: "#4a5a3a" }, lineas: [
+  { area: 3, x: 4, y: 16, cara: "🧒🏽", nombre: "Novato Chino", pixel: { gorra: "#f2c531", piel: "#c98a5a", camisa: "#3b82c4", pantalon: "#4a5a3a" }, lineas: [
     "En el PRADO ALTO la hierba esconde pokememes cada vez más fuertes.",
     "Yo entré caminando y salí corriendo.",
     "Cuando le ganes a Migra, ¡enséñame la medalla!"
   ]},
-  { area: 1, x: 15, y: 1, cara: "🏃", nombre: "CORREDOR RURA", entrenador: true, premio: 50, pixel: { gorra: "#e5484d", piel: "#e8b98a", camisa: "#f2f4f8", pantalon: "#3b4a63" }, equipo: [["pigeon", 4], ["nopal", 4]], lineas: [
+  { area: 1, x: 15, y: 2, cara: "🏃", nombre: "CORREDOR RURA", entrenador: true, premio: 50, pixel: { gorra: "#e5484d", piel: "#e8b98a", camisa: "#f2f4f8", pantalon: "#3b4a63" }, equipo: [["pigeon", 4], ["nopal", 4]], lineas: [
     "¡Entreno corriendo el CAMINO DEL NORTE!",
     "¡Ni el norte ni el sur me ganan!"
   ]},
-  { area: 1, x: 14, y: 8, cara: "🚶", nombre: "PASEANTE BONGO", entrenador: true, premio: 60, pixel: { pelo: "#2b2b2b", piel: "#7a4a22", camisa: "#5cb85c", pantalon: "#6b5540" }, equipo: [["mascuevos", 5], ["pigeon", 4]], lineas: [
+  { area: 1, x: 14, y: 16, cara: "🚶", nombre: "PASEANTE BONGO", entrenador: true, premio: 60, pixel: { pelo: "#2b2b2b", piel: "#7a4a22", camisa: "#5cb85c", pantalon: "#6b5540" }, equipo: [["mascuevos", 5], ["pigeon", 4]], lineas: [
     "Paso el rato caminando el CAMINO DEL SUR.",
     "Mi Masca Huevos me sigue a todas partes."
   ]},
-  { area: 3, x: 15, y: 1, cara: "🎒", nombre: "VIGIA MACHACA", entrenador: true, premio: 90, pixel: { gorra: "#3a76c4", piel: "#c98a5a", camisa: "#d9d3c0", pantalon: "#4a5a3a" }, equipo: [["fantacaldo", 8]], lineas: [
+  { area: 3, x: 15, y: 2, cara: "🎒", nombre: "VIGIA MACHACA", entrenador: true, premio: 90, pixel: { gorra: "#3a76c4", piel: "#c98a5a", camisa: "#d9d3c0", pantalon: "#4a5a3a" }, equipo: [["fantacaldo", 8]], lineas: [
     "Vigilo el CAMINO DEL NORTE desde aquí.",
     "Mi Fantacaldo vigila contigo… ¡pelea!"
   ]},
-  { area: 3, x: 16, y: 8, cara: "🧓", nombre: "DOÑA CAMPO", entrenador: true, premio: 100, pixel: { pelo: "#e8e8e8", piel: "#e8c39a", camisa: "#8e6bb5", pantalon: "#55516b" }, equipo: [["nopal", 8], ["banana", 8]], lineas: [
+  { area: 3, x: 16, y: 16, cara: "🧓", nombre: "DOÑA CAMPO", entrenador: true, premio: 100, pixel: { pelo: "#e8e8e8", piel: "#e8c39a", camisa: "#8e6bb5", pantalon: "#55516b" }, equipo: [["nopal", 8], ["banana", 8]], lineas: [
     "Yo cuido el CAMINO DEL SUR.",
     "Un Nopal y una Banana bien criados no pierden."
   ]},
-  { area: 4, x: 3, y: 4, cara: "🧗", nombre: "MONTAÑERO PEDRO", entrenador: true, premio: 120, pixel: { gorra: "#c9622e", piel: "#c98a5a", camisa: "#8a5528", pantalon: "#4a5a3a" }, equipo: [["machete", 10], ["incapie", 10]], lineas: [
+  { area: 4, x: 3, y: 8, cara: "🧗", nombre: "MONTAÑERO PEDRO", entrenador: true, premio: 120, pixel: { gorra: "#c9622e", piel: "#c98a5a", camisa: "#8a5528", pantalon: "#4a5a3a" }, equipo: [["machete", 10], ["incapie", 10]], lineas: [
     "¡La RUTA BRAVA no perdona a los blandos!",
     "Mis Machete e Incapie aplanan caminos."
   ]},
-  { area: 4, x: 9, y: 6, cara: "🤠", nombre: "VAQUERA ROSA", entrenador: true, premio: 130, pixel: { pelo: "#7a2e31", piel: "#e8b98a", camisa: "#b03e6e", pantalon: "#5a4632" }, equipo: [["mascuevos", 10], ["nopal", 11]], lineas: [
+  { area: 4, x: 9, y: 12, cara: "🤠", nombre: "VAQUERA ROSA", entrenador: true, premio: 130, pixel: { pelo: "#7a2e31", piel: "#e8b98a", camisa: "#b03e6e", pantalon: "#5a4632" }, equipo: [["mascuevos", 10], ["nopal", 11]], lineas: [
     "Mis Masca Huevos pastan entre las rocas.",
     "Ni un Nopal se me escapa en la hierba."
   ]},
-  { area: 4, x: 12, y: 6, cara: "🧭", nombre: "BUSCADOR NIDO", entrenador: true, premio: 140, pixel: { gorra: "#3a76c4", piel: "#f0c9a0", camisa: "#d9d3c0", pantalon: "#3b4a63" }, equipo: [["banana", 11], ["fantacaldo", 11]], lineas: [
+  { area: 4, x: 12, y: 12, cara: "🧭", nombre: "BUSCADOR NIDO", entrenador: true, premio: 140, pixel: { gorra: "#3a76c4", piel: "#f0c9a0", camisa: "#d9d3c0", pantalon: "#3b4a63" }, equipo: [["banana", 11], ["fantacaldo", 11]], lineas: [
     "Busco objetos raros tirados por el camino.",
     "Una Banana y un Fantacaldo me cuidan la espalda."
   ]},
-  { area: 4, x: 15, y: 4, cara: "🧗", nombre: "MONTAÑERA CIMA", entrenador: true, premio: 160, pixel: { pelo: "#2b2b2b", piel: "#7a4a22", camisa: "#4a7c3f", pantalon: "#3a3f47" }, equipo: [["valla", 12], ["pigeon", 11]], lineas: [
+  { area: 4, x: 15, y: 8, cara: "🧗", nombre: "MONTAÑERA CIMA", entrenador: true, premio: 160, pixel: { pelo: "#2b2b2b", piel: "#7a4a22", camisa: "#4a7c3f", pantalon: "#3a3f47" }, equipo: [["valla", 12], ["pigeon", 11]], lineas: [
     "Desde la cima ya se ve PUEBLO BRAVO.",
     "Mi Valla Dolid y mi Pigeon llegaron aquí primero."
   ]},
-  { area: 5, x: 8, y: 5, cara: "💨", nombre: "LÍDER TORMENTA", jefe: true, medalla: "medallaTormenta", medallaNombre: "MEDALLA TORMENTA", premioMedalla: 400, equipo: [["jellyfit", 12], ["machete", 13], ["valla", 13]], pixel: { gorra: "#2fa8a0", piel: "#e8b98a", camisa: "#2f6f5f", pantalon: "#22303c" }, lineas: [
+  { area: 5, x: 8, y: 10, cara: "💨", nombre: "LÍDER TORMENTA", jefe: true, medalla: "medallaTormenta", medallaNombre: "MEDALLA TORMENTA", premioMedalla: 400, equipo: [["jellyfit", 12], ["machete", 13], ["valla", 13]], pixel: { gorra: "#2fa8a0", piel: "#e8b98a", camisa: "#2f6f5f", pantalon: "#22303c" }, lineas: [
     "Soy TORMENTA, líder del gimnasio de PUEBLO BRAVO.",
     "Mi equipo vuela con vientos de huracán: Jelly Fit, Machete y hasta una Valla Dolid.",
     "Si me ganas te doy la MEDALLA TORMENTA 🌪️. ¡A PELEAR!"
   ]},
-  { area: 5, x: 3, y: 7, cara: "👩", nombre: "Doña Brisa", pixel: { pelo: "#6e4523", piel: "#c98a5a", camisa: "#e58fb1", pantalon: "#6b5540" }, lineas: [
+  { area: 5, x: 3, y: 14, cara: "👩", nombre: "Doña Brisa", pixel: { pelo: "#6e4523", piel: "#c98a5a", camisa: "#e58fb1", pantalon: "#6b5540" }, lineas: [
     "PUEBLO BRAVO te recibe, campeón de MACHACA.",
     "La TIENDA de aquí vende Super Pociones 💊 y Super Zapatos 🥾: curan y atrapan el doble.",
     "Al este empieza la RUTA BRAVA: tierra, rocas y entrenadores de montaña. ¡Suerte!"
   ]},
-  { area: 5, x: 9, y: 7, cara: "🧒", nombre: "Niño Vendaval", pixel: { pelo: "#3d2b1f", piel: "#c98a5a", camisa: "#3b82c4", pantalon: "#4a5a3a" }, lineas: [
+  { area: 5, x: 9, y: 14, cara: "🧒", nombre: "Niño Vendaval", pixel: { pelo: "#3d2b1f", piel: "#c98a5a", camisa: "#3b82c4", pantalon: "#4a5a3a" }, lineas: [
     "TORMENTA tiene tres pokememes: Jelly Fit, Machete y una Valla Dolid bien molesta.",
     "Si te gana, el Centro Pokememe 🏥 de al lado cura gratis.",
     "¡Dicen que la MEDALLA TORMENTA vale el doble que la Bigata!"
   ]},
-  { area: 5, x: 18, y: 1, cara: "🧗", nombre: "EXPLORADOR BRAVO", entrenador: true, premio: 180, pixel: { gorra: "#2fa8a0", piel: "#f0c9a0", camisa: "#4a7c3f", pantalon: "#3a3f47" }, equipo: [["valla", 13], ["jellyfit", 13]], lineas: [
+  { area: 5, x: 18, y: 2, cara: "🧗", nombre: "EXPLORADOR BRAVO", entrenador: true, premio: 180, pixel: { gorra: "#2fa8a0", piel: "#f0c9a0", camisa: "#4a7c3f", pantalon: "#3a3f47" }, equipo: [["valla", 13], ["jellyfit", 13]], lineas: [
     "Exploré los TRES caminos de todos los pueblos.",
     "El del norte de BRAVO acaba en algo brillante. ¡Pero primero yo!"
   ]},
-  { area: 5, x: 18, y: 8, cara: "🏹", nombre: "CAZADOR BRAVO", entrenador: true, premio: 200, pixel: { pelo: "#5d4037", piel: "#c98a5a", camisa: "#8a5528", pantalon: "#3b4a63" }, equipo: [["machete", 14]], lineas: [
+  { area: 5, x: 18, y: 16, cara: "🏹", nombre: "CAZADOR BRAVO", entrenador: true, premio: 200, pixel: { pelo: "#5d4037", piel: "#c98a5a", camisa: "#8a5528", pantalon: "#3b4a63" }, equipo: [["machete", 14]], lineas: [
     "Cazo en el CAMINO DEL SUR.",
     "Mi Machete Nv. 14 no perdona a despistados."
   ]},
-  { area: 5, x: 14, y: 5, cara: "🧕", nombre: "VIAJERA CANSADA", pixel: { pelo: "#2b2b2b", piel: "#e8b98a", camisa: "#e58fb1", pantalon: "#6b5540" }, lineas: [
+  { area: 5, x: 14, y: 10, cara: "🧕", nombre: "VIAJERA CANSADA", pixel: { pelo: "#2b2b2b", piel: "#e8b98a", camisa: "#e58fb1", pantalon: "#6b5540" }, lineas: [
     "Uf… ya caminé los TRES caminos de CADA pueblo.",
     "Cada pueblo tiene su camino del norte, del centro y del sur. ¡Con letreros y todo!",
     "Los caminos de tierra son tranquilos; los prados, no tanto."
@@ -1880,7 +1880,7 @@ function cambiarArea(nueva, entrada) {
   } else if (nueva === 4) {
     generarZonas(6, PRADO4, 4, 3);
     generarObjetos(0, RUTA4, 2);
-    [["2,8", "superpocion"], ["11,2", "superzapato"], ["15,8", "caramelo"], ["19,0", "caramelo"], ["19,9", "pocion"]].forEach(([celda, tipo]) => {
+    [["2,8", "superpocion"], ["11,12", "superzapato"], ["15,10", "caramelo"], ["19,9", "caramelo"], ["19,18", "pocion"]].forEach(([celda, tipo]) => {
       if (!estado.objetos.some((o) => o.x + "," + o.y === celda)) estado.objetos.push({ x: +celda.split(",")[0], y: +celda.split(",")[1], tipo });
     });
   } else if (nueva === 5) {
@@ -2122,11 +2122,11 @@ function mover(dx, dy) {
   if (estado.posJugador.x === MAPA_COLS - 1 && dx === 1) {
     if (estado.area === 1) cambiarArea(3, { x: 0, y: Math.min(MAPA_FILAS - 1, Math.max(0, estado.posJugador.y)) });
     else if (estado.area === 3) cambiarArea(4, { x: 0, y: Math.min(MAPA_FILAS - 1, Math.max(0, estado.posJugador.y)) });
-    else if (estado.area === 4) cambiarArea(5, { x: 0, y: 5 });
+    else if (estado.area === 4) cambiarArea(5, { x: 0, y: 10 });
     return;
   }
   if (estado.posJugador.x === 0 && dx === -1) {
-    if (estado.area === 5) cambiarArea(4, { x: MAPA_COLS - 1, y: 5 });
+    if (estado.area === 5) cambiarArea(4, { x: MAPA_COLS - 1, y: 10 });
     else if (estado.area === 4) cambiarArea(3, { x: MAPA_COLS - 1, y: Math.min(MAPA_FILAS - 1, Math.max(0, estado.posJugador.y)) });
     else if (estado.area === 3) cambiarArea(1, { x: MAPA_COLS - 1, y: Math.min(MAPA_FILAS - 1, Math.max(0, estado.posJugador.y)) });
     return;
@@ -2249,7 +2249,7 @@ function entrarMapa() {
   }
   if (!estado.activo) return;
   estado.area = 1;
-  estado.posJugador = { x: 1, y: 3 };
+  estado.posJugador = { x: 1, y: 6 };
   estado.dir = "abajo";
   estado.paso = 0;
   estado.guardado = {};

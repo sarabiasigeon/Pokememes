@@ -87,6 +87,8 @@ Subir de nivel importa: un Pigeon Nv. 5 tiene 147 HP; a Nv. 14 ya llega con 219 
 
 ## TRES CAMINOS medianos en cada pueblo 🪧
 
+Los mapas ahora son de **20×20 casillas** (el doble de altos): hay espacio de sobra para el pueblo, sus edificios repartidos y los caminos. La cámara gigante tipo **vista del cielo** enseña el mapa completo de una vez, así nunca pierdes de vista al jugador.
+
 El río desapareció: ahora **cada pueblo tiene sus TRES CAMINOS medianos** que salen por el este, con **letreros de madera** 🪧 en las entradas (písalos y te leen el cartel), **flores** entre la tierra y **objetos tirados** al final de varios caminos:
 
 1. **CAMINO DEL NORTE** 🧭: ruta de tierra tranquila (fila de arriba). Con letrero, un entrenador suelto y un objeto brillando al final.
