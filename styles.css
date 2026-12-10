@@ -311,6 +311,9 @@ h1.logo span { color: var(--rojo); text-shadow: 3px 3px 0 #fff; }
 
 @media (max-width: 640px) {
   .pantalla { padding: 18px 12px; }
+  #pantalla-mapa { padding-left: 2px; padding-right: 2px; }
+  #mapa-camara { border-width: 3px; }
+  #mapa { padding: 3px; gap: 1px; border-width: 3px; }
   .arena { height: 430px; }
   .lado.rival { left: 10px; width: calc(100% - 24px); }
   .lado.rival .platforma { justify-content: center; padding-right: 0; }
