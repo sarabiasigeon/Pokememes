@@ -85,16 +85,17 @@ Pulsa **🗺️ EXPLORAR EL MAPA** en el título para jugar el modo de exploraci
 
 Subir de nivel importa: un Pigeon Nv. 5 tiene 147 HP; a Nv. 14 ya llega con 219 HP y mucho más ataque.
 
-## MUNDO EN 3D con cámara en tercera persona 🎥
+## MUNDO EN 3D estilo voxel de juguete 🎥
 
-El mapa ahora se explora en **3D de verdad** (motor Three.js, estilo low-poly/voxel):
+El mapa ahora se explora en **3D de verdad** (motor Three.js, **estilo voxel de bloques** tipo juguete):
 
 - 🎥 **Cámara detrás del jugador** que lo sigue suave en cada paso: solo ves tu entorno cercano, así que **te toca caminar para descubrir el mapa** (con niebla al fondo que tapa lo lejano).
-- 🧍 Los pokememes y NPCs son sus sprites de pixel art convertidos en **billboards 3D** que siempre te miran.
-- ⛰️ Las rocas de RUTA BRAVA son **montañas 3D** con picos nevados, el PRADO ALTO son mechones de hierba alta en 3D y las **zonas oscuras** se ven más tenebres que nunca.
-- 🏠 Tienda, centro, gimnasio y casas son **edificios con techo**; los letreros 🪧 tienen poste y tabla; los objetos brillan flotando.
+- 🧍 **Personajes voxel de bloques**: tu jugador con gorra roja y ropa azul, y los NPCs con sus colores propios (los líderes van más grandes y con cinturón dorado). Todos con **brazos que se mecen al caminar** y giro suave hacia donde van.
+- 🐣 Tu **pokememe activo te sigue** por el mundo como compañero, flotando a tu lado como en los juegos clásicos.
+- 🌲 **Árboles cúbicos** (algunos con nieve en la copa), rocas apiladas, mechones de hierba alta en 3D en el PRADO, flores y arbustos por todo el mapa y **nubes voxel** que se pasean por el cielo.
+- 🏠 Tienda (con toldo a rayas), centro (cruz blanca en el techo), gimnasio (franja dorada) y casas con **ventanas, puerta con picaporte y techos piramidales**; letreros 🪧 con poste y tabla; objetos que flotan y rebotan.
+- ☀️ **Sombras suaves en tiempo real** que se mueven contigo, y casillas con bordes estilo bloque.
 - Si tu navegador no soporta WebGL, el juego vuelve solo al mapa 2D clásico.
-
 ## TRES CAMINOS medianos en cada pueblo 🪧
 
 Los mapas ahora son de **20×20 casillas** (el doble de altos): hay espacio de sobra para el pueblo, sus edificios repartidos y los caminos. La cámara gigante tipo **vista del cielo** enseña el mapa completo de una vez, así nunca pierdes de vista al jugador.
