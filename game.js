@@ -2112,6 +2112,7 @@ function pintarMapa() {
     }
   }
   camara();
+  if (typeof sincronizarMundo3D === "function") sincronizarMundo3D();
 }
 
 window.addEventListener("resize", camara);
