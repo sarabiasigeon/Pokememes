@@ -249,7 +249,6 @@ const estado = {
   rival: null,
   turnoBloqueado: false,
   terminator: false,
-  victorias: 0,
   pendientes: [],
   equipo: {},
   activo: null,
@@ -259,7 +258,6 @@ const estado = {
   posJugador: { x: 1, y: 6 },
   dir: "abajo",
   paso: 0,
-  modoSeleccion: "cadena",
   monedas: 60,
   bonusCaptura: 0,
   mochila: { pocion: 1, zapato: 0, caramelo: 0, superpocion: 0, superzapato: 0 },
@@ -1334,33 +1332,7 @@ function prepararJugador() {
   $("#jugador-sprite").classList.remove("desmayado", "golpeado");
 }
 
-async function encadenarSiguiente() {
-  const j = estado.jugador;
-  j.venenoTurnos = 0;
-  j.ataqueMod = 1;
-  j.defensaMod = 1;
-  j.cooldownEspecial = 0;
-  const descanso = Math.round(j.hpMax * 0.25);
-  j.hp = Math.min(j.hpMax, j.hp + descanso);
 
-  prepararRival(estado.pendientes.shift());
-  limpiarLog();
-  actualizarUI();
-  pintarMenu();
-  log(`🏆 ¡VICTORIA #${estado.victorias}! Se van apilando los K.O.`, "destacado");
-  log(`${j.nombre} recupera ${descanso} PS entre peleas (y se quita veneno y modos).`, "curacion");
-  await sleep(600);
-  log(`¡ENTRA ${estado.rival.nombre}! ¡Cómo escalera de memes!`);
-}
-
-async function coronarCampeon() {
-  $("#titulo-final").textContent = "👑 ¡CAMPEÓN POKEMEME!";
-  $("#titulo-final").style.color = "var(--verde-oscuro)";
-  insertarSprite($("#sprite-final"), estado.jugador.id);
-  $("#frase-final").textContent = `${estado.jugador.nombre} limpió la cadena completa: ${estado.victorias} victorias seguidas. "${estado.jugador.fraseVictoria}"`;
-  vibrar([60, 50, 60, 50, 180, 80, 260]);
-  mostrarPantalla("final");
-}
 
 function pintarMenu() {
   const menu = $("#menu-ataques");
@@ -1612,43 +1584,11 @@ async function intentarCaptura() {
 async function finalizar(ganoJugador) {
   if (estado.salvaje) return finalizarSalvaje(ganoJugador);
   if (estado.jefatura) return finalizarJefatura(ganoJugador);
-  if (ganoJugador) {
-    estado.victorias++;
-    sonar("victoria");
-    if (estado.pendientes.length === 0) return coronarCampeon();
-    return encadenarSiguiente();
-  }
-  sonar("derrota");
-  const perdedor = estado.jugador;
-  $("#titulo-final").textContent = "💀 PERDISTE";
-  $("#titulo-final").style.color = "var(--rojo)";
-  insertarSprite($("#sprite-final"), estado.rival.id);
-  const racha = estado.victorias > 0
-    ? `${estado.victorias} victoria${estado.victorias === 1 ? "" : "s"} seguidas antes de caer.`
-    : "cero victorias… pasa el MADUDACO.";
-  $("#frase-final").textContent = `${estado.rival.nombre} te frenó: ${racha} ${perdedor.fraseDerrota}`;
-  vibrar([200, 100, 300]);
-  mostrarPantalla("final");
+  return finalizarSalvaje(ganoJugador);
 }
 
-function iniciarBatalla(idJugador) {
-  estado.victorias = 0;
-  prepararPendientes(idJugador);
-  estado.jugador = instancia(idJugador, 5);
-  prepararRival(estado.pendientes.shift());
-  prepararJugador();
-  limpiarLog();
-  actualizarUI();
-  estado.turnoBloqueado = false;
-  mostrarPantalla("batalla");
-  sonar("batalla");
-  log(`¡${estado.jugador.nombre} vs ${estado.rival.nombre}! ¡Que goleada empiece!`);
-  log(`Modo cadena: si ganas, entra otro rival al toque (${estado.pendientes.length + 1} en total). ➡`);
-  pintarMenu();
-}
 
-function pintarSelección(modo) {
-  estado.modoSeleccion = modo || "cadena";
+function pintarSelección() {
   const cont = $("#tarjetas");
   cont.innerHTML = "";
   Object.values(MONSTRUOS).forEach((m) => {
@@ -1667,13 +1607,9 @@ function pintarSelección(modo) {
       </div>`;
     card.addEventListener("click", () => {
       sonar("menu");
-      if (estado.modoSeleccion === "mapa") {
-        if (!estado.equipo[m.id]) estado.equipo[m.id] = instancia(m.id, 5);
-        estado.activo = m.id;
-        entrarMapa();
-      } else {
-        iniciarBatalla(m.id);
-      }
+      if (!estado.equipo[m.id]) estado.equipo[m.id] = instancia(m.id, 5);
+      estado.activo = m.id;
+      entrarMapa();
     });
     cont.appendChild(card);
   });
@@ -2272,11 +2208,6 @@ function entrarMapa() {
     : `🏛️ PUEBLO BIGATO (arriba-izquierda): tienda 🏪, centro 🏥 y NPCs. Al este esta el PRADO ALTO 🌿 (todos los arbustos juntos) con ${estado.zonas.length} ZONAS OSCURAS 🌑 y objetos sueltos. ¡A explorar!`;
 }
 
-$("#btn-jugar").addEventListener("click", () => {
-  sonar("menu");
-  pintarSelección("cadena");
-  mostrarPantalla("elegir");
-});
 $("#btn-abrir-mochila").addEventListener("click", () => {
   sonar("menu");
   const m = $("#mochila");
@@ -2287,19 +2218,13 @@ $("#btn-abrir-mochila").addEventListener("click", () => {
 $("#btn-mapa").addEventListener("click", () => {
   sonar("menu");
   if (Object.keys(estado.equipo).length === 0) {
-    pintarSelección("mapa");
+    pintarSelección();
     mostrarPantalla("elegir");
   } else {
     entrarMapa();
   }
 });
 $("#btn-mapa-titulo").addEventListener("click", () => { sonar("menu"); mostrarPantalla("titulo"); });
-$("#btn-revancha").addEventListener("click", () => { sonar("menu"); iniciarBatalla(estado.jugador.id); });
-$("#btn-cambiar").addEventListener("click", () => {
-  sonar("menu");
-  pintarSelección("cadena");
-  mostrarPantalla("elegir");
-});
 
 const DIRECCIONES = { arriba: [0, -1], abajo: [0, 1], izquierda: [-1, 0], derecha: [1, 0] };
 document.querySelectorAll(".dpad-btn").forEach((b) => {

@@ -53,9 +53,9 @@ Ataque superficaz = daño ×2. Ataque chafa = daño ×0.5.
 ## Cómo jugar
 
 1. Abre `index.html` en tu navegador (o sírvelo con `python3 -m http.server` para jugar por GitHub Pages).
-2. Pulsa **¡A PELEAR!** y elige tu monstruo.
-3. Cada turno eliges un ataque; la CPU responde. Gana quien deje al otro en K.O.
-4. **Modo cadena** 🔗: al derrotar a un rival, entra de inmediato otro monstruo (en orden aleatorio). Tu monstruo conserva su HP entre peleas, recibe +25% de HP de descanso y se limpia veneno/estados. Si derrotas a los 7 rivales: 👑 **CAMPEÓN POKEMEME**. Si caes, te muestra tu racha de victorias.
+2. Pulsa **🗺️ EXPLORAR EL MAPA** y elige tu monstruo.
+3. En los combates eliges un ataque cada turno; la CPU responde. Gana quien deje al otro en K.O.
+4. Los combates llegan solos: pisando hierba alta (probabilidad aleatoria en cada paso), por entrenadores y por los líderes de gimnasio. Si pierdes, el Centro Pokememe cura a tu equipo gratis y sigues jugando.
 5. El ataque ⭐ **ESPECIAL** es el más potente, pero necesita 3 turnos de recarga.
 
 Extras: golpes críticos, envenenamiento por óxido, curaciones, chips de estado, log de batalla con comentarios y números de daño flotantes.
