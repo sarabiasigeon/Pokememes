@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Pokememes — ¡A pelear!</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+</head>
+<body>
+  <div id="juego">
+
+    <section id="pantalla-titulo" class="pantalla activa">
+      <h1 class="logo">POKE<span>MEMES</span></h1>
+      <p class="subtitulo">¡Tres bichos, un solo ganador!</p>
+      <div class="fila-sprites">
+        <div class="sprite-mini" data-sprite="pigeon"></div>
+        <div class="sprite-mini" data-sprite="incapie"></div>
+        <div class="sprite-mini" data-sprite="mascuevos"></div>
+      </div>
+      <button id="btn-mapa" class="btn-grande secundario">🗺️ EXPLORAR EL MAPA</button>
+      <button class="btn-grande secundario btn-audio">🔊 SONIDO ON</button>
+      <p class="nota">Toca con los dedos o haz clic · 📱 compatible con móvil · 🕹️ modo PIXEL estilo Game Boy</p>
+    </section>
+
+    <section id="pantalla-elegir" class="pantalla">
+      <h2>¡Elige tu monstruo!</h2>
+      <div id="tarjetas" class="tarjetas"></div>
+    </section>
+
+    <section id="pantalla-batalla" class="pantalla">
+      <div class="arena">
+        <div class="lado rival">
+          <div class="estado estado-rival">
+            <div class="nombre-linea">
+              <strong id="rival-nombre"></strong>
+              <span id="rival-nivel" class="nivel">Nv. 5</span>
+            </div>
+            <div class="barra-hp"><div id="rival-hp" class="relleno-hp"></div></div>
+            <div class="estado-extra"><span id="rival-estados"></span></div>
+          </div>
+          <div class="platforma"><div id="rival-sprite" class="sprite-batalla rival-sprite"></div></div>
+          <div class="sombra sombra-rival"></div>
+        </div>
+        <div class="lado jugador">
+          <div class="estado estado-jugador">
+            <div class="nombre-linea">
+              <strong id="jugador-nombre"></strong>
+              <span id="jugador-nivel" class="nivel">Nv. 5</span>
+            </div>
+            <div class="barra-hp"><div id="jugador-hp" class="relleno-hp"></div></div>
+            <div class="hp-numeros" id="jugador-hp-num"></div>
+            <div class="estado-extra"><span id="jugador-estados"></span></div>
+          </div>
+          <div class="platforma"><div id="jugador-sprite" class="sprite-batalla jugador-sprite"></div></div>
+          <div class="sombra sombra-jugador"></div>
+        </div>
+      </div>
+
+      <div class="caja-inferior">
+        <div class="caja-x2">
+          <div id="log" class="log"><p>¡Empieza la batalla!</p></div>
+        </div>
+        <div id="menu-ataques" class="menu-ataques"></div>
+      </div>
+    </section>
+
+    <section id="pantalla-mapa" class="pantalla">
+      <h2>🏘️ PUEBLO MAZACUATA</h2>
+      <div id="mapa-mensaje" class="mapa-mensaje"></div>
+      <div id="equipo" class="equipo"></div>
+      <button id="btn-abrir-mochila" class="btn-mochila">📦 MOCHILA</button>
+      <div id="mochila" class="mochila"></div>
+      <div id="mundo3d"></div>
+      <div id="mapa-camara"><div id="mapa" class="mapa"></div></div>
+      <div id="tienda" class="tienda">
+        <h3>🏪 TIENDA POKEMEME</h3>
+        <div id="tienda-items" class="tienda-items"></div>
+        <button id="btn-cerrar-tienda" class="btn-grande secundario">Salir de la tienda</button>
+      </div>
+      <div class="zona-controles">
+        <div class="dpad">
+          <button class="dpad-btn dpad-arriba" data-dir="arriba">▲</button>
+          <button class="dpad-btn dpad-izquierda" data-dir="izquierda">◀</button>
+          <button class="dpad-btn dpad-abajo" data-dir="abajo">▼</button>
+          <button class="dpad-btn dpad-derecha" data-dir="derecha">▶</button>
+        </div>
+        <button id="btn-mapa-titulo" class="btn-grande secundario">🏠 Título</button>
+        <button class="btn-audio btn-chico">🔊 SONIDO ON</button>
+      </div>
+      <p class="nota">Todo el mundo en 3D estilo voxel: explora PUEBLO MAZACUATA y su PRADO NEGRO 🌑 del este, donde viven solo Masca Huevos, Pigeons e Incapies. En la hierba VERDE CLARO nunca salen; en la oscura cada paso tiene 10% de sorpresa, y el prado nunca se gasta.</p>
+    </section>
+
+
+
+  </div>
+  <script src="three.min.js"></script>
+  <script src="mundo3d.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,2063 @@
+"use strict";
+
+const SPRITES = {
+  pigeon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges"><rect x="20" y="6" width="8" height="1" fill="rgb(43,43,43)"/><rect x="18" y="7" width="12" height="1" fill="rgb(43,43,43)"/><rect x="17" y="8" width="2" height="1" fill="rgb(43,43,43)"/><rect x="19" y="8" width="4" height="1" fill="rgb(168,181,201)"/><rect x="23" y="8" width="2" height="1" fill="rgb(43,43,43)"/><rect x="25" y="8" width="4" height="1" fill="rgb(168,181,201)"/><rect x="29" y="8" width="2" height="1" fill="rgb(43,43,43)"/><rect x="17" y="9" width="1" height="1" fill="rgb(43,43,43)"/><rect x="18" y="9" width="12" height="1" fill="rgb(168,181,201)"/><rect x="30" y="9" width="1" height="1" fill="rgb(43,43,43)"/><rect x="16" y="10" width="1" height="1" fill="rgb(43,43,43)"/><rect x="17" y="10" width="1" height="1" fill="rgb(166,178,197)"/><rect x="18" y="10" width="12" height="1" fill="rgb(168,181,201)"/><rect x="30" y="10" width="1" height="1" fill="rgb(59,61,64)"/><rect x="31" y="10" width="1" height="1" fill="rgb(43,43,43)"/><rect x="16" y="11" width="1" height="1" fill="rgb(43,43,43)"/><rect x="17" y="11" width="3" height="1" fill="rgb(168,181,201)"/><rect x="20" y="11" width="1" height="1" fill="rgb(17,17,17)"/><rect x="21" y="11" width="1" height="1" fill="rgb(149,160,178)"/><rect x="22" y="11" width="4" height="1" fill="rgb(168,181,201)"/><rect x="26" y="11" width="1" height="1" fill="rgb(69,73,80)"/><rect x="27" y="11" width="1" height="1" fill="rgb(17,17,17)"/><rect x="28" y="11" width="3" height="1" fill="rgb(168,181,201)"/><rect x="31" y="11" width="1" height="1" fill="rgb(43,43,43)"/><rect x="15" y="12" width="2" height="1" fill="rgb(43,43,43)"/><rect x="17" y="12" width="2" height="1" fill="rgb(168,181,201)"/><rect x="19" y="12" width="2" height="1" fill="rgb(17,17,17)"/><rect x="21" y="12" width="1" height="1" fill="rgb(255,255,255)"/><rect x="22" y="12" width="4" height="1" fill="rgb(168,181,201)"/><rect x="26" y="12" width="1" height="1" fill="rgb(17,17,17)"/><rect x="27" y="12" width="1" height="1" fill="rgb(255,255,255)"/><rect x="28" y="12" width="1" height="1" fill="rgb(17,17,17)"/><rect x="29" y="12" width="2" height="1" fill="rgb(168,181,201)"/><rect x="31" y="12" width="1" height="1" fill="rgb(43,43,43)"/><rect x="32" y="12" width="1" height="1" fill="rgb(41,41,41)"/><rect x="15" y="13" width="1" height="1" fill="rgb(43,43,43)"/><rect x="16" y="13" width="3" height="1" fill="rgb(168,181,201)"/><rect x="19" y="13" width="3" height="1" fill="rgb(17,17,17)"/><rect x="22" y="13" width="4" height="1" fill="rgb(168,181,201)"/><rect x="26" y="13" width="3" height="1" fill="rgb(17,17,17)"/><rect x="29" y="13" width="2" height="1" fill="rgb(168,181,201)"/><rect x="31" y="13" width="1" height="1" fill="rgb(55,57,60)"/><rect x="32" y="13" width="1" height="1" fill="rgb(43,43,43)"/><rect x="15" y="14" width="1" height="1" fill="rgb(43,43,43)"/><rect x="16" y="14" width="4" height="1" fill="rgb(168,181,201)"/><rect x="20" y="14" width="1" height="1" fill="rgb(67,70,76)"/><rect x="21" y="14" width="6" height="1" fill="rgb(168,181,201)"/><rect x="27" y="14" width="1" height="1" fill="rgb(82,88,97)"/><rect x="28" y="14" width="3" height="1" fill="rgb(168,181,201)"/><rect x="31" y="14" width="1" height="1" fill="rgb(98,104,113)"/><rect x="32" y="14" width="1" height="1" fill="rgb(43,43,43)"/><rect x="15" y="15" width="1" height="1" fill="rgb(43,43,43)"/><rect x="16" y="15" width="1" height="1" fill="rgb(140,150,166)"/><rect x="17" y="15" width="14" height="1" fill="rgb(168,181,201)"/><rect x="31" y="15" width="2" height="1" fill="rgb(43,43,43)"/><rect x="15" y="16" width="1" height="1" fill="rgb(41,41,41)"/><rect x="16" y="16" width="1" height="1" fill="rgb(43,43,43)"/><rect x="17" y="16" width="4" height="1" fill="rgb(168,181,201)"/><rect x="21" y="16" width="6" height="1" fill="rgb(43,43,43)"/><rect x="27" y="16" width="4" height="1" fill="rgb(168,181,201)"/><rect x="31" y="16" width="1" height="1" fill="rgb(43,43,43)"/><rect x="16" y="17" width="1" height="1" fill="rgb(43,43,43)"/><rect x="17" y="17" width="4" height="1" fill="rgb(168,181,201)"/><rect x="21" y="17" width="1" height="1" fill="rgb(43,43,43)"/><rect x="22" y="17" width="1" height="1" fill="rgb(246,126,0)"/><rect x="23" y="17" width="2" height="1" fill="rgb(247,127,0)"/><rect x="25" y="17" width="1" height="1" fill="rgb(99,66,31)"/><rect x="26" y="17" width="1" height="1" fill="rgb(98,104,113)"/><rect x="27" y="17" width="4" height="1" fill="rgb(168,181,201)"/><rect x="31" y="17" width="1" height="1" fill="rgb(43,43,43)"/><rect x="16" y="18" width="2" height="1" fill="rgb(43,43,43)"/><rect x="18" y="18" width="4" height="1" fill="rgb(168,181,201)"/><rect x="22" y="18" width="1" height="1" fill="rgb(43,43,43)"/><rect x="23" y="18" width="2" height="1" fill="rgb(247,127,0)"/><rect x="25" y="18" width="1" height="1" fill="rgb(43,43,43)"/><rect x="26" y="18" width="4" height="1" fill="rgb(168,181,201)"/><rect x="30" y="18" width="2" height="1" fill="rgb(43,43,43)"/><rect x="17" y="19" width="1" height="1" fill="rgb(43,43,43)"/><rect x="18" y="19" width="1" height="1" fill="rgb(162,174,193)"/><rect x="19" y="19" width="4" height="1" fill="rgb(168,181,201)"/><rect x="23" y="19" width="2" height="1" fill="rgb(43,43,43)"/><rect x="25" y="19" width="4" height="1" fill="rgb(168,181,201)"/><rect x="29" y="19" width="1" height="1" fill="rgb(69,73,77)"/><rect x="30" y="19" width="1" height="1" fill="rgb(43,43,43)"/><rect x="15" y="20" width="2" height="1" fill="rgb(43,43,43)"/><rect x="17" y="20" width="1" height="1" fill="rgb(145,160,180)"/><rect x="18" y="20" width="1" height="1" fill="rgb(43,43,43)"/><rect x="19" y="20" width="1" height="1" fill="rgb(64,67,71)"/><rect x="20" y="20" width="3" height="1" fill="rgb(168,181,201)"/><rect x="23" y="20" width="1" height="1" fill="rgb(43,43,43)"/><rect x="24" y="20" width="1" height="1" fill="rgb(96,102,110)"/><rect x="25" y="20" width="3" height="1" fill="rgb(168,181,201)"/><rect x="28" y="20" width="2" height="1" fill="rgb(43,43,43)"/><rect x="30" y="20" width="1" height="1" fill="rgb(115,125,138)"/><rect x="31" y="20" width="2" height="1" fill="rgb(43,43,43)"/><rect x="13" y="21" width="2" height="1" fill="rgb(43,43,43)"/><rect x="15" y="21" width="4" height="1" fill="rgb(148,163,184)"/><rect x="19" y="21" width="2" height="1" fill="rgb(43,43,43)"/><rect x="21" y="21" width="1" height="1" fill="rgb(98,104,113)"/><rect x="22" y="21" width="4" height="1" fill="rgb(168,181,201)"/><rect x="26" y="21" width="1" height="1" fill="rgb(55,57,60)"/><rect x="27" y="21" width="2" height="1" fill="rgb(43,43,43)"/><rect x="29" y="21" width="3" height="1" fill="rgb(148,163,184)"/><rect x="32" y="21" width="1" height="1" fill="rgb(137,151,170)"/><rect x="33" y="21" width="2" height="1" fill="rgb(43,43,43)"/><rect x="12" y="22" width="2" height="1" fill="rgb(43,43,43)"/><rect x="14" y="22" width="7" height="1" fill="rgb(148,163,184)"/><rect x="21" y="22" width="6" height="1" fill="rgb(43,43,43)"/><rect x="27" y="22" width="7" height="1" fill="rgb(148,163,184)"/><rect x="34" y="22" width="2" height="1" fill="rgb(43,43,43)"/><rect x="11" y="23" width="4" height="1" fill="rgb(43,43,43)"/><rect x="15" y="23" width="18" height="1" fill="rgb(148,163,184)"/><rect x="33" y="23" width="4" height="1" fill="rgb(43,43,43)"/><rect x="9" y="24" width="1" height="1" fill="rgb(41,41,41)"/><rect x="10" y="24" width="1" height="1" fill="rgb(43,43,43)"/><rect x="11" y="24" width="1" height="1" fill="rgb(123,137,159)"/><rect x="12" y="24" width="2" height="1" fill="rgb(124,138,160)"/><rect x="14" y="24" width="1" height="1" fill="rgb(67,70,76)"/><rect x="15" y="24" width="1" height="1" fill="rgb(43,43,43)"/><rect x="16" y="24" width="15" height="1" fill="rgb(148,163,184)"/><rect x="31" y="24" width="1" height="1" fill="rgb(122,134,150)"/><rect x="32" y="24" width="1" height="1" fill="rgb(43,43,43)"/><rect x="33" y="24" width="1" height="1" fill="rgb(109,120,136)"/><rect x="34" y="24" width="2" height="1" fill="rgb(124,138,160)"/><rect x="36" y="24" width="1" height="1" fill="rgb(96,105,120)"/><rect x="37" y="24" width="1" height="1" fill="rgb(43,43,43)"/><rect x="9" y="25" width="1" height="1" fill="rgb(43,43,43)"/><rect x="10" y="25" width="6" height="1" fill="rgb(124,138,160)"/><rect x="16" y="25" width="1" height="1" fill="rgb(43,43,43)"/><rect x="17" y="25" width="14" height="1" fill="rgb(148,163,184)"/><rect x="31" y="25" width="1" height="1" fill="rgb(43,43,43)"/><rect x="32" y="25" width="6" height="1" fill="rgb(124,138,160)"/><rect x="38" y="25" width="1" height="1" fill="rgb(43,43,43)"/><rect x="8" y="26" width="1" height="1" fill="rgb(43,43,43)"/><rect x="9" y="26" width="1" height="1" fill="rgb(101,112,128)"/><rect x="10" y="26" width="6" height="1" fill="rgb(124,138,160)"/><rect x="16" y="26" width="2" height="1" fill="rgb(43,43,43)"/><rect x="18" y="26" width="12" height="1" fill="rgb(148,163,184)"/><rect x="30" y="26" width="1" height="1" fill="rgb(43,43,43)"/><rect x="31" y="26" width="1" height="1" fill="rgb(52,53,55)"/><rect x="32" y="26" width="6" height="1" fill="rgb(124,138,160)"/><rect x="38" y="26" width="2" height="1" fill="rgb(43,43,43)"/><rect x="8" y="27" width="1" height="1" fill="rgb(43,43,43)"/><rect x="9" y="27" width="8" height="1" fill="rgb(124,138,160)"/><rect x="17" y="27" width="1" height="1" fill="rgb(43,43,43)"/><rect x="18" y="27" width="12" height="1" fill="rgb(148,163,184)"/><rect x="30" y="27" width="1" height="1" fill="rgb(43,43,43)"/><rect x="31" y="27" width="8" height="1" fill="rgb(124,138,160)"/><rect x="39" y="27" width="1" height="1" fill="rgb(43,43,43)"/><rect x="7" y="28" width="2" height="1" fill="rgb(43,43,43)"/><rect x="9" y="28" width="8" height="1" fill="rgb(124,138,160)"/><rect x="17" y="28" width="1" height="1" fill="rgb(43,43,43)"/><rect x="18" y="28" width="11" height="1" fill="rgb(148,163,184)"/><rect x="29" y="28" width="1" height="1" fill="rgb(80,85,94)"/><rect x="30" y="28" width="1" height="1" fill="rgb(43,43,43)"/><rect x="31" y="28" width="8" height="1" fill="rgb(124,138,160)"/><rect x="39" y="28" width="1" height="1" fill="rgb(43,43,43)"/><rect x="7" y="29" width="1" height="1" fill="rgb(43,43,43)"/><rect x="8" y="29" width="9" height="1" fill="rgb(124,138,160)"/><rect x="17" y="29" width="2" height="1" fill="rgb(43,43,43)"/><rect x="19" y="29" width="10" height="1" fill="rgb(148,163,184)"/><rect x="29" y="29" width="1" height="1" fill="rgb(43,43,43)"/><rect x="30" y="29" width="1" height="1" fill="rgb(90,98,109)"/><rect x="31" y="29" width="8" height="1" fill="rgb(124,138,160)"/><rect x="39" y="29" width="1" height="1" fill="rgb(59,62,66)"/><rect x="40" y="29" width="1" height="1" fill="rgb(43,43,43)"/><rect x="7" y="30" width="1" height="1" fill="rgb(43,43,43)"/><rect x="8" y="30" width="9" height="1" fill="rgb(124,138,160)"/><rect x="17" y="30" width="1" height="1" fill="rgb(96,105,120)"/><rect x="18" y="30" width="1" height="1" fill="rgb(43,43,43)"/><rect x="19" y="30" width="2" height="1" fill="rgb(148,163,184)"/><rect x="21" y="30" width="1" height="1" fill="rgb(155,169,188)"/><rect x="22" y="30" width="4" height="1" fill="rgb(205,213,223)"/><rect x="26" y="30" width="3" height="1" fill="rgb(148,163,184)"/><rect x="29" y="30" width="1" height="1" fill="rgb(43,43,43)"/><rect x="30" y="30" width="10" height="1" fill="rgb(124,138,160)"/><rect x="40" y="30" width="1" height="1" fill="rgb(43,43,43)"/><rect x="7" y="31" width="1" height="1" fill="rgb(43,43,43)"/><rect x="8" y="31" width="10" height="1" fill="rgb(124,138,160)"/><rect x="18" y="31" width="1" height="1" fill="rgb(43,43,43)"/><rect x="19" y="31" width="1" height="1" fill="rgb(178,188,204)"/><rect x="20" y="31" width="8" height="1" fill="rgb(205,213,223)"/><rect x="28" y="31" width="1" height="1" fill="rgb(150,165,186)"/><rect x="29" y="31" width="1" height="1" fill="rgb(43,43,43)"/><rect x="30" y="31" width="10" height="1" fill="rgb(124,138,160)"/><rect x="40" y="31" width="1" height="1" fill="rgb(43,43,43)"/><rect x="7" y="32" width="1" height="1" fill="rgb(43,43,43)"/><rect x="8" y="32" width="9" height="1" fill="rgb(124,138,160)"/><rect x="17" y="32" width="1" height="1" fill="rgb(112,123,142)"/><rect x="18" y="32" width="1" height="1" fill="rgb(174,177,181)"/><rect x="19" y="32" width="10" height="1" fill="rgb(205,213,223)"/><rect x="29" y="32" width="1" height="1" fill="rgb(111,113,115)"/><rect x="30" y="32" width="10" height="1" fill="rgb(124,138,160)"/><rect x="40" y="32" width="1" height="1" fill="rgb(43,43,43)"/><rect x="7" y="33" width="1" height="1" fill="rgb(43,43,43)"/><rect x="8" y="33" width="9" height="1" fill="rgb(124,138,160)"/><rect x="17" y="33" width="1" height="1" fill="rgb(43,43,43)"/><rect x="18" y="33" width="1" height="1" fill="rgb(174,177,181)"/><rect x="19" y="33" width="10" height="1" fill="rgb(205,213,223)"/><rect x="29" y="33" width="1" height="1" fill="rgb(174,177,181)"/><rect x="30" y="33" width="1" height="1" fill="rgb(115,128,148)"/><rect x="31" y="33" width="8" height="1" fill="rgb(124,138,160)"/><rect x="39" y="33" width="1" height="1" fill="rgb(85,92,102)"/><rect x="40" y="33" width="1" height="1" fill="rgb(43,43,43)"/><rect x="7" y="34" width="2" height="1" fill="rgb(43,43,43)"/><rect x="9" y="34" width="8" height="1" fill="rgb(124,138,160)"/><rect x="17" y="34" width="1" height="1" fill="rgb(174,177,181)"/><rect x="18" y="34" width="1" height="1" fill="rgb(203,209,220)"/><rect x="19" y="34" width="10" height="1" fill="rgb(205,213,223)"/><rect x="29" y="34" width="1" height="1" fill="rgb(174,177,181)"/><rect x="30" y="34" width="1" height="1" fill="rgb(152,155,160)"/><rect x="31" y="34" width="8" height="1" fill="rgb(124,138,160)"/><rect x="39" y="34" width="1" height="1" fill="rgb(43,43,43)"/><rect x="40" y="34" width="1" height="1" fill="rgb(41,41,41)"/><rect x="8" y="35" width="1" height="1" fill="rgb(43,43,43)"/><rect x="9" y="35" width="8" height="1" fill="rgb(124,138,160)"/><rect x="17" y="35" width="1" height="1" fill="rgb(174,177,181)"/><rect x="18" y="35" width="12" height="1" fill="rgb(205,213,223)"/><rect x="30" y="35" width="1" height="1" fill="rgb(174,177,181)"/><rect x="31" y="35" width="8" height="1" fill="rgb(124,138,160)"/><rect x="39" y="35" width="1" height="1" fill="rgb(43,43,43)"/><rect x="8" y="36" width="1" height="1" fill="rgb(43,43,43)"/><rect x="9" y="36" width="7" height="1" fill="rgb(124,138,160)"/><rect x="16" y="36" width="1" height="1" fill="rgb(55,57,60)"/><rect x="17" y="36" width="1" height="1" fill="rgb(174,177,181)"/><rect x="18" y="36" width="12" height="1" fill="rgb(205,213,223)"/><rect x="30" y="36" width="1" height="1" fill="rgb(136,137,140)"/><rect x="31" y="36" width="1" height="1" fill="rgb(123,137,159)"/><rect x="32" y="36" width="6" height="1" fill="rgb(124,138,160)"/><rect x="38" y="36" width="1" height="1" fill="rgb(104,115,131)"/><rect x="39" y="36" width="1" height="1" fill="rgb(43,43,43)"/><rect x="9" y="37" width="1" height="1" fill="rgb(43,43,43)"/><rect x="10" y="37" width="6" height="1" fill="rgb(124,138,160)"/><rect x="16" y="37" width="1" height="1" fill="rgb(43,43,43)"/><rect x="17" y="37" width="1" height="1" fill="rgb(148,163,184)"/><rect x="18" y="37" width="12" height="1" fill="rgb(205,213,223)"/><rect x="30" y="37" width="1" height="1" fill="rgb(148,163,184)"/><rect x="31" y="37" width="1" height="1" fill="rgb(43,43,43)"/><rect x="32" y="37" width="6" height="1" fill="rgb(124,138,160)"/><rect x="38" y="37" width="1" height="1" fill="rgb(43,43,43)"/><rect x="9" y="38" width="2" height="1" fill="rgb(43,43,43)"/><rect x="11" y="38" width="4" height="1" fill="rgb(124,138,160)"/><rect x="15" y="38" width="1" height="1" fill="rgb(43,43,43)"/><rect x="16" y="38" width="1" height="1" fill="rgb(64,67,71)"/><rect x="17" y="38" width="1" height="1" fill="rgb(148,163,184)"/><rect x="18" y="38" width="1" height="1" fill="rgb(193,202,214)"/><rect x="19" y="38" width="10" height="1" fill="rgb(205,213,223)"/><rect x="29" y="38" width="1" height="1" fill="rgb(150,165,186)"/><rect x="30" y="38" width="1" height="1" fill="rgb(148,163,184)"/><rect x="31" y="38" width="2" height="1" fill="rgb(43,43,43)"/><rect x="33" y="38" width="4" height="1" fill="rgb(124,138,160)"/><rect x="37" y="38" width="2" height="1" fill="rgb(43,43,43)"/><rect x="10" y="39" width="6" height="1" fill="rgb(43,43,43)"/><rect x="16" y="39" width="1" height="1" fill="rgb(90,98,109)"/><rect x="17" y="39" width="2" height="1" fill="rgb(148,163,184)"/><rect x="19" y="39" width="1" height="1" fill="rgb(150,165,186)"/><rect x="20" y="39" width="8" height="1" fill="rgb(205,213,223)"/><rect x="28" y="39" width="3" height="1" fill="rgb(148,163,184)"/><rect x="31" y="39" width="1" height="1" fill="rgb(48,49,50)"/><rect x="32" y="39" width="5" height="1" fill="rgb(43,43,43)"/><rect x="37" y="39" width="1" height="1" fill="rgb(41,41,41)"/><rect x="16" y="40" width="3" height="1" fill="rgb(43,43,43)"/><rect x="19" y="40" width="1" height="1" fill="rgb(141,155,175)"/><rect x="20" y="40" width="2" height="1" fill="rgb(148,163,184)"/><rect x="22" y="40" width="4" height="1" fill="rgb(205,213,223)"/><rect x="26" y="40" width="2" height="1" fill="rgb(148,163,184)"/><rect x="28" y="40" width="1" height="1" fill="rgb(120,130,145)"/><rect x="29" y="40" width="3" height="1" fill="rgb(43,43,43)"/><rect x="18" y="41" width="1" height="1" fill="rgb(41,41,41)"/><rect x="19" y="41" width="2" height="1" fill="rgb(247,127,0)"/><rect x="21" y="41" width="6" height="1" fill="rgb(43,43,43)"/><rect x="27" y="41" width="1" height="1" fill="rgb(247,127,0)"/><rect x="28" y="41" width="1" height="1" fill="rgb(131,79,24)"/><rect x="19" y="42" width="2" height="1" fill="rgb(247,127,0)"/><rect x="27" y="42" width="2" height="1" fill="rgb(247,127,0)"/><rect x="12" y="43" width="1" height="1" fill="rgb(192,122,0)"/><rect x="18" y="43" width="4" height="1" fill="rgb(247,127,0)"/><rect x="26" y="43" width="4" height="1" fill="rgb(247,127,0)"/><rect x="38" y="43" width="1" height="1" fill="rgb(217,164,6)"/><rect x="8" y="44" width="1" height="1" fill="rgb(215,162,3)"/><rect x="9" y="44" width="2" height="1" fill="rgb(217,164,6)"/><rect x="18" y="44" width="1" height="1" fill="rgb(247,127,0)"/><rect x="21" y="44" width="1" height="1" fill="rgb(247,127,0)"/><rect x="25" y="44" width="2" height="1" fill="rgb(247,127,0)"/><rect x="29" y="44" width="1" height="1" fill="rgb(247,127,0)"/><rect x="38" y="44" width="1" height="1" fill="rgb(217,164,6)"/><rect x="9" y="45" width="1" height="1" fill="rgb(217,164,6)"/><rect x="17" y="45" width="2" height="1" fill="rgb(247,127,0)"/><rect x="21" y="45" width="2" height="1" fill="rgb(247,127,0)"/><rect x="25" y="45" width="1" height="1" fill="rgb(247,127,0)"/><rect x="29" y="45" width="2" height="1" fill="rgb(247,127,0)"/><rect x="17" y="46" width="1" height="1" fill="rgb(247,127,0)"/><rect x="22" y="46" width="1" height="1" fill="rgb(247,127,0)"/><rect x="25" y="46" width="1" height="1" fill="rgb(247,127,0)"/><rect x="30" y="46" width="1" height="1" fill="rgb(247,127,0)"/></svg>`,
+
+
+
+
+  incapie: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges"><rect x="21" y="7" width="6" height="1" fill="rgb(43,43,43)"/><rect x="19" y="8" width="2" height="1" fill="rgb(43,43,43)"/><rect x="21" y="8" width="1" height="1" fill="rgb(203,127,41)"/><rect x="22" y="8" width="4" height="1" fill="rgb(240,147,43)"/><rect x="26" y="8" width="1" height="1" fill="rgb(116,81,43)"/><rect x="27" y="8" width="2" height="1" fill="rgb(43,43,43)"/><rect x="18" y="9" width="2" height="1" fill="rgb(43,43,43)"/><rect x="20" y="9" width="8" height="1" fill="rgb(240,147,43)"/><rect x="28" y="9" width="2" height="1" fill="rgb(43,43,43)"/><rect x="17" y="10" width="1" height="1" fill="rgb(41,41,41)"/><rect x="18" y="10" width="1" height="1" fill="rgb(43,43,43)"/><rect x="19" y="10" width="3" height="1" fill="rgb(240,147,43)"/><rect x="22" y="10" width="1" height="1" fill="rgb(198,71,42)"/><rect x="23" y="10" width="2" height="1" fill="rgb(192,57,43)"/><rect x="25" y="10" width="1" height="1" fill="rgb(203,77,43)"/><rect x="26" y="10" width="3" height="1" fill="rgb(240,147,43)"/><rect x="29" y="10" width="1" height="1" fill="rgb(43,43,43)"/><rect x="17" y="11" width="1" height="1" fill="rgb(43,43,43)"/><rect x="18" y="11" width="11" height="1" fill="rgb(192,57,43)"/><rect x="29" y="11" width="1" height="1" fill="rgb(193,59,44)"/><rect x="30" y="11" width="1" height="1" fill="rgb(43,43,43)"/><rect x="16" y="12" width="2" height="1" fill="rgb(43,43,43)"/><rect x="18" y="12" width="1" height="1" fill="rgb(52,43,43)"/><rect x="19" y="12" width="3" height="1" fill="rgb(17,17,17)"/><rect x="22" y="12" width="1" height="1" fill="rgb(68,29,25)"/><rect x="23" y="12" width="2" height="1" fill="rgb(192,57,43)"/><rect x="25" y="12" width="1" height="1" fill="rgb(25,20,18)"/><rect x="26" y="12" width="3" height="1" fill="rgb(17,17,17)"/><rect x="29" y="12" width="2" height="1" fill="rgb(192,57,43)"/><rect x="16" y="13" width="2" height="1" fill="rgb(192,57,43)"/><rect x="18" y="13" width="1" height="1" fill="rgb(113,49,43)"/><rect x="19" y="13" width="1" height="1" fill="rgb(192,57,43)"/><rect x="20" y="13" width="1" height="1" fill="rgb(212,94,43)"/><rect x="21" y="13" width="1" height="1" fill="rgb(17,17,17)"/><rect x="22" y="13" width="1" height="1" fill="rgb(25,20,18)"/><rect x="23" y="13" width="1" height="1" fill="rgb(240,147,43)"/><rect x="24" y="13" width="1" height="1" fill="rgb(157,98,33)"/><rect x="25" y="13" width="1" height="1" fill="rgb(60,42,22)"/><rect x="26" y="13" width="1" height="1" fill="rgb(17,17,17)"/><rect x="27" y="13" width="1" height="1" fill="rgb(203,77,43)"/><rect x="28" y="13" width="1" height="1" fill="rgb(192,57,43)"/><rect x="29" y="13" width="2" height="1" fill="rgb(43,43,43)"/><rect x="31" y="13" width="1" height="1" fill="rgb(41,41,41)"/><rect x="16" y="14" width="1" height="1" fill="rgb(56,44,43)"/><rect x="17" y="14" width="1" height="1" fill="rgb(192,57,43)"/><rect x="18" y="14" width="1" height="1" fill="rgb(43,43,43)"/><rect x="19" y="14" width="1" height="1" fill="rgb(240,147,43)"/><rect x="20" y="14" width="2" height="1" fill="rgb(17,17,17)"/><rect x="22" y="14" width="1" height="1" fill="rgb(150,150,150)"/><rect x="23" y="14" width="2" height="1" fill="rgb(240,147,43)"/><rect x="25" y="14" width="1" height="1" fill="rgb(17,17,17)"/><rect x="26" y="14" width="1" height="1" fill="rgb(100,100,100)"/><rect x="27" y="14" width="1" height="1" fill="rgb(17,17,17)"/><rect x="28" y="14" width="1" height="1" fill="rgb(240,147,43)"/><rect x="29" y="14" width="2" height="1" fill="rgb(192,57,43)"/><rect x="31" y="14" width="1" height="1" fill="rgb(79,46,43)"/><rect x="16" y="15" width="1" height="1" fill="rgb(40,40,40)"/><rect x="17" y="15" width="1" height="1" fill="rgb(43,43,43)"/><rect x="18" y="15" width="2" height="1" fill="rgb(240,147,43)"/><rect x="20" y="15" width="3" height="1" fill="rgb(17,17,17)"/><rect x="23" y="15" width="2" height="1" fill="rgb(240,147,43)"/><rect x="25" y="15" width="3" height="1" fill="rgb(17,17,17)"/><rect x="28" y="15" width="1" height="1" fill="rgb(240,147,43)"/><rect x="29" y="15" width="1" height="1" fill="rgb(64,45,43)"/><rect x="30" y="15" width="1" height="1" fill="rgb(192,57,43)"/><rect x="31" y="15" width="1" height="1" fill="rgb(43,43,43)"/><rect x="17" y="16" width="1" height="1" fill="rgb(43,43,43)"/><rect x="18" y="16" width="12" height="1" fill="rgb(240,147,43)"/><rect x="30" y="16" width="1" height="1" fill="rgb(43,43,43)"/><rect x="17" y="17" width="1" height="1" fill="rgb(43,43,43)"/><rect x="18" y="17" width="1" height="1" fill="rgb(233,143,42)"/><rect x="19" y="17" width="10" height="1" fill="rgb(240,147,43)"/><rect x="29" y="17" width="1" height="1" fill="rgb(69,56,43)"/><rect x="30" y="17" width="1" height="1" fill="rgb(43,43,43)"/><rect x="18" y="18" width="1" height="1" fill="rgb(43,43,43)"/><rect x="19" y="18" width="2" height="1" fill="rgb(240,147,43)"/><rect x="21" y="18" width="1" height="1" fill="rgb(211,131,41)"/><rect x="22" y="18" width="4" height="1" fill="rgb(240,147,43)"/><rect x="26" y="18" width="1" height="1" fill="rgb(80,53,24)"/><rect x="27" y="18" width="2" height="1" fill="rgb(240,147,43)"/><rect x="29" y="18" width="1" height="1" fill="rgb(43,43,43)"/><rect x="18" y="19" width="1" height="1" fill="rgb(41,41,41)"/><rect x="19" y="19" width="1" height="1" fill="rgb(43,43,43)"/><rect x="20" y="19" width="1" height="1" fill="rgb(240,147,43)"/><rect x="21" y="19" width="6" height="1" fill="rgb(17,17,17)"/><rect x="27" y="19" width="1" height="1" fill="rgb(240,147,43)"/><rect x="28" y="19" width="1" height="1" fill="rgb(43,43,43)"/><rect x="20" y="20" width="2" height="1" fill="rgb(43,43,43)"/><rect x="22" y="20" width="1" height="1" fill="rgb(174,111,41)"/><rect x="23" y="20" width="2" height="1" fill="rgb(240,147,43)"/><rect x="25" y="20" width="1" height="1" fill="rgb(142,95,43)"/><rect x="26" y="20" width="2" height="1" fill="rgb(43,43,43)"/><rect x="18" y="21" width="2" height="1" fill="rgb(43,43,43)"/><rect x="20" y="21" width="1" height="1" fill="rgb(178,114,43)"/><rect x="21" y="21" width="1" height="1" fill="rgb(160,105,43)"/><rect x="22" y="21" width="4" height="1" fill="rgb(43,43,43)"/><rect x="26" y="21" width="1" height="1" fill="rgb(229,141,43)"/><rect x="27" y="21" width="1" height="1" fill="rgb(88,67,43)"/><rect x="28" y="21" width="2" height="1" fill="rgb(43,43,43)"/><rect x="12" y="22" width="7" height="1" fill="rgb(43,43,43)"/><rect x="19" y="22" width="10" height="1" fill="rgb(240,147,43)"/><rect x="29" y="22" width="7" height="1" fill="rgb(43,43,43)"/><rect x="11" y="23" width="3" height="1" fill="rgb(43,43,43)"/><rect x="14" y="23" width="1" height="1" fill="rgb(101,73,43)"/><rect x="15" y="23" width="3" height="1" fill="rgb(43,43,43)"/><rect x="18" y="23" width="12" height="1" fill="rgb(240,147,43)"/><rect x="30" y="23" width="2" height="1" fill="rgb(43,43,43)"/><rect x="32" y="23" width="1" height="1" fill="rgb(64,54,43)"/><rect x="33" y="23" width="1" height="1" fill="rgb(50,47,43)"/><rect x="34" y="23" width="3" height="1" fill="rgb(43,43,43)"/><rect x="10" y="24" width="1" height="1" fill="rgb(43,43,43)"/><rect x="11" y="24" width="1" height="1" fill="rgb(207,129,42)"/><rect x="12" y="24" width="4" height="1" fill="rgb(240,147,43)"/><rect x="16" y="24" width="1" height="1" fill="rgb(43,43,43)"/><rect x="17" y="24" width="1" height="1" fill="rgb(44,43,43)"/><rect x="18" y="24" width="12" height="1" fill="rgb(240,147,43)"/><rect x="30" y="24" width="2" height="1" fill="rgb(43,43,43)"/><rect x="32" y="24" width="4" height="1" fill="rgb(240,147,43)"/><rect x="36" y="24" width="1" height="1" fill="rgb(48,44,43)"/><rect x="37" y="24" width="1" height="1" fill="rgb(43,43,43)"/><rect x="10" y="25" width="1" height="1" fill="rgb(43,43,43)"/><rect x="11" y="25" width="6" height="1" fill="rgb(240,147,43)"/><rect x="17" y="25" width="1" height="1" fill="rgb(43,43,43)"/><rect x="18" y="25" width="12" height="1" fill="rgb(240,147,43)"/><rect x="30" y="25" width="1" height="1" fill="rgb(43,43,43)"/><rect x="31" y="25" width="6" height="1" fill="rgb(240,147,43)"/><rect x="37" y="25" width="1" height="1" fill="rgb(43,43,43)"/><rect x="10" y="26" width="1" height="1" fill="rgb(43,43,43)"/><rect x="11" y="26" width="5" height="1" fill="rgb(240,147,43)"/><rect x="16" y="26" width="1" height="1" fill="rgb(203,127,41)"/><rect x="17" y="26" width="1" height="1" fill="rgb(43,43,43)"/><rect x="18" y="26" width="12" height="1" fill="rgb(240,147,43)"/><rect x="30" y="26" width="1" height="1" fill="rgb(43,43,43)"/><rect x="31" y="26" width="6" height="1" fill="rgb(240,147,43)"/><rect x="37" y="26" width="1" height="1" fill="rgb(43,43,43)"/><rect x="10" y="27" width="2" height="1" fill="rgb(43,43,43)"/><rect x="12" y="27" width="4" height="1" fill="rgb(240,147,43)"/><rect x="16" y="27" width="1" height="1" fill="rgb(43,43,43)"/><rect x="17" y="27" width="1" height="1" fill="rgb(207,129,42)"/><rect x="18" y="27" width="12" height="1" fill="rgb(240,147,43)"/><rect x="30" y="27" width="1" height="1" fill="rgb(44,43,43)"/><rect x="31" y="27" width="1" height="1" fill="rgb(43,43,43)"/><rect x="32" y="27" width="4" height="1" fill="rgb(240,147,43)"/><rect x="36" y="27" width="2" height="1" fill="rgb(43,43,43)"/><rect x="11" y="28" width="2" height="1" fill="rgb(43,43,43)"/><rect x="13" y="28" width="1" height="1" fill="rgb(240,147,43)"/><rect x="14" y="28" width="1" height="1" fill="rgb(203,127,41)"/><rect x="15" y="28" width="2" height="1" fill="rgb(43,43,43)"/><rect x="17" y="28" width="14" height="1" fill="rgb(240,147,43)"/><rect x="31" y="28" width="2" height="1" fill="rgb(43,43,43)"/><rect x="33" y="28" width="1" height="1" fill="rgb(239,146,43)"/><rect x="34" y="28" width="1" height="1" fill="rgb(240,147,43)"/><rect x="35" y="28" width="2" height="1" fill="rgb(43,43,43)"/><rect x="12" y="29" width="1" height="1" fill="rgb(41,41,41)"/><rect x="13" y="29" width="4" height="1" fill="rgb(43,43,43)"/><rect x="17" y="29" width="14" height="1" fill="rgb(240,147,43)"/><rect x="31" y="29" width="1" height="1" fill="rgb(43,43,43)"/><rect x="32" y="29" width="1" height="1" fill="rgb(40,40,40)"/><rect x="33" y="29" width="2" height="1" fill="rgb(43,43,43)"/><rect x="35" y="29" width="1" height="1" fill="rgb(40,40,40)"/><rect x="16" y="30" width="1" height="1" fill="rgb(43,43,43)"/><rect x="17" y="30" width="14" height="1" fill="rgb(240,147,43)"/><rect x="31" y="30" width="1" height="1" fill="rgb(43,43,43)"/><rect x="16" y="31" width="1" height="1" fill="rgb(43,43,43)"/><rect x="17" y="31" width="1" height="1" fill="rgb(129,88,43)"/><rect x="18" y="31" width="12" height="1" fill="rgb(240,147,43)"/><rect x="30" y="31" width="2" height="1" fill="rgb(43,43,43)"/><rect x="17" y="32" width="1" height="1" fill="rgb(43,43,43)"/><rect x="18" y="32" width="1" height="1" fill="rgb(166,54,43)"/><rect x="19" y="32" width="10" height="1" fill="rgb(172,55,43)"/><rect x="29" y="32" width="1" height="1" fill="rgb(149,53,43)"/><rect x="30" y="32" width="1" height="1" fill="rgb(43,43,43)"/><rect x="17" y="33" width="1" height="1" fill="rgb(43,43,43)"/><rect x="18" y="33" width="1" height="1" fill="rgb(192,57,43)"/><rect x="19" y="33" width="1" height="1" fill="rgb(248,211,138)"/><rect x="20" y="33" width="7" height="1" fill="rgb(192,57,43)"/><rect x="27" y="33" width="1" height="1" fill="rgb(218,129,87)"/><rect x="28" y="33" width="1" height="1" fill="rgb(248,211,138)"/><rect x="29" y="33" width="1" height="1" fill="rgb(192,57,43)"/><rect x="30" y="33" width="1" height="1" fill="rgb(43,43,43)"/><rect x="17" y="34" width="14" height="1" fill="rgb(43,43,43)"/><rect x="12" y="35" width="4" height="1" fill="rgb(43,43,43)"/><rect x="16" y="35" width="1" height="1" fill="rgb(41,41,41)"/><rect x="21" y="35" width="6" height="1" fill="rgb(43,43,43)"/><rect x="31" y="35" width="5" height="1" fill="rgb(43,43,43)"/><rect x="7" y="36" width="1" height="1" fill="rgb(41,41,41)"/><rect x="8" y="36" width="5" height="1" fill="rgb(43,43,43)"/><rect x="13" y="36" width="1" height="1" fill="rgb(52,43,43)"/><rect x="14" y="36" width="1" height="1" fill="rgb(69,45,43)"/><rect x="15" y="36" width="6" height="1" fill="rgb(43,43,43)"/><rect x="27" y="36" width="6" height="1" fill="rgb(43,43,43)"/><rect x="33" y="36" width="1" height="1" fill="rgb(72,45,43)"/><rect x="34" y="36" width="6" height="1" fill="rgb(43,43,43)"/><rect x="40" y="36" width="1" height="1" fill="rgb(41,41,41)"/><rect x="5" y="37" width="3" height="1" fill="rgb(43,43,43)"/><rect x="8" y="37" width="5" height="1" fill="rgb(192,57,43)"/><rect x="13" y="37" width="1" height="1" fill="rgb(248,244,227)"/><rect x="14" y="37" width="6" height="1" fill="rgb(192,57,43)"/><rect x="20" y="37" width="1" height="1" fill="rgb(158,54,43)"/><rect x="21" y="37" width="2" height="1" fill="rgb(43,43,43)"/><rect x="24" y="37" width="1" height="1" fill="rgb(42,42,42)"/><rect x="25" y="37" width="2" height="1" fill="rgb(43,43,43)"/><rect x="27" y="37" width="1" height="1" fill="rgb(191,56,42)"/><rect x="28" y="37" width="3" height="1" fill="rgb(192,57,43)"/><rect x="31" y="37" width="1" height="1" fill="rgb(248,244,227)"/><rect x="32" y="37" width="8" height="1" fill="rgb(192,57,43)"/><rect x="40" y="37" width="2" height="1" fill="rgb(43,43,43)"/><rect x="42" y="37" width="1" height="1" fill="rgb(41,41,41)"/><rect x="4" y="38" width="2" height="1" fill="rgb(43,43,43)"/><rect x="6" y="38" width="4" height="1" fill="rgb(192,57,43)"/><rect x="10" y="38" width="3" height="1" fill="rgb(248,244,227)"/><rect x="13" y="38" width="10" height="1" fill="rgb(192,57,43)"/><rect x="23" y="38" width="2" height="1" fill="rgb(43,43,43)"/><rect x="25" y="38" width="3" height="1" fill="rgb(192,57,43)"/><rect x="28" y="38" width="1" height="1" fill="rgb(236,202,186)"/><rect x="29" y="38" width="2" height="1" fill="rgb(248,244,227)"/><rect x="31" y="38" width="11" height="1" fill="rgb(192,57,43)"/><rect x="42" y="38" width="2" height="1" fill="rgb(43,43,43)"/><rect x="3" y="39" width="2" height="1" fill="rgb(43,43,43)"/><rect x="5" y="39" width="2" height="1" fill="rgb(192,57,43)"/><rect x="7" y="39" width="1" height="1" fill="rgb(243,226,209)"/><rect x="8" y="39" width="2" height="1" fill="rgb(248,244,227)"/><rect x="10" y="39" width="4" height="1" fill="rgb(192,57,43)"/><rect x="14" y="39" width="3" height="1" fill="rgb(248,244,227)"/><rect x="17" y="39" width="5" height="1" fill="rgb(192,57,43)"/><rect x="22" y="39" width="2" height="1" fill="rgb(43,43,43)"/><rect x="24" y="39" width="1" height="1" fill="rgb(192,57,43)"/><rect x="25" y="39" width="1" height="1" fill="rgb(205,100,86)"/><rect x="26" y="39" width="2" height="1" fill="rgb(248,244,227)"/><rect x="28" y="39" width="1" height="1" fill="rgb(212,120,105)"/><rect x="29" y="39" width="3" height="1" fill="rgb(192,57,43)"/><rect x="32" y="39" width="1" height="1" fill="rgb(246,238,221)"/><rect x="33" y="39" width="2" height="1" fill="rgb(248,244,227)"/><rect x="35" y="39" width="8" height="1" fill="rgb(192,57,43)"/><rect x="43" y="39" width="2" height="1" fill="rgb(43,43,43)"/><rect x="3" y="40" width="1" height="1" fill="rgb(43,43,43)"/><rect x="4" y="40" width="2" height="1" fill="rgb(192,57,43)"/><rect x="6" y="40" width="1" height="1" fill="rgb(248,244,227)"/><rect x="7" y="40" width="1" height="1" fill="rgb(205,100,86)"/><rect x="8" y="40" width="3" height="1" fill="rgb(192,57,43)"/><rect x="11" y="40" width="3" height="1" fill="rgb(248,244,227)"/><rect x="14" y="40" width="8" height="1" fill="rgb(192,57,43)"/><rect x="22" y="40" width="1" height="1" fill="rgb(43,43,43)"/><rect x="23" y="40" width="1" height="1" fill="rgb(192,57,43)"/><rect x="24" y="40" width="1" height="1" fill="rgb(226,168,153)"/><rect x="25" y="40" width="1" height="1" fill="rgb(243,226,209)"/><rect x="26" y="40" width="3" height="1" fill="rgb(192,57,43)"/><rect x="29" y="40" width="3" height="1" fill="rgb(248,244,227)"/><rect x="32" y="40" width="1" height="1" fill="rgb(196,67,52)"/><rect x="33" y="40" width="11" height="1" fill="rgb(192,57,43)"/><rect x="44" y="40" width="1" height="1" fill="rgb(43,43,43)"/><rect x="3" y="41" width="1" height="1" fill="rgb(43,43,43)"/><rect x="4" y="41" width="5" height="1" fill="rgb(192,57,43)"/><rect x="9" y="41" width="2" height="1" fill="rgb(248,244,227)"/><rect x="11" y="41" width="11" height="1" fill="rgb(192,57,43)"/><rect x="22" y="41" width="1" height="1" fill="rgb(43,43,43)"/><rect x="23" y="41" width="4" height="1" fill="rgb(192,57,43)"/><rect x="27" y="41" width="2" height="1" fill="rgb(248,244,227)"/><rect x="29" y="41" width="15" height="1" fill="rgb(192,57,43)"/><rect x="44" y="41" width="1" height="1" fill="rgb(43,43,43)"/><rect x="3" y="42" width="1" height="1" fill="rgb(43,43,43)"/><rect x="4" y="42" width="18" height="1" fill="rgb(192,57,43)"/><rect x="22" y="42" width="1" height="1" fill="rgb(43,43,43)"/><rect x="23" y="42" width="1" height="1" fill="rgb(89,47,43)"/><rect x="24" y="42" width="19" height="1" fill="rgb(192,57,43)"/><rect x="43" y="42" width="1" height="1" fill="rgb(169,54,42)"/><rect x="44" y="42" width="1" height="1" fill="rgb(43,43,43)"/><rect x="4" y="43" width="1" height="1" fill="rgb(43,43,43)"/><rect x="5" y="43" width="18" height="1" fill="rgb(192,57,43)"/><rect x="23" y="43" width="1" height="1" fill="rgb(43,43,43)"/><rect x="24" y="43" width="1" height="1" fill="rgb(127,51,43)"/><rect x="25" y="43" width="17" height="1" fill="rgb(192,57,43)"/><rect x="42" y="43" width="1" height="1" fill="rgb(178,55,43)"/><rect x="43" y="43" width="1" height="1" fill="rgb(43,43,43)"/><rect x="5" y="44" width="2" height="1" fill="rgb(43,43,43)"/><rect x="7" y="44" width="14" height="1" fill="rgb(192,57,43)"/><rect x="21" y="44" width="1" height="1" fill="rgb(191,56,42)"/><rect x="22" y="44" width="4" height="1" fill="rgb(43,43,43)"/><rect x="26" y="44" width="15" height="1" fill="rgb(192,57,43)"/><rect x="41" y="44" width="2" height="1" fill="rgb(43,43,43)"/><rect x="6" y="45" width="4" height="1" fill="rgb(43,43,43)"/><rect x="10" y="45" width="1" height="1" fill="rgb(183,56,43)"/><rect x="11" y="45" width="7" height="1" fill="rgb(192,57,43)"/><rect x="18" y="45" width="1" height="1" fill="rgb(113,49,43)"/><rect x="19" y="45" width="3" height="1" fill="rgb(43,43,43)"/><rect x="25" y="45" width="1" height="1" fill="rgb(41,41,41)"/><rect x="26" y="45" width="3" height="1" fill="rgb(43,43,43)"/><rect x="29" y="45" width="1" height="1" fill="rgb(142,52,43)"/><rect x="30" y="45" width="7" height="1" fill="rgb(192,57,43)"/><rect x="37" y="45" width="1" height="1" fill="rgb(155,53,43)"/><rect x="38" y="45" width="3" height="1" fill="rgb(43,43,43)"/><rect x="41" y="45" width="1" height="1" fill="rgb(41,41,41)"/><rect x="9" y="46" width="10" height="1" fill="rgb(43,43,43)"/><rect x="28" y="46" width="1" height="1" fill="rgb(40,40,40)"/><rect x="29" y="46" width="9" height="1" fill="rgb(43,43,43)"/><rect x="38" y="46" width="1" height="1" fill="rgb(41,41,41)"/></svg>`,
+
+
+  mascuevos: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges"><rect x="22" y="6" width="5" height="1" fill="rgb(43,43,43)"/><rect x="20" y="7" width="2" height="1" fill="rgb(43,43,43)"/><rect x="22" y="7" width="1" height="1" fill="rgb(235,229,212)"/><rect x="23" y="7" width="3" height="1" fill="rgb(253,246,227)"/><rect x="26" y="7" width="3" height="1" fill="rgb(43,43,43)"/><rect x="29" y="7" width="1" height="1" fill="rgb(40,40,40)"/><rect x="18" y="8" width="1" height="1" fill="rgb(41,41,41)"/><rect x="19" y="8" width="1" height="1" fill="rgb(43,43,43)"/><rect x="20" y="8" width="9" height="1" fill="rgb(253,246,227)"/><rect x="29" y="8" width="2" height="1" fill="rgb(43,43,43)"/><rect x="15" y="9" width="4" height="1" fill="rgb(232,223,200)"/><rect x="19" y="9" width="11" height="1" fill="rgb(253,246,227)"/><rect x="30" y="9" width="1" height="1" fill="rgb(45,45,45)"/><rect x="31" y="9" width="1" height="1" fill="rgb(43,43,43)"/><rect x="14" y="10" width="1" height="1" fill="rgb(232,223,200)"/><rect x="17" y="10" width="1" height="1" fill="rgb(43,43,43)"/><rect x="18" y="10" width="13" height="1" fill="rgb(253,246,227)"/><rect x="31" y="10" width="1" height="1" fill="rgb(168,164,152)"/><rect x="32" y="10" width="1" height="1" fill="rgb(43,43,43)"/><rect x="16" y="11" width="1" height="1" fill="rgb(43,43,43)"/><rect x="17" y="11" width="15" height="1" fill="rgb(253,246,227)"/><rect x="32" y="11" width="1" height="1" fill="rgb(63,61,58)"/><rect x="33" y="11" width="1" height="1" fill="rgb(43,43,43)"/><rect x="15" y="12" width="2" height="1" fill="rgb(43,43,43)"/><rect x="17" y="12" width="16" height="1" fill="rgb(253,246,227)"/><rect x="33" y="12" width="2" height="1" fill="rgb(43,43,43)"/><rect x="15" y="13" width="1" height="1" fill="rgb(43,43,43)"/><rect x="16" y="13" width="18" height="1" fill="rgb(253,246,227)"/><rect x="34" y="13" width="1" height="1" fill="rgb(43,43,43)"/><rect x="14" y="14" width="2" height="1" fill="rgb(43,43,43)"/><rect x="16" y="14" width="18" height="1" fill="rgb(253,246,227)"/><rect x="34" y="14" width="1" height="1" fill="rgb(54,54,52)"/><rect x="35" y="14" width="1" height="1" fill="rgb(43,43,43)"/><rect x="14" y="15" width="1" height="1" fill="rgb(43,43,43)"/><rect x="15" y="15" width="20" height="1" fill="rgb(253,246,227)"/><rect x="35" y="15" width="1" height="1" fill="rgb(43,43,43)"/><rect x="14" y="16" width="1" height="1" fill="rgb(43,43,43)"/><rect x="15" y="16" width="20" height="1" fill="rgb(253,246,227)"/><rect x="35" y="16" width="2" height="1" fill="rgb(43,43,43)"/><rect x="13" y="17" width="1" height="1" fill="rgb(43,43,43)"/><rect x="14" y="17" width="1" height="1" fill="rgb(246,239,221)"/><rect x="15" y="17" width="3" height="1" fill="rgb(253,246,227)"/><rect x="18" y="17" width="3" height="1" fill="rgb(17,17,17)"/><rect x="21" y="17" width="1" height="1" fill="rgb(94,92,86)"/><rect x="22" y="17" width="5" height="1" fill="rgb(253,246,227)"/><rect x="27" y="17" width="1" height="1" fill="rgb(22,22,22)"/><rect x="28" y="17" width="3" height="1" fill="rgb(17,17,17)"/><rect x="31" y="17" width="5" height="1" fill="rgb(253,246,227)"/><rect x="36" y="17" width="1" height="1" fill="rgb(43,43,43)"/><rect x="13" y="18" width="1" height="1" fill="rgb(43,43,43)"/><rect x="14" y="18" width="6" height="1" fill="rgb(253,246,227)"/><rect x="20" y="18" width="1" height="1" fill="rgb(248,241,223)"/><rect x="21" y="18" width="1" height="1" fill="rgb(17,17,17)"/><rect x="22" y="18" width="1" height="1" fill="rgb(203,198,184)"/><rect x="23" y="18" width="3" height="1" fill="rgb(253,246,227)"/><rect x="26" y="18" width="2" height="1" fill="rgb(17,17,17)"/><rect x="28" y="18" width="8" height="1" fill="rgb(253,246,227)"/><rect x="36" y="18" width="1" height="1" fill="rgb(43,43,43)"/><rect x="13" y="19" width="1" height="1" fill="rgb(43,43,43)"/><rect x="14" y="19" width="5" height="1" fill="rgb(253,246,227)"/><rect x="19" y="19" width="1" height="1" fill="rgb(213,208,192)"/><rect x="20" y="19" width="1" height="1" fill="rgb(17,17,17)"/><rect x="21" y="19" width="1" height="1" fill="rgb(255,255,255)"/><rect x="22" y="19" width="1" height="1" fill="rgb(18,18,18)"/><rect x="23" y="19" width="3" height="1" fill="rgb(253,246,227)"/><rect x="26" y="19" width="2" height="1" fill="rgb(17,17,17)"/><rect x="28" y="19" width="1" height="1" fill="rgb(255,255,255)"/><rect x="29" y="19" width="7" height="1" fill="rgb(253,246,227)"/><rect x="36" y="19" width="1" height="1" fill="rgb(43,43,43)"/><rect x="37" y="19" width="1" height="1" fill="rgb(41,41,41)"/><rect x="12" y="20" width="2" height="1" fill="rgb(43,43,43)"/><rect x="14" y="20" width="5" height="1" fill="rgb(253,246,227)"/><rect x="19" y="20" width="1" height="1" fill="rgb(98,97,91)"/><rect x="20" y="20" width="3" height="1" fill="rgb(17,17,17)"/><rect x="23" y="20" width="3" height="1" fill="rgb(253,246,227)"/><rect x="26" y="20" width="3" height="1" fill="rgb(17,17,17)"/><rect x="29" y="20" width="7" height="1" fill="rgb(253,246,227)"/><rect x="36" y="20" width="1" height="1" fill="rgb(188,183,169)"/><rect x="37" y="20" width="1" height="1" fill="rgb(43,43,43)"/><rect x="12" y="21" width="1" height="1" fill="rgb(43,43,43)"/><rect x="13" y="21" width="7" height="1" fill="rgb(253,246,227)"/><rect x="20" y="21" width="2" height="1" fill="rgb(17,17,17)"/><rect x="22" y="21" width="5" height="1" fill="rgb(253,246,227)"/><rect x="27" y="21" width="1" height="1" fill="rgb(17,17,17)"/><rect x="28" y="21" width="1" height="1" fill="rgb(41,41,41)"/><rect x="29" y="21" width="8" height="1" fill="rgb(253,246,227)"/><rect x="37" y="21" width="1" height="1" fill="rgb(54,54,52)"/><rect x="38" y="21" width="2" height="1" fill="rgb(43,43,43)"/><rect x="40" y="21" width="1" height="1" fill="rgb(41,41,41)"/><rect x="12" y="22" width="1" height="1" fill="rgb(43,43,43)"/><rect x="13" y="22" width="3" height="1" fill="rgb(253,246,227)"/><rect x="16" y="22" width="1" height="1" fill="rgb(253,242,225)"/><rect x="17" y="22" width="2" height="1" fill="rgb(248,186,195)"/><rect x="19" y="22" width="11" height="1" fill="rgb(253,246,227)"/><rect x="30" y="22" width="2" height="1" fill="rgb(248,186,195)"/><rect x="32" y="22" width="4" height="1" fill="rgb(253,246,227)"/><rect x="36" y="22" width="1" height="1" fill="rgb(217,201,163)"/><rect x="37" y="22" width="1" height="1" fill="rgb(109,102,88)"/><rect x="38" y="22" width="1" height="1" fill="rgb(168,164,152)"/><rect x="39" y="22" width="1" height="1" fill="rgb(155,151,142)"/><rect x="40" y="22" width="1" height="1" fill="rgb(43,43,43)"/><rect x="12" y="23" width="1" height="1" fill="rgb(43,43,43)"/><rect x="13" y="23" width="3" height="1" fill="rgb(253,246,227)"/><rect x="16" y="23" width="4" height="1" fill="rgb(248,186,195)"/><rect x="20" y="23" width="9" height="1" fill="rgb(253,246,227)"/><rect x="29" y="23" width="4" height="1" fill="rgb(248,186,195)"/><rect x="33" y="23" width="2" height="1" fill="rgb(253,246,227)"/><rect x="35" y="23" width="1" height="1" fill="rgb(217,201,163)"/><rect x="38" y="23" width="1" height="1" fill="rgb(43,43,43)"/><rect x="12" y="24" width="1" height="1" fill="rgb(43,43,43)"/><rect x="13" y="24" width="4" height="1" fill="rgb(253,246,227)"/><rect x="17" y="24" width="1" height="1" fill="rgb(248,186,195)"/><rect x="18" y="24" width="1" height="1" fill="rgb(252,215,210)"/><rect x="19" y="24" width="3" height="1" fill="rgb(253,246,227)"/><rect x="22" y="24" width="1" height="1" fill="rgb(246,239,221)"/><rect x="23" y="24" width="4" height="1" fill="rgb(253,246,227)"/><rect x="27" y="24" width="1" height="1" fill="rgb(48,47,46)"/><rect x="28" y="24" width="2" height="1" fill="rgb(253,246,227)"/><rect x="30" y="24" width="1" height="1" fill="rgb(250,198,201)"/><rect x="31" y="24" width="1" height="1" fill="rgb(248,186,195)"/><rect x="32" y="24" width="3" height="1" fill="rgb(253,246,227)"/><rect x="35" y="24" width="1" height="1" fill="rgb(217,201,163)"/><rect x="42" y="24" width="1" height="1" fill="rgb(217,201,163)"/><rect x="12" y="25" width="1" height="1" fill="rgb(43,43,43)"/><rect x="13" y="25" width="9" height="1" fill="rgb(253,246,227)"/><rect x="22" y="25" width="6" height="1" fill="rgb(17,17,17)"/><rect x="28" y="25" width="7" height="1" fill="rgb(253,246,227)"/><rect x="35" y="25" width="1" height="1" fill="rgb(124,116,99)"/><rect x="42" y="25" width="1" height="1" fill="rgb(217,201,163)"/><rect x="12" y="26" width="1" height="1" fill="rgb(43,43,43)"/><rect x="13" y="26" width="22" height="1" fill="rgb(253,246,227)"/><rect x="35" y="26" width="1" height="1" fill="rgb(43,43,43)"/><rect x="36" y="26" width="1" height="1" fill="rgb(217,201,163)"/><rect x="11" y="27" width="1" height="1" fill="rgb(41,41,41)"/><rect x="12" y="27" width="1" height="1" fill="rgb(43,43,43)"/><rect x="13" y="27" width="23" height="1" fill="rgb(253,246,227)"/><rect x="36" y="27" width="1" height="1" fill="rgb(217,201,163)"/><rect x="11" y="28" width="1" height="1" fill="rgb(41,41,41)"/><rect x="12" y="28" width="1" height="1" fill="rgb(43,43,43)"/><rect x="13" y="28" width="22" height="1" fill="rgb(253,246,227)"/><rect x="35" y="28" width="1" height="1" fill="rgb(217,201,163)"/><rect x="36" y="28" width="1" height="1" fill="rgb(215,199,161)"/><rect x="11" y="29" width="1" height="1" fill="rgb(41,41,41)"/><rect x="12" y="29" width="1" height="1" fill="rgb(43,43,43)"/><rect x="13" y="29" width="22" height="1" fill="rgb(253,246,227)"/><rect x="35" y="29" width="1" height="1" fill="rgb(217,201,163)"/><rect x="12" y="30" width="1" height="1" fill="rgb(43,43,43)"/><rect x="13" y="30" width="21" height="1" fill="rgb(253,246,227)"/><rect x="34" y="30" width="1" height="1" fill="rgb(100,94,82)"/><rect x="35" y="30" width="1" height="1" fill="rgb(119,112,95)"/><rect x="12" y="31" width="1" height="1" fill="rgb(43,43,43)"/><rect x="13" y="31" width="21" height="1" fill="rgb(253,246,227)"/><rect x="34" y="31" width="1" height="1" fill="rgb(100,94,82)"/><rect x="12" y="32" width="1" height="1" fill="rgb(43,43,43)"/><rect x="13" y="32" width="21" height="1" fill="rgb(253,246,227)"/><rect x="34" y="32" width="1" height="1" fill="rgb(43,43,43)"/><rect x="35" y="32" width="1" height="1" fill="rgb(217,201,163)"/><rect x="41" y="32" width="1" height="1" fill="rgb(217,201,163)"/><rect x="12" y="33" width="1" height="1" fill="rgb(43,43,43)"/><rect x="13" y="33" width="22" height="1" fill="rgb(253,246,227)"/><rect x="35" y="33" width="1" height="1" fill="rgb(217,201,163)"/><rect x="12" y="34" width="1" height="1" fill="rgb(43,43,43)"/><rect x="13" y="34" width="22" height="1" fill="rgb(253,246,227)"/><rect x="35" y="34" width="2" height="1" fill="rgb(43,43,43)"/><rect x="12" y="35" width="1" height="1" fill="rgb(43,43,43)"/><rect x="13" y="35" width="1" height="1" fill="rgb(45,45,45)"/><rect x="14" y="35" width="20" height="1" fill="rgb(253,246,227)"/><rect x="34" y="35" width="2" height="1" fill="rgb(43,43,43)"/><rect x="36" y="35" width="1" height="1" fill="rgb(253,246,227)"/><rect x="37" y="35" width="1" height="1" fill="rgb(207,202,187)"/><rect x="38" y="35" width="1" height="1" fill="rgb(43,43,43)"/><rect x="13" y="36" width="1" height="1" fill="rgb(43,43,43)"/><rect x="14" y="36" width="20" height="1" fill="rgb(253,246,227)"/><rect x="34" y="36" width="3" height="1" fill="rgb(43,43,43)"/><rect x="13" y="37" width="2" height="1" fill="rgb(43,43,43)"/><rect x="15" y="37" width="18" height="1" fill="rgb(253,246,227)"/><rect x="33" y="37" width="2" height="1" fill="rgb(43,43,43)"/><rect x="14" y="38" width="1" height="1" fill="rgb(43,43,43)"/><rect x="15" y="38" width="1" height="1" fill="rgb(127,125,118)"/><rect x="16" y="38" width="16" height="1" fill="rgb(253,246,227)"/><rect x="32" y="38" width="2" height="1" fill="rgb(43,43,43)"/><rect x="15" y="39" width="2" height="1" fill="rgb(43,43,43)"/><rect x="17" y="39" width="14" height="1" fill="rgb(253,246,227)"/><rect x="31" y="39" width="2" height="1" fill="rgb(43,43,43)"/><rect x="16" y="40" width="2" height="1" fill="rgb(43,43,43)"/><rect x="18" y="40" width="1" height="1" fill="rgb(182,177,164)"/><rect x="19" y="40" width="10" height="1" fill="rgb(253,246,227)"/><rect x="29" y="40" width="1" height="1" fill="rgb(89,87,82)"/><rect x="30" y="40" width="2" height="1" fill="rgb(43,43,43)"/><rect x="18" y="41" width="4" height="1" fill="rgb(43,43,43)"/><rect x="22" y="41" width="1" height="1" fill="rgb(159,154,143)"/><rect x="23" y="41" width="1" height="1" fill="rgb(253,246,227)"/><rect x="24" y="41" width="1" height="1" fill="rgb(250,243,224)"/><rect x="25" y="41" width="1" height="1" fill="rgb(135,131,123)"/><rect x="26" y="41" width="4" height="1" fill="rgb(43,43,43)"/><rect x="21" y="42" width="6" height="1" fill="rgb(43,43,43)"/></svg>`,
+
+};
+
+const MONSTRUOS = {
+  pigeon: {
+    id: "pigeon",
+    nombre: "Pigeon",
+    tipo: "volador",
+    hpMax: 115,
+    ataque: 22,
+    defensa: 18,
+    velocidad: 8,
+    claseCss: "tipo-volador",
+    descripcion: "Una paloma tan gordita que deja huella en el cemento. Vive de migas de pan y de drama.",
+    fraseVictoria: "Prrru-pruuu… (traducción: los débiles reposan en la chicken-fritta)",
+    fraseDerrota: "Pigeon se cae redondito del atardecer… plaf.",
+    ataques: [
+      { nombre: "Picotazo Gordo", potencia: 24, clase: "atk-normal", tipo: "normal", texto: "embiste con todo el peso de su cuerpo redondo" },
+      { nombre: "Ala Borrachona", potencia: 18, clase: "atk-agua", tipo: "normal", texto: "suelta un ala infame que huele a chicharrón" },
+      { nombre: "Migas de Pan", cura: 34, clase: "atk-planta", tipo: "normal", texto: "revuelca el buche y encuentra migas misteriosas" },
+      { nombre: "BOMBA DE PICHÍ", potencia: 40, clase: "atk-secreto", tipo: "volador", texto: "suelta un misil blanco densísimo del buche", especial: true }
+    ]
+  },
+  incapie: {
+    id: "incapie",
+    nombre: "Incapie",
+    tipo: "lucha",
+    hpMax: 95,
+    ataque: 26,
+    defensa: 13,
+    velocidad: 22,
+    claseCss: "tipo-lucha",
+    descripcion: "Cuerpo chiquito, pies GIGANTES. Calcula la vida en pasos y no le temblas: ni a él.",
+    fraseVictoria: "¡Le metí la 42 del 45! (traducción: el futsol es una ciencia)",
+    fraseDerrota: "Se le cargaron los cordones… y se atoró",
+    ataques: [
+      { nombre: "Patadón de Gigante", potencia: 26, clase: "atk-normal", tipo: "normal", texto: "eleva su pie del 45 y lo suelta con todo y moral" },
+      { nombre: "Pisotón Aplasta-Óxido", potencia: 24, clase: "atk-lucha", tipo: "lucha", texto: "aplasta con su pieón cualquier resto de herrumbre" },
+      { nombre: "Tenis Nuevos", cura: 28, clase: "atk-agua", tipo: "normal", texto: "se compra tenis relucientes y recupera la moral" },
+      { nombre: "PATADA DE 40 METROS", potencia: 44, clase: "atk-secreto", tipo: "lucha", texto: "se amarra los cordones y suelta una patada que entra por la ventana", especial: true }
+    ]
+  },
+  mascuevos: {
+    id: "mascuevos",
+    nombre: "Masca Huevos",
+    tipo: "normal",
+    hpMax: 100,
+    ataque: 18,
+    defensa: 18,
+    velocidad: 14,
+    claseCss: "tipo-normal",
+    descripcion: "Un huevo ovalado con marcas de mordida. No se sabe si escapa de las bocas o las visita voluntariamente.",
+    fraseVictoria: "Chuc-chuc… (traducción: los dientes ajenos son mi spa)",
+    fraseDerrota: "Lo mascaron de verdad esta vez… terminó en pan con huevo 🍞",
+    ataques: [
+      { nombre: "Mordisco Tímido", potencia: 20, clase: "atk-normal", tipo: "normal", texto: "suelta un mordisquito que ni él se cree" },
+      { nombre: "Cascarazo", potencia: 24, clase: "atk-normal", tipo: "normal", texto: "suelta un cabezazo de cáscara dura" },
+      { nombre: "Yema Ardiente", potencia: 22, clase: "atk-fuego", tipo: "fuego", texto: "eyecta yema hirviendo a presión" },
+      { nombre: "MASCADA REGENERADORA", cura: 46, clase: "atk-secreto", tipo: "normal", texto: "se mete en la boca rival, se hace mascar contea y sale diputado y renovado", especial: true }
+    ]
+  },
+};
+
+const TABLA_TIPOS = {
+  normal: { metal: 0.5, fantasma: 0 },
+  fuego: { planta: 2, metal: 0.5, fuego: 0.5 },
+  agua: { agua: 0.5, planta: 0.5 },
+  planta: { agua: 2, planta: 0.5, veneno: 0.5, volador: 0.5, metal: 0.5 },
+  volador: { planta: 2, lucha: 2, metal: 0.5 },
+  veneno: { planta: 2, veneno: 0.5, metal: 0 },
+  lucha: { normal: 2, metal: 2, veneno: 0.5, volador: 0.5, fantasma: 0, siniestro: 2 },
+  fantasma: { fantasma: 2, normal: 0 },
+  metal: { agua: 0.5, metal: 0.5 },
+  siniestro: { fantasma: 2, siniestro: 0.5, lucha: 0.5 }
+};
+
+function multiplicadorTipo(tipoAtaque, tipoDefensor) {
+  return (TABLA_TIPOS[tipoAtaque] || {})[tipoDefensor] ?? 1;
+}
+
+const inicioEfectivoMensaje = {
+  normal: "¡Un golpe directo y torpe! ¡Es superficaz!",
+  volador: "¡Las alas pican donde más duele! ¡Es superficaz!",
+  planta: "¡Las raíces beben el agua enemiga! ¡Es superficaz!",
+  veneno: "¡El tóxico derrite lo verde! ¡Es superficaz!",
+  lucha: "¡El pie del 45 reventó todo lo duro! ¡Es superficaz!",
+  fantasma: "¡El caldo pose el alma! ¡Es superficaz!"
+};
+const pocoEfectivoMensaje = "¡No fue muy eficaz… estuvo chafa!";
+const inmuneMensaje = "¡No le afecta NADA! ¡Inmune total!";
+
+const $ = (sel) => document.querySelector(sel);
+const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+
+function vibrar(patron) {
+  if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+    try { navigator.vibrate(patron); } catch (e) {}
+  }
+}
+
+function activarTactil() {
+  const sel = ".tarjeta, .btn-ataque, .btn-grande";
+  document.addEventListener("touchstart", (e) => {
+    const t = e.target.closest(sel);
+    if (t) t.classList.add("tocado");
+    vibrar(12);
+  }, { passive: true });
+  ["touchend", "touchcancel"].forEach((ev) => {
+    document.addEventListener(ev, (e) => {
+      const t = e.target.closest ? e.target.closest(sel) : null;
+      if (t) t.classList.remove("tocado");
+    }, { passive: true });
+  });
+}
+
+const estado = {
+  jugador: null,
+  rival: null,
+  turnoBloqueado: false,
+  terminator: false,
+  pendientes: [],
+  equipo: {},
+  activo: null,
+  zonas: [],
+  zonaActiva: null,
+  salvaje: false,
+  posJugador: { x: 1, y: 6 },
+  dir: "abajo",
+  paso: 0,
+  monedas: 60,
+  bonusCaptura: 0,
+  mochila: { pocion: 1, zapato: 0, caramelo: 0, superpocion: 0, superzapato: 0 },
+  objetos: [],
+  npcLinea: {},
+  area: 1,
+  jefatura: false,
+  medallaMigra: false,
+  medallaTormenta: false,
+  vencidos: {},
+  jefeNPC: null,
+  jefeGym: null,
+  premioNPC: 0,
+  guardado: {}
+};
+
+const MAPA_COLS = 20;
+const MAPA_FILAS = 20;
+const PUEBLO = { x0: 0, y0: 0, w: 10, h: 18 };
+const ANCHO_PISO = {
+  1: [12, 12, 10, 10, 13, 13, 12, 12, 10, 10, 11, 11, 11, 11, 13, 13, 10, 10, 12, 12],
+  3: [12, 12, 10, 10, 13, 13, 12, 12, 10, 10, 11, 11, 11, 11, 13, 13, 10, 10, 12, 12],
+  5: [12, 12, 10, 10, 13, 13, 12, 12, 11, 11, 10, 10, 11, 11, 13, 13, 10, 10, 12, 12]
+};
+function anchoPisoFila(y) {
+  const filas = ANCHO_PISO[estado.area];
+  return filas ? filas[y] || 0 : 0;
+}
+function anchoPueblo() {
+  return PUEBLO.w;
+}
+const PRADO = new Set();
+[[13, 19, 6, 13]].forEach(([x0, x1, y0, y1]) => {
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) PRADO.add(x + "," + y);
+});
+const CAMINOS1 = new Set();
+[[10, 19, 0, 5], [10, 12, 6, 13], [10, 19, 14, 19]].forEach(([x0, x1, y0, y1]) => {
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) CAMINOS1.add(x + "," + y);
+});
+const CAMINOS_TOWN = { 1: CAMINOS1 };
+const LETREROS = {
+  1: {
+    "10,2": "🪧 'CAMINO DEL NORTE — paseo tranquilo del pueblo.'",
+    "10,8": "🪧 'PRADO NEGRO del este: aquí viven los pokememes. Verde claro: seguro.'",
+    "10,16": "🪧 'CAMINO DEL SUR — paseo tranquilo del pueblo.'"
+  }
+};
+function construirColumnas(cols) {
+  const capas = { agua: new Set(), arena: new Set(), prado: new Set(), bosque: new Set() };
+  cols.forEach((col) => {
+    const x = col.x;
+    for (let y = 0; y < MAPA_FILAS; y++) {
+      const enAgua = col.agua && y >= col.agua[0] && y <= col.agua[1];
+      const enArena = col.arena && y >= col.arena[0] && y <= col.arena[1];
+      const enPrado = col.prado && col.prado.some(([a, b]) => y >= a && y <= b);
+      if (enAgua) capas.agua.add(x + "," + y);
+      else if (enArena) capas.arena.add(x + "," + y);
+      else if (enPrado) capas.prado.add(x + "," + y);
+      else capas.bosque.add(x + "," + y);
+    }
+  });
+  return capas;
+}
+const NOMBRES_AREA = { 1: "PUEBLO MAZACUATA" };
+const EDIFICIOS = [
+  { area: 1, tipo: "tienda", x: 2, y: 2, w: 3, h: 2, puerta: { x: 3, y: 3 } },
+  { area: 1, tipo: "casa", x: 7, y: 2, w: 2, h: 2, puerta: { x: 8, y: 3 } },
+  { area: 1, tipo: "centro", x: 2, y: 10, w: 2, h: 2, puerta: { x: 3, y: 11 } }
+];
+const NPCS = [
+  { area: 1, x: 6, y: 8, cara: "🧝", nombre: "Profe Ratón", pixel: { pelo: "#c8c8c8", piel: "#e8b98a", camisa: "#f0ede4", pantalon: "#6b7280" }, lineas: [
+    "¡Hola! Bienvenido a PUEBLO MAZACUATA.",
+    "En el PRADO NEGRO del este viven solo Masca Huevos, Pigeons e Incapies: los veras caminar entre la hierba oscura.",
+    "La hierba VERDE CLARO es segura: ahi nunca salen. En la oscura cada paso tiene 10% de sorpresa. ¡Suerte!"
+  ]},
+  { area: 1, x: 8, y: 12, cara: "👦", nombre: "Niño Turbo", pixel: { pelo: "#3d2b1f", piel: "#e8b98a", camisa: "#e5484d", pantalon: "#3b4a63" }, lineas: [
+    "¡Yo ya capturé uno! Primero le bajas la vida.",
+    "Con HP en rojo, el Zapato Poké ⚽ atrapa 75% de las veces.",
+    "Y con un Zapato Dorado 👟 de la tienda, +20% extra."
+  ]},
+  { area: 1, x: 5, y: 14, cara: "👵", nombre: "Abuela Katia", pixel: { pelo: "#e8e8e8", piel: "#e8c39a", camisa: "#8e6bb5", pantalon: "#55516b" }, lineas: [
+    "Escúchame, niño: en la 🏪 TIENDA se compra con monedas 💰.",
+    "Ganas monedas derrotando o capturando pokememes.",
+    "La 🏥 CASA ROJA es el Centro Pokememe: entra y cura a tu equipo gratis."
+  ]},
+  { area: 1, x: 3, y: 16, cara: "🏃", nombre: "Corredor Novato", pixel: { pelo: "#c98a3d", piel: "#f0c9a0", camisa: "#5cb85c", pantalon: "#d9d3c0" }, lineas: [
+    "Cada victoria da PX y tus pokememes SUBEN DE NIVEL.",
+    "Por nivel: +8 HP, +2 ATK, +2 DEF, +1 VEL.",
+    "Toca a un miembro del equipo para que sea el activo: ¡tu personaje llevará su cabeza!"
+  ]},
+  { area: 1, x: 15, y: 2, cara: "🏃", nombre: "CORREDOR RURA", entrenador: true, premio: 50, pixel: { gorra: "#e5484d", piel: "#e8b98a", camisa: "#f2f4f8", pantalon: "#3b4a63" }, equipo: [["pigeon", 4], ["mascuevos", 4]], lineas: [
+    "¡Entreno corriendo el CAMINO DEL NORTE!",
+    "¡Ni el norte ni el sur me ganan!"
+  ]},
+  { area: 1, x: 14, y: 16, cara: "🚶", nombre: "PASEANTE BONGO", entrenador: true, premio: 60, pixel: { pelo: "#2b2b2b", piel: "#7a4a22", camisa: "#5cb85c", pantalon: "#6b5540" }, equipo: [["mascuevos", 5], ["pigeon", 4]], lineas: [
+    "Paso el rato caminando el CAMINO DEL SUR.",
+    "Mi Masca Huevos me sigue a todas partes."
+  ]},
+];
+const OBJETO_ICONO = { pocion: "🧪", caramelo: "🍬", zapato: "👟", superpocion: "💊", superzapato: "🥾" };
+const OBJETO_NOMBRE = { pocion: "Poción", caramelo: "Caramelo Raro", zapato: "Zapato Dorado", superpocion: "Super Poción", superzapato: "Super Zapato" };
+const PRECIOS = { pocion: 30, zapato: 50, caramelo: 80, superpocion: 70, superzapato: 90 };
+
+function mezclar(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function prepararPendientes(miId) {
+  estado.pendientes = mezclar(Object.keys(MONSTRUOS).filter((id) => id !== miId)).map((id) => instancia(id, 5));
+}
+
+function instancia(id, nivel = 5) {
+  const base = MONSTRUOS[id];
+  const n = nivel - 1;
+  const hpMax = base.hpMax + n * 8;
+  return {
+    id,
+    nombre: base.nombre,
+    tipo: base.tipo,
+    claseCss: base.claseCss,
+    nivel,
+    xp: 0,
+    hpMax,
+    hp: hpMax,
+    ataque: base.ataque + n * 2,
+    defensa: base.defensa + n * 2,
+    velocidad: base.velocidad + n,
+    ataqueMod: 1,
+    defensaMod: 1,
+    venenoTurnos: 0,
+    cooldownEspecial: 0,
+    ataques: base.ataques.map((a) => ({ ...a, usosEspecial: a.especial ? 1 : Infinity })),
+    fraseVictoria: base.fraseVictoria,
+    fraseDerrota: base.fraseDerrota
+  };
+}
+
+function xpNecesaria(m) {
+  return 20 + m.nivel * 10;
+}
+
+function ganarXP(m, xp) {
+  m.xp += xp;
+  while (m.xp >= xpNecesaria(m)) {
+    m.xp -= xpNecesaria(m);
+    m.nivel++;
+    m.hpMax += 8;
+    m.ataque += 2;
+    m.defensa += 2;
+    m.velocidad += 1;
+    m.hp = Math.min(m.hpMax, m.hp + 8);
+    log(`⬆ ¡${m.nombre} subió al nivel ${m.nivel}! (+8 HP, +2 ATK, +2 DEF, +1 VEL)`, "curacion");
+    sonar("nivel");
+  }
+}
+
+function enemigoPosible(miId) {
+  const ids = Object.keys(MONSTRUOS).filter((id) => id !== miId);
+  return ids[Math.floor(Math.random() * ids.length)];
+}
+
+const PIXEL_URLS = {};
+const PIXEL_CACHE = {};
+
+function svgPixel(filas, paleta) {
+  let rects = "";
+  filas.forEach((fila, y) => {
+    for (let x = 0; x < fila.length; x++) {
+      const col = paleta[fila[x]];
+      if (col) rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${col}"/>`;
+    }
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${filas[0].length} ${filas.length}" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid meet">${rects}</svg>`;
+}
+function datosPixel(clave, filas, paleta) {
+  if (!PIXEL_CACHE[clave]) PIXEL_CACHE[clave] = "data:image/svg+xml," + encodeURIComponent(svgPixel(filas, paleta));
+  return PIXEL_CACHE[clave];
+}
+function fondoPixel(clave, filas, paleta) {
+  return `url("${datosPixel(clave, filas, paleta)}")`;
+}
+function rasterizarPixel(svg, res) {
+  try {
+    if (typeof Image === "undefined") return null;
+    const img = new Image();
+    const svgFijo = svg.replace(/<svg([^>]*)>/, (m, attrs) => (/width=/.test(attrs) ? m : `<svg${attrs} width="100" height="100">`));
+    return new Promise((terminar) => {
+      img.onload = () => {
+        try {
+          const c1 = document.createElement("canvas");
+          if (!c1.getContext) return terminar(null);
+          c1.width = res;
+          c1.height = res;
+          const g1 = c1.getContext("2d");
+          g1.imageSmoothingEnabled = false;
+          g1.drawImage(img, 0, 0, res, res);
+          const c2 = document.createElement("canvas");
+          c2.width = res * 4;
+          c2.height = res * 4;
+          const g2 = c2.getContext("2d");
+          g2.imageSmoothingEnabled = false;
+          g2.drawImage(c1, 0, 0, c2.width, c2.height);
+          terminar(c2.toDataURL());
+        } catch (e) {
+          terminar(null);
+        }
+      };
+      img.onerror = () => terminar(null);
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgFijo);
+    });
+  } catch (e) {
+    return null;
+  }
+}
+function pintarPixel(el, clave, svg, res) {
+  if (PIXEL_URLS[clave]) {
+    el.innerHTML = `<img class="pixel-sprite" alt="" src="${PIXEL_URLS[clave]}">`;
+    return;
+  }
+  el.innerHTML = svg;
+  const promesa = rasterizarPixel(svg, res);
+  if (promesa) promesa.then((url) => {
+    if (!url) return;
+    PIXEL_URLS[clave] = url;
+    if (el.dataset.id === clave) el.innerHTML = `<img class="pixel-sprite" alt="" src="${url}">`;
+  });
+}
+function insertarSprite(el, id) {
+  el.dataset.id = id;
+  pintarPixel(el, "monstruo:" + id, SPRITES[id], 48);
+}
+const JUGADORES = {
+  abajo: [[
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"...WWWWWW...",
+"...SSSSSS...",
+"..CCCCCCCC..",
+".CCCCCCCCCC.",
+".WCCCCCCCCW.",
+".CCCCCCCCCC.",
+"..BCCCCCCB..",
+"..CCCCCCCC..",
+"..PPPPPPPP..",
+"...PP..PP...",
+"...PP..PP...",
+"..KKK..KKK..",
+"..KKK..KKK.."
+], [
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"...WWWWWW...",
+"...SSSSSS...",
+"..CCCCCCCC..",
+".CCCCCCCCCC.",
+".WCCCCCCCCW.",
+".CCCCCCCCCC.",
+"..BCCCCCCB..",
+"..CCCCCCCC..",
+"..PPPPPPPP..",
+"...PP..PP...",
+"..PPP..PP...",
+".KKK...KKK..",
+"............"
+], [
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"...WWWWWW...",
+"...SSSSSS...",
+"..CCCCCCCC..",
+".CCCCCCCCCC.",
+".WCCCCCCCCW.",
+".CCCCCCCCCC.",
+"..BCCCCCCB..",
+"..CCCCCCCC..",
+"..PPPPPPPP..",
+"...PP..PP...",
+"...PP..PPP..",
+"..KKK...KKK.",
+"............"
+]],
+  arriba: [[
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"..CCCCCCCC..",
+".CCCCCCCCCC.",
+".CCCCCCCCCC.",
+".CCCCCCCCCC.",
+"..BCCCCCCB..",
+"..CCCCCCCC..",
+"..PPPPPPPP..",
+"...PP..PP...",
+"...PP..PP...",
+"..KKK..KKK..",
+"..KKK..KKK.."
+], [
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"..CCCCCCCC..",
+".CCCCCCCCCC.",
+".CCCCCCCCCC.",
+".CCCCCCCCCC.",
+"..BCCCCCCB..",
+"..CCCCCCCC..",
+"..PPPPPPPP..",
+"...PP..PP...",
+"..PPP..PP...",
+".KKK...KKK..",
+"............"
+], [
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"..CCCCCCCC..",
+".CCCCCCCCCC.",
+".CCCCCCCCCC.",
+".CCCCCCCCCC.",
+"..BCCCCCCB..",
+"..CCCCCCCC..",
+"..PPPPPPPP..",
+"...PP..PP...",
+"...PP..PPP..",
+"..KKK...KKK.",
+"............"
+]],
+  der: [[
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"...SSSSSS...",
+"....SSSS....",
+"...CCCCCC...",
+"..CCCCCCCC..",
+"..CCCCCCCCC.",
+"..BCCCCCCC..",
+"..BCCCCCC...",
+"..CCCCCCCC..",
+"...PPPPPP...",
+"...PP.PP....",
+"...PP.PP....",
+"..KKK.KKK...",
+"............"
+], [
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"...SSSSSS...",
+"....SSSS....",
+"...CCCCCC...",
+"..CCCCCCCC..",
+"..CCCCCCCCC.",
+"..BCCCCCCC..",
+"..BCCCCCC...",
+"..CCCCCCCC..",
+"..PPPPPPP...",
+"..PP...PP...",
+".KKK....PP..",
+"........KKK.",
+"............"
+], [
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"...SSSSSS...",
+"....SSSS....",
+"...CCCCCC...",
+"..CCCCCCCC..",
+"..CCCCCCCCC.",
+"..BCCCCCCC..",
+"..BCCCCCC...",
+"..CCCCCCCC..",
+"...PPPPPP...",
+"...PP.PP....",
+"...KKK.KK...",
+".......KKK..",
+"............"
+]],
+  izq: [[
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"...SSSSSS...",
+"....SSSS....",
+"...CCCCCC...",
+"..CCCCCCCC..",
+".CCCCCCCCC..",
+"..CCCCCCCB..",
+"...CCCCCCB..",
+"..CCCCCCCC..",
+"...PPPPPP...",
+"....PP.PP...",
+"....PP.PP...",
+"...KKK.KKK..",
+"............"
+], [
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"...SSSSSS...",
+"....SSSS....",
+"...CCCCCC...",
+"..CCCCCCCC..",
+".CCCCCCCCC..",
+"..CCCCCCCB..",
+"...CCCCCCB..",
+"..CCCCCCCC..",
+"...PPPPPPP..",
+"...PP...PP..",
+"..PP....KKK.",
+".KKK........",
+"............"
+], [
+"...RRRRRR...",
+"..RRRRRRRR..",
+"..RRRRRRRR..",
+"...SSSSSS...",
+"....SSSS....",
+"...CCCCCC...",
+"..CCCCCCCC..",
+".CCCCCCCCC..",
+"..CCCCCCCB..",
+"...CCCCCCB..",
+"..CCCCCCCC..",
+"...PPPPPP...",
+"....PP.PP...",
+"...KK.KKK...",
+"..KKK.......",
+"............"
+]]
+};
+
+function spriteJugadorPixel(id, dir, frame) {
+  const filas = JUGADORES[dir][frame];
+  const interior = SPRITES[id].replace(/<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+  const p = paletaJugador();
+  let cuerpo = "";
+  filas.forEach((fila, y) => {
+    for (let x = 0; x < fila.length; x++) {
+      const col = p[fila[x]];
+      if (col) cuerpo += `<rect x="${x * 4}" y="${y * 4}" width="4" height="4" fill="${col}"/>`;
+    }
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 64" shape-rendering="crispEdges"><g transform="translate(7 0) scale(0.34)">${interior}</g>${cuerpo}</svg>`;
+}
+function insertarJugadorPixel(el, id, dir = "abajo", frame = 0) {
+  el.dataset.id = "jugador:" + id + ":" + dir + ":" + frame;
+  pintarPixel(el, "jugador:" + id + ":" + dir + ":" + frame, spriteJugadorPixel(id, dir, frame), 48);
+}
+
+const PIX_HIERBA = [
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGGGGGGGGGG",
+"GGgGGGGGGGGGGGGG",
+"GGggGGGGGGGGGGGG",
+"GGGgGGGGGGGgGGGG",
+"GGGGGGGGGGGgGGGG",
+"GGGGGGGGGGGgGGGG",
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGgGGGGGGGG",
+"GGGGGGGgGGGGGGGG",
+"GGGGGGGgGGGGgGGG",
+"GGGGGGGGGGGGgGGG",
+"GGgGGGGGGGGGGGGG",
+"GGggGGGGGGGGGgGG",
+"GGGgGGGGGGGGGgGG"
+];
+const PIX_HIERBA_FLOR = [
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGGGGGGGGGG",
+"GGgGGGGGGGGGGGGG",
+"GGggGGGGGGGGGGGG",
+"GGGFFGGGGGGgGGGG",
+"GGGFYGGGGGGgGGGG",
+"GGGGGGGGGGGgGGGG",
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGgGGGGGGGG",
+"GGGGGGGgGGGFFGGG",
+"GGGGGGGgGGGFYGGG",
+"GGGGGGGGGGGGgGGG",
+"GGgGGGGGGGGGGGGG",
+"GGggGGGGGGGGGgGG",
+"GGGgGGGGGGGGGgGG"
+];
+const PIX_HIERBA_A = [
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGGGGGGGGGG",
+"GGgGGGGGGGGGGGGG",
+"GGggGGGGGGGGGGGG",
+"GGGgGGGGGGGgGGGG",
+"GGGGGGGGGGGgGGGG",
+"GGGGGGGGGGGgGGGG",
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGgGGGGGGGG",
+"GGGGGGGgGGGGGGGG",
+"GGGGGGGgGGGGgGGG",
+"GGGGGGGGGGGGgGGG",
+"GGgGGGGGGGGGGGGG",
+"GGggGGGGGGGGGgGG",
+"GGGgGGGGGGGGGgGG"
+];
+const PIX_HIERBA_B = [
+"GGGGGGGGGGGGGGGG",
+"GGGGGGGGGGGGGGGG",
+"GGGGGgGGGGGGGGGG",
+"GGGGGggGGGGGGGGG",
+"GGGGGGgGGGGGGgGG",
+"GGGGGGGGGGGGGgGG",
+"GGGGGGGGGGGGGGGG",
+"GGGGgGGGGGGGGGGG",
+"GGGGgGGGGGGGGGGG",
+"GGGGgGGGGGGGGGgG",
+"GGGGGGGGGGGGGGgG",
+"GgGGGGGGGGGGGGgG",
+"GgGGGGGGGgGGGGGG",
+"GGGGGGGGGggGGGGG",
+"GGGGGGGGGGgGGGGG",
+"GGGGGGGGGGGGGGGG"
+];
+
+const PIX_HIERBA_ALTA_A = [
+"GGGGGGGGGGGGGGGG",
+"GGgGGGGGGGgGGGGG",
+"GGggGGGGGGggGGGG",
+"GGGgGGGGGGGgGGGG",
+"GGGGGGGGGGGGgGGG",
+"GGGGGGgGGGGGGGGG",
+"GGGGGGggGGGGGGGG",
+"GGGGGGGgGGGGGgGG",
+"GGGGGGGGGGGGGggG",
+"GGgGGGGGGGGGGGgG",
+"GGggGGGGGgGGGGGG",
+"GGGgGGGGGggGGGGG",
+"GGGGGGGGGGGgGGGG",
+"GGGGGGgGGGGGgGGG",
+"GGGGGGggGGGGGGGG",
+"GGGGGGGgGGGGGGGG"
+];
+const PIX_HIERBA_ALTA_B = [
+"GGGGGGGGGGGGGGGG",
+"GGGGGgGGGGGgGGGG",
+"GGGGGggGGGGggGGG",
+"GGGGGGgGGGGGgGGG",
+"GGgGGGGGGGGGGGGG",
+"GGggGGGGGGGGgGGG",
+"GGGGGGGGGGGGggGG",
+"GGGGGGGgGGGGGgGG",
+"GGGGGGGggGGGGGGG",
+"GGGGGGGGGGgGGGGG",
+"GGGGgGGGGGgGGGGG",
+"GGGGggGGGGGGGGGG",
+"GGgGGGgGGGGGGGGG",
+"GGGgGGggGGGGGgGG",
+"GGGGGGGgGGGGGggG",
+"GGGGGGGGGGGGGGgG"
+];
+
+const PIX_TIERRA = [
+"LLLLLLLLLLLLLLLL",
+"TTTTTTTTTTTTTTTT",
+"TTtTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTtTT",
+"TTTTTTTTTTTTTTTT",
+"TTTTTTtTTTTTTTTT",
+"TTTTTTddTTTTTTTT",
+"TTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTT",
+"TTTTTTTTtTTTTTTT",
+"TTTtTTTTTTTTTTTT",
+"TTTTTTTTTTtTTTTT",
+"TTTTTTTTTTTTTTTT",
+"TTTTddTTTTTTTTTT",
+"TTTTTTTTTTTTtTTT",
+"TTTTTTTTTTTTTTTT"
+];
+const PIX_ROCA = [
+"RRRRRRRRRRRRRRRR",
+"RRllRRRRRRRRRRRR",
+"RRlRRRRRRRRRllRR",
+"RRRRRRRRRRRRRlRR",
+"RRRRRRRRRRRRRRRR",
+"RRRRllRRRRRRRRRR",
+"RRRRRRrrrRRRRrRR",
+"RRRRRRrrrRRRRRRR",
+"RRRRRRrrrRRRRRRR",
+"RRRRRRRRRRRrrrRR",
+"RRRRRRRRRRRRrRRR",
+"RRRrrRRRRRRRRRRR",
+"RRRRrRRRRRRRRRRR",
+"RRRRRRrrRRRRRRRR",
+"RRRRRRRRRRRRRRRR",
+"RRRRRRRRRRRRRRRR"
+];
+const PIX_PISO = [
+"pppppppppppppppp",
+"pPPPPPPPpPPPPPPP",
+"pPPPPPPPpPPqPPPP",
+"pPPPPPPPpPPPPPPP",
+"pPPqPPPPpPPPPPPP",
+"pPPPPPPPpPPPPPPP",
+"pPPPPPPPpPPPPPPP",
+"pPPPPPPPpPPPPPPP",
+"pppppppppppppppp",
+"pPPPPPPPpPPPPqPP",
+"pPPPPPPPpPPPPPPP",
+"pPPPPPPPpPPPPPPP",
+"pPPPPPqPpPPPPPPP",
+"pPPPPPPPpPPPPPPP",
+"pPPPPPPPpPPPPPPP",
+"pPPPPPPPpPPPPPPP"
+];
+const PIX_MURO_LISO = [
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMmMMMMMMmMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mmmmmmmmmmmmmmmm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMmMMMMMMmMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm"
+];
+const PIX_MURO_VENTANA = [
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMVVVVVVVVMMMm",
+"mMMMVwwWWWWVMMMm",
+"mMMMVwWWWWWVMMMm",
+"mMMMVWWWWWWVMMMm",
+"mmmmVWWWWWWVmmmm",
+"mMMMVWWWWWWVMMMm",
+"mMMMVWWWWWWVMMMm",
+"mMMMVWWWWWWVMMMm",
+"mMMMVVVVVVVVMmMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm"
+];
+const PIX_MURO_SIMBOLO = [
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMmVVVVVVmMMMm",
+"mMMMMVWWWWVMMMMm",
+"mMMMMVWRRWVMMMMm",
+"mMMMMVRRRRVMMMMm",
+"mmmmmVRRRRVmmmmm",
+"mMMMMVWRRWVMMMMm",
+"mMMMMVWWWWVMMMMm",
+"mMMMMVVVVVVMMMMm",
+"mMMMMMmMMMMMMmMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm"
+];
+const PIX_TOLDO = [
+"BBBBWWWWBBBBWWWW",
+"BBBBWWWWBBBBWWWW",
+"BBBBWWWWBBBBWWWW",
+"BBBBWWWWBBBBWWWW",
+"bbbbwwwwbbbbwwww",
+"BBBBWWWWBBBBWWWW",
+"BBBMWWWMBBBMWWWM",
+"mmmmmmmmmmmmmmmm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMmMMMMMMmMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm",
+"mMMMMMMMMMMMMMMm"
+];
+const PIX_TECHO = [
+"LLLLLLLLLLLLLLLL",
+"LLLLLLLLLLLLLLLL",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"TTTTtTTTTtTTTTtT",
+"DDDDDDDDDDDDDDDD",
+"DDDDDDDDDDDDDDDD"
+];
+const PIX_PUERTA = [
+"DDDDDDDDDDDDDDDD",
+"DDDDDDDDDDDDDDDD",
+"DDHHHHHHHHHHHHDD",
+"DDHHHHHHHHHHHHDD",
+"DDHHHHHHHHHHHHDD",
+"DDHHKKKKKKKKHHDD",
+"DDHHKHHHHHHKHHDD",
+"DDHHKHHHHHHKHHDD",
+"DDHHKHHHHHHKWHDD",
+"DDHHKHHHHHHKHHDD",
+"DDHHKHHHHHHKHHDD",
+"DDHHKKKKKKKKHHDD",
+"DDHHHHHHHHHHHHDD",
+"DDHHHHHHHHHHHHDD",
+"LLLLLLLLLLLLLLLL",
+"LLLLLLLLLLLLLLLL"
+];
+const PIX_PERSONA = [
+"..HHHHHH....",
+".HHHHHHHH...",
+".HSSSSSSH...",
+".SSKSSKSS...",
+"..SSSSSS....",
+"..CCCCCC....",
+".CCCCCCCC...",
+"SCCCCCCCCS..",
+".CCCCCCCC...",
+"..CCCCCCC...",
+"..PPPPPPP...",
+"..PPPPPPP...",
+"..PP..PP....",
+"..PP..PP....",
+".KKK..KKK...",
+".KKK..KKK..."
+];
+const PIX_LETRERO = [
+  "TTTTTTTTTTTTTTTT",
+  "TTtTTTTTTTTTTtTT",
+  "TTTTTTTTTTTTTTTT",
+  "TTDDDDDDDDDDDDTT",
+  "TTDWWWWWWWWWWDTT",
+  "TTDWddWWdddWWDTT",
+  "TTDWWWWWWWWWWDTT",
+  "TTDDDDDDDDDDDDTT",
+  "TTTTTTDDTTTTTTTT",
+  "TTTTTTDDTTTTTTTT",
+  "TTTTTTDDTTTTTTTT",
+  "TTTTTTDDTTTTTTTT",
+  "TTTTTDDDDTTTTTTT",
+  "TTTTTTTTTTTTTTTT",
+  "TTTTTTTdTTTTTTTT",
+  "TTTTTTTTTTTTTTTT"
+];
+const PIX_TIERRA_FLOR = [
+  "LLLLLLLLLLLLLLLL",
+  "TTTTTTTTTTTTTTTT",
+  "TTTTTTTgTTTTTTTT",
+  "TTTTTFFgTTTTTTTT",
+  "TTTTTFYFFTTTTTTT",
+  "TTTTTTTgTTTTTTTT",
+  "TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTgTTTT",
+  "TTTTTTTTTTTgTTTT",
+  "TTTTTTTTTFFgTTTT",
+  "TTTTTTTTTFYFFTTT",
+  "TTTTTTTTTTTgTTTT",
+  "TTTTTTTTTTTTTTTT",
+  "TTTTddTTTTTTTTTT",
+  "TTTTTTTTTTTTtTTT",
+  "TTTTTTTTTTTTTTTT"
+];
+const PIX_PALETAS = {
+  hierba: [{ G: "#7fbf5a", g: "#5e9c40", F: "#e5484d", Y: "#ffd93b" }, { G: "#86c663", g: "#65a548", F: "#e5484d", Y: "#ffd93b" }],
+  hierbaOscura: [{ G: "#3c5a30", g: "#2c451f", F: "#7a2e31", Y: "#9c8530" }, { G: "#416130", g: "#304d24", F: "#7a2e31", Y: "#9c8530" }],
+  camino: [{ T: "#b59a6a", t: "#a3885a", L: "#cbb287", d: "#8f7448" }, { T: "#b09565", t: "#9e8355", L: "#c6ad82", d: "#8a6f44" }],
+  caminoOscuro: [{ T: "#5f5240", t: "#544837", L: "#6a5c48", d: "#483d2f" }, { T: "#655745", t: "#594d3c", L: "#70614d", d: "#4d4234" }],
+  roca: [{ R: "#4a4f58", r: "#33373d", l: "#5c626c" }, { R: "#50555e", r: "#393d45", l: "#626872" }],
+  piso: [{ P: "#e3d9b8", p: "#c9bc95", q: "#b3a67f" }, { P: "#e6dcbc", p: "#ccc09a", q: "#b6a985" }],
+  muroTienda: { M: "#d98f4e", m: "#a56a34", D: "#8a5528", B: "#3a76c4", W: "#f2f4f8", b: "#2b5a9e" },
+  muroCasa: { M: "#b0713f", m: "#7d4e29", D: "#6e4523", V: "#4a2d14", W: "#cfe6ef", w: "#ffffff" },
+  muroCentro: { M: "#e57373", m: "#a84f4f", D: "#964545", V: "#5a2d2d", W: "#fdf6f0", R: "#e5484d", w: "#ffffff" },
+  muroGimnasio: { M: "#7b5cd6", m: "#513aa0", D: "#4a3785", V: "#2e2160", W: "#d9d2f2", w: "#f2eefc" },
+  puerta: { D: "#5d3a1e", H: "#8a5a2e", K: "#4a2c12", W: "#ffd93b", L: "#a3885a" },
+  toldo: { M: "#d98f4e", m: "#a56a34", B: "#3a76c4", W: "#f2f4f8", b: "#2b5a9e" },
+  letrero: { T: "#b59a6a", t: "#a3885a", D: "#6e4523", W: "#e8d9b0", d: "#8a6f44" },
+  tierraflor: { T: "#b59a6a", t: "#a3885a", L: "#cbb287", d: "#8f7448", F: "#e5484d", Y: "#ffd93b", g: "#5e9c40" }
+};
+const PIX_TECHOS = {
+  tienda: { T: "#a8602a", t: "#8a4d20", D: "#6e3d19", L: "#c47a3c" },
+  casa: { T: "#7d4a24", t: "#653a1c", D: "#523016", L: "#98603a" },
+  centro: { T: "#b03e3e", t: "#93302f", D: "#782625", L: "#cc5a5a" },
+  gimnasio: { T: "#54389e", t: "#422b7d", D: "#342163", L: "#6f4cc0" }
+};
+const PIX_OBJETOS = {
+  pocion: { filas: ["...WW...","...WW...","..GGGG..",".GGGGGG.",".GGRRGG.",".GRRRRG.",".GGRRGG.","..GGGG.."], paleta: { W: "#c9a36a", G: "#8fd4e8", R: "#e5484d" } },
+  caramelo: { filas: ["........","..RRRR..",".RRWWRR.",".RWWRRR.",".RRRRRR.",".RRRRRW.","..RRRR..","........"], paleta: { R: "#e0559a", W: "#ffe3f1" } },
+  zapato: { filas: ["........","........",".KKK....",".KKKK...",".KKKKKKK",".KKKKKWW",".WWWWWWW","........"], paleta: { K: "#e5484d", W: "#f5f0e6" } },
+  superpocion: { filas: ["...WW...","...WW...",".GGGGGG.",".GYYYYG.",".GYRRYG.",".GYRRYG.",".GYYYYG.","..GGGG.."], paleta: { W: "#c9a36a", G: "#8fd4e8", Y: "#f2c531", R: "#e5484d" } },
+  superzapato: { filas: ["........",".....Y..",".KKK....",".KKKK...",".KKKKKKK",".KKKKKWW",".WWWWWWW","........"], paleta: { K: "#f2c531", W: "#f5f0e6", Y: "#e5484d" } }
+};
+const MURO_TILES = { tienda: PIX_MURO_LISO, casa: PIX_MURO_LISO, gimnasio: PIX_MURO_VENTANA, centro: PIX_MURO_LISO };
+function paletaPersona(npc) {
+  const p = npc.pixel || {};
+  return { H: p.gorra || p.pelo || "#5a3a1e", S: p.piel || "#e8b98a", K: "#1c1c1c", C: p.camisa || "#4a90d9", P: p.pantalon || "#3b4a63", B: "#2b2b2b" };
+}
+function paletaJugador() {
+  return { R: "#d94f52", W: "#f5f0e6", S: "#e8b98a", C: "#d94f52", B: "#5a3a1e", P: "#3b5b8f", K: "#2b2b2b" };
+}
+function fondoCamino(x, y, variante) {
+  const cartel = (LETREROS[estado.area] || {})[x + "," + y];
+  if (cartel) return fondoPixel("letrero" + variante, PIX_LETRERO, PIX_PALETAS.letrero);
+  if ((x * 3 + y * 7) % 9 === 2) return fondoPixel("camiflor" + variante, PIX_TIERRA_FLOR, PIX_PALETAS.tierraflor);
+  return fondoPixel("tierra" + variante, PIX_TIERRA, PIX_PALETAS.camino[variante]);
+}
+function fondoCasilla(x, y) {
+  const variante = (x * 7 + y * 13) % 2;
+  const ed = EDIFICIOS.find((e) => e.area === estado.area && x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
+  if (ed) {
+    if (ed.puerta.x === x && ed.puerta.y === y) return fondoPixel("puerta", PIX_PUERTA, PIX_PALETAS.puerta);
+    if (y === ed.y) return fondoPixel("techo-" + ed.tipo, PIX_TECHO, PIX_TECHOS[ed.tipo]);
+    if (ed.tipo === "tienda" && y === ed.y + 1) return fondoPixel("toldo", PIX_TOLDO, PIX_PALETAS.toldo);
+    if (ed.tipo === "centro" && (x - ed.x) % 2 === 1) return fondoPixel("muro-centro-simbolo", PIX_MURO_SIMBOLO, PIX_PALETAS.muroCentro);
+    if (ed.tipo === "gimnasio") return fondoPixel("muro-gimnasio", PIX_MURO_VENTANA, PIX_PALETAS.muroGimnasio);
+    const liso = ed.tipo === "casa" && (x - ed.x) === 0 && y === ed.y + 1;
+    return fondoPixel("muro-" + ed.tipo + (liso ? "-v" : ""), liso ? PIX_MURO_VENTANA : MURO_TILES[ed.tipo], PIX_PALETAS["muro" + ed.tipo.charAt(0).toUpperCase() + ed.tipo.slice(1)]);
+  }
+  if (x < anchoPisoFila(y)) return fondoPixel("piso" + variante, PIX_PISO, PIX_PALETAS.piso[variante]);
+  if (CAMINOS_TOWN[estado.area] && CAMINOS_TOWN[estado.area].has(x + "," + y)) return fondoCamino(x, y, variante);
+  if ((estado.area === 1 || estado.area === 3) && PRADO.has(x + "," + y)) {
+    if ((x * 5 + y * 3) % 7 === 3) return fondoPixel("pradoflor" + variante, PIX_HIERBA_FLOR, PIX_PALETAS.hierba[variante]);
+    return fondoPixel("prado" + variante, variante === 0 ? PIX_HIERBA_ALTA_A : PIX_HIERBA_ALTA_B, PIX_PALETAS.hierba[variante]);
+  }
+  if ((x * 5 + y * 3) % 7 === 3) return fondoPixel("hierbaflor" + variante, PIX_HIERBA_FLOR, PIX_PALETAS.hierba[variante]);
+  return fondoPixel("hierba" + variante, variante === 0 ? PIX_HIERBA_A : PIX_HIERBA_B, PIX_PALETAS.hierba[variante]);
+}
+function mostrarPantalla(nombre) {
+  document.querySelectorAll(".pantalla").forEach((p) => p.classList.remove("activa"));
+  $("#pantalla-" + nombre).classList.add("activa");
+}
+
+function log(texto, clase = "") {
+  const caja = $("#log");
+  const p = document.createElement("p");
+  if (clase) p.className = clase;
+  p.textContent = texto;
+  caja.appendChild(p);
+  caja.scrollTop = caja.scrollHeight;
+}
+
+function limpiarLog() {
+  $("#log").innerHTML = "";
+}
+
+function barraHp(el, hp, hpMax) {
+  const pct = Math.max(0, (hp / hpMax) * 100);
+  el.style.width = pct + "%";
+  el.classList.toggle("medio", pct <= 50 && pct > 20);
+  el.classList.toggle("bajo", pct <= 20);
+}
+
+function actualizarUI() {
+  const j = estado.jugador, r = estado.rival;
+  $("#jugador-nombre").textContent = j.nombre;
+  $("#rival-nombre").textContent = r.nombre;
+  $("#jugador-nivel").textContent = "Nv. " + j.nivel;
+  $("#rival-nivel").textContent = "Nv. " + r.nivel;
+  barraHp($("#jugador-hp"), j.hp, j.hpMax);
+  barraHp($("#rival-hp"), r.hp, r.hpMax);
+  $("#jugador-hp-num").textContent = `${Math.max(0, j.hp)} / ${j.hpMax} PS`;
+  $("#jugador-estados").innerHTML = chipsEstado(j);
+  $("#rival-estados").innerHTML = chipsEstado(r);
+}
+
+function chipsEstado(m) {
+  let chips = "";
+  if (m.venenoTurnos > 0) chips += '<span class="chip veneno">☠ Envenenado</span>';
+  if (m.ataqueMod < 1) chips += '<span class="chip ataque">💀 Ataque ↓</span>';
+  if (m.defensaMod > 1) chips += '<span class="chip defensa">🛡 Defensa ↑</span>';
+  return chips;
+}
+
+function danoFlotante(ladoJugador, texto, curacion = false) {
+  const arena = $(".arena");
+  const el = document.createElement("span");
+  el.className = "dano-flotante" + (curacion ? " curacion" : "");
+  el.textContent = texto;
+  el.style.left = (ladoJugador ? 55 : 22) + Math.random() * 12 + "%";
+  el.style.top = (ladoJugador ? 48 : 26) + Math.random() * 8 + "%";
+  arena.appendChild(el);
+  setTimeout(() => el.remove(), 950);
+}
+
+function sacudir(m, ladoJugador) {
+  const sprite = ladoJugador ? $("#jugador-sprite") : $("#rival-sprite");
+  sprite.classList.add("golpeado");
+  vibrar(45);
+  setTimeout(() => sprite.classList.remove("golpeado"), 320);
+}
+
+function desmayar(m, ladoJugador) {
+  const sprite = ladoJugador ? $("#jugador-sprite") : $("#rival-sprite");
+  sprite.classList.add("desmayado");
+  vibrar([120, 80, 200]);
+}
+
+function limpiarAnimaciones() {
+  ["#jugador-sprite", "#rival-sprite"].forEach((s) => $(s).classList.remove("desmayado", "golpeado"));
+}
+
+function prepararRival(rivalInst) {
+  estado.rival = rivalInst;
+  insertarSprite($("#rival-sprite"), estado.rival.id);
+  $("#rival-sprite").classList.remove("desmayado", "golpeado");
+}
+function prepararJugador() {
+  insertarSprite($("#jugador-sprite"), estado.jugador.id);
+  $("#jugador-sprite").classList.remove("desmayado", "golpeado");
+}
+
+
+
+function pintarMenu() {
+  const menu = $("#menu-ataques");
+  menu.innerHTML = "";
+  estado.jugador.ataques.forEach((atk, i) => {
+    const btn = document.createElement("button");
+    btn.className = "btn-ataque " + (atk.clase && atk.clase.startsWith("atk-") && atk.clase !== "atk-secreto" ? atk.clase : atk.especial ? "atk-secreto" : atk.clase);
+    const etiquetaTipo = atk.especial ? "⭐ ESPECIAL" : (atk.tipo.charAt(0).toUpperCase() + atk.tipo.slice(1));
+    const lineaCda = atk.especial && estado.jugador.cooldownEspecial > 0 ? ` ⏳ ${estado.jugador.cooldownEspecial}` : "";
+    btn.innerHTML = `${atk.nombre}<small>${etiquetaTipo}${atk.potencia ? " · Pto " + atk.potencia : " · Curación"}${lineaCda}</small>`;
+    btn.disabled = estado.turnoBloqueado || (atk.especial && estado.jugador.cooldownEspecial > 0);
+    btn.addEventListener("click", () => turnoJugador(i));
+    menu.appendChild(btn);
+  });
+  if (estado.salvaje) {
+    const cap = document.createElement("button");
+    cap.className = "btn-ataque atk-agua";
+    cap.innerHTML = "⚽ CAPTURAR<small>Zapato Poké · mejor con poca vida</small>";
+    cap.disabled = estado.turnoBloqueado;
+    cap.addEventListener("click", () => intentarCaptura());
+    menu.appendChild(cap);
+  }
+}
+
+function calcularDano(atk, lanzador, receptor) {
+  if (!atk.potencia) return { dano: 0, danoText: "", critico: false, eficacia: 1 };
+  const eficacia = multiplicadorTipo(atk.tipo, receptor.tipo);
+  if (eficacia === 0) return { dano: 0, danoText: "", critico: false, eficacia: 0 };
+  const critico = Math.random() < 0.12 ? 1.5 : 1;
+  const azar = 0.85 + Math.random() * 0.25;
+  const base = (atk.potencia * (lanzador.ataque * lanzador.ataqueMod)) / (receptor.defensa * receptor.defensaMod);
+  const dano = Math.max(1, Math.round(base * eficacia * critico * azar * 0.75));
+  return { dano, critico: critico > 1, eficacia };
+}
+
+async function aplicarAtaque(lanzador, receptor, atk, lanzadorEsJugador) {
+  log(`${lanzador.nombre} usa ${atk.nombre.toUpperCase()} y ${atk.texto}.`);
+  if (atk.especial) vibrar([60, 50, 140]);
+  await sleep(650);
+
+  if (atk.cura) {
+    const cura = atk.cura;
+    lanzador.hp = Math.min(lanzador.hpMax, lanzador.hp + cura);
+    danoFlotante(lanzadorEsJugador, "+" + cura, true);
+    actualizarUI();
+    log(`${lanzador.nombre} recupera ${cura} PS. ¡Qué vida más sana!`, "curacion");
+    sonar("curar");
+    sacudir(lanzador, lanzadorEsJugador);
+    await sleep(650);
+  }
+
+  if (atk.potencia) {
+    const { dano, critico, eficacia } = calcularDano(atk, lanzador, receptor);
+    if (Math.random() < 0.08) {
+      log(`…pero falló. Puro nabo, cero estilo.`);
+      sonar("fallo");
+      await sleep(650);
+    } else if (eficacia === 0) {
+      log(`El ataque rebota sin efecto fantasmal: ${inmuneMensaje}`, "destacado");
+      sonar("inmune");
+      await sleep(650);
+    } else {
+      receptor.hp = Math.max(0, receptor.hp - dano);
+      sonar(critico ? "critico" : "golpe");
+      danoFlotante(!lanzadorEsJugador, "-" + dano);
+      sacudir(receptor, !lanzadorEsJugador);
+      actualizarUI();
+      if (critico) log("¡GOLPE CRÍTICO! ¡Sonó como cataclismo de feria!");
+      if (eficacia > 1) log(inicioEfectivoMensaje[atk.tipo] || "¡Es superficaz!", "destacado");
+      if (eficacia < 1) log(pocoEfectivoMensaje);
+      if (atk.veneno && receptor.venenoTurnos === 0 && Math.random() < 0.4) {
+        receptor.venenoTurnos = 3;
+        vibrar([80, 70, 80]);
+        log(`¡${receptor.nombre} se infecta con la herrumbre! ¡Está VENENADO!`, "destacado");
+        sonar("veneno");
+      }
+      if (eficacia === 1 && !critico) log(`Le bajó ${dano} PS a ${receptor.nombre}.`);
+      await sleep(650);
+
+      if (atk.drena && dano > 0) {
+        const drenado = Math.min(dano, atk.drena);
+        lanzador.hp = Math.min(lanzador.hpMax, lanzador.hp + drenado);
+        danoFlotante(lanzadorEsJugador, "+" + drenado, true);
+        actualizarUI();
+        log(`${lanzador.nombre} absorbe ${drenado} PS con labial fresco. 💋 Qué presentado.`, "curacion");
+        sonar("curar");
+        await sleep(600);
+      }
+    }
+  }
+}
+
+function elegirMovimientoCpu(cpu) {
+  const disponibles = cpu.ataques.map((a, i) => ({ a, i })).filter((x) => !x.a.especial || cpu.cooldownEspecial === 0);
+  if (cpu.hp < cpu.hpMax * 0.25) {
+    const cura = disponibles.find((x) => x.a.cura);
+    if (cura) return cura.i;
+  }
+  const especial = disponibles.find((x) => x.a.especial);
+  if (especial) {
+    const umbral = especial.a.cura ? 0.5 : 0.8;
+    if (cpu.hp < cpu.hpMax * umbral && Math.random() < 0.8) return especial.i;
+  }
+  const normales = disponibles.filter((x) => !x.a.especial);
+  return normales[Math.floor(Math.random() * normales.length)].i;
+}
+
+function pasarTurnoEstados(ladoJugador) {
+  const m = ladoJugador ? estado.jugador : estado.rival;
+  if (m.venenoTurnos > 0) {
+    const dano = Math.max(3, Math.round(m.hpMax * 0.07));
+    m.hp = Math.max(0, m.hp - dano);
+    m.venenoTurnos--;
+    danoFlotante(ladoJugador, "-" + dano);
+    actualizarUI();
+    log(`${m.nombre} sufre por el tétanos/hierro… pierde ${dano} PS.`, "destacado");
+  }
+  if (m.cooldownEspecial > 0) m.cooldownEspecial--;
+}
+
+function deshabilitar(x) {
+  estado.turnoBloqueado = x;
+  pintarMenu();
+}
+
+async function turnoJugador(indice) {
+  if (estado.turnoBloqueado || !estado.jugador || !estado.rival) return;
+  deshabilitar(true);
+  await ejecutarRonda(indice);
+  deshabilitar(false);
+}
+
+async function ejecutarRonda(indiceJugador) {
+  const j = estado.jugador, r = estado.rival;
+  const atkJ = j.ataques[indiceJugador];
+
+  if (atkJ.especial) j.cooldownEspecial = 3;
+  await aplicarAtaque(j, r, atkJ, true);
+
+  if (r.hp <= 0) {
+    desmayar(r, false);
+    log(`¡${r.nombre} se queda K.O.!`);
+    await sleep(900);
+    return finalizar(true);
+  }
+
+  await sleep(350);
+  const idxCpu = elegirMovimientoCpu(r);
+  const atkC = r.ataques[idxCpu];
+  if (atkC.especial) r.cooldownEspecial = 3;
+  await aplicarAtaque(r, j, atkC, false);
+
+  if (j.hp <= 0) {
+    desmayar(j, true);
+    log(`¡${j.nombre} se queda K.O.!`);
+    await sleep(900);
+    return finalizar(false);
+  }
+
+  await pasarTurnoEstados(true);
+  if (j.hp <= 0) {
+    desmayar(j, true);
+    log(`¡${j.nombre} se rinde ante el veneno!`);
+    await sleep(900);
+    return finalizar(false);
+  }
+  await pasarTurnoEstados(false);
+  if (r.hp <= 0) {
+    desmayar(r, false);
+    log(`¡${r.nombre} se rinde ante el veneno!`);
+    await sleep(900);
+    return finalizar(true);
+  }
+
+  pintarMenu();
+}
+
+async function finalizarSalvaje(ganoJugador) {
+  if (ganoJugador) {
+    const xp = 15 + estado.rival.nivel * 5;
+    const monedas = 10 + estado.rival.nivel * 4;
+    estado.monedas += monedas;
+    sonar("monedas");
+    log(`¡${estado.jugador.nombre} gana ${xp} PX y ${monedas} monedas 💰!`);
+    ganarXP(estado.jugador, xp);
+    await sleep(700);
+    quitarZona();
+    const mensaje = pokedexCompleta()
+      ? `🏆 ¡${estado.rival.nombre} derrotado y POKÉDEX COMPLETA!`
+      : `¡${estado.rival.nombre} derrotado! +${xp} PX. De vuelta al mapa…`;
+    salirAlMapa(mensaje);
+    return;
+  }
+  sonar("derrota");
+  log(`¡${estado.jugador.nombre} se desmayó! El equipo corre al Centro Pokememe…`);
+  await sleep(800);
+  curarEquipo();
+  salirAlMapa("Fuiste derrotado… el Centro Pokememe curó a tu equipo gratis.");
+}
+
+async function intentarCaptura() {
+  if (estado.turnoBloqueado || !estado.salvaje) return;
+  deshabilitar(true);
+  log(`¡Le lanzas el ZAPATO POKÉ a ${estado.rival.nombre}! ⚽`);
+  sonar("lanzamiento");
+  await sleep(700);
+  const ratio = estado.rival.hp / estado.rival.hpMax;
+  let p = ratio < 0.25 ? 0.75 : ratio < 0.5 ? 0.45 : 0.15;
+  if (estado.equipo[estado.rival.id]) p *= 1.4;
+  p = Math.min(0.95, p + estado.bonusCaptura);
+  estado.bonusCaptura = 0;
+  if (Math.random() < p) {
+    log(`¡1… 2… 3… CAPTURADO! ¡${estado.rival.nombre} es tuyo!`, "destacado");
+    sonar("capturaOk");
+    vibrar([60, 50, 60, 50, 180]);
+    estado.rival.hp = estado.rival.hpMax;
+    estado.equipo[estado.rival.id] = estado.rival;
+    estado.monedas += 15;
+    await sleep(800);
+    quitarZona();
+    salirAlMapa(pokedexCompleta()
+      ? `¡${estado.rival.nombre} capturado! 🏆 ¡POKÉDEX COMPLETA!`
+      : `¡${estado.rival.nombre} capturado! Ya son ${Object.keys(estado.equipo).length}/3 en el equipo.`);
+    return;
+  }
+  log(`¡${estado.rival.nombre} patada el zapato y se escapó! ¡Qué rabia!`);
+  sonar("captura");
+  await sleep(600);
+  const idxCpu = elegirMovimientoCpu(estado.rival);
+  const atkC = estado.rival.ataques[idxCpu];
+  if (atkC.especial) estado.rival.cooldownEspecial = 3;
+  await aplicarAtaque(estado.rival, estado.jugador, atkC, false);
+  if (estado.jugador.hp <= 0) {
+    desmayar(estado.jugador, true);
+    log(`¡${estado.jugador.nombre} se queda K.O.!`);
+    await sleep(800);
+    return finalizarSalvaje(false);
+  }
+  await pasarTurnoEstados(true);
+  if (estado.jugador.hp <= 0) {
+    desmayar(estado.jugador, true);
+    log(`¡${estado.jugador.nombre} se rinde ante el veneno!`);
+    await sleep(800);
+    return finalizarSalvaje(false);
+  }
+  deshabilitar(false);
+}
+
+async function finalizar(ganoJugador) {
+  if (estado.salvaje) return finalizarSalvaje(ganoJugador);
+  if (estado.jefatura) return finalizarJefatura(ganoJugador);
+  return finalizarSalvaje(ganoJugador);
+}
+
+
+function pintarSelección() {
+  const cont = $("#tarjetas");
+  cont.innerHTML = "";
+  Object.values(MONSTRUOS).forEach((m) => {
+    const card = document.createElement("div");
+    card.className = "tarjeta";
+    card.innerHTML = `
+      <div class="sprite-mini" data-sprite="${m.id}"></div>
+      <div class="nombre-m">${m.nombre}</div>
+      <span class="tipo-m ${m.claseCss}">${m.tipo.toUpperCase()}</span>
+      <p class="descripcion-m">${m.descripcion}</p>
+      <div class="stats-m">
+        <p><strong>HP</strong> ${m.hpMax}</p>
+        <p><strong>ATK</strong> ${m.ataque}</p>
+        <p><strong>DEF</strong> ${m.defensa}</p>
+        <p><strong>VEL</strong> ${m.velocidad}</p>
+      </div>`;
+    card.addEventListener("click", () => {
+      sonar("menu");
+      if (!estado.equipo[m.id]) estado.equipo[m.id] = instancia(m.id, 5);
+      estado.activo = m.id;
+      entrarMapa();
+    });
+    cont.appendChild(card);
+  });
+  cont.querySelectorAll("[data-sprite]").forEach((el) => insertarSprite(el, el.dataset.sprite));
+}
+
+function pintarSelecciónMini() {
+  document.querySelectorAll("[data-sprite]").forEach((el) => insertarSprite(el, el.dataset.sprite));
+}
+
+function curarEquipo() {
+  Object.values(estado.equipo).forEach((m) => {
+    m.hp = m.hpMax;
+    m.venenoTurnos = 0;
+    m.cooldownEspecial = 0;
+    m.ataqueMod = 1;
+    m.defensaMod = 1;
+  });
+}
+
+function pokedexCompleta() {
+  return Object.keys(estado.equipo).length >= Object.keys(MONSTRUOS).length;
+}
+
+function generarZonas(permitidas = PRADO) {
+  const NIVELES_SALVAJES = { mascuevos: [2, 4], pigeon: [2, 3], incapie: [5, 7] };
+  const libres = [...permitidas].map((celda) => {
+    const [x, y] = celda.split(",").map(Number);
+    return { x, y };
+  }).filter((c) => !(c.x === estado.posJugador.x && c.y === estado.posJugador.y));
+  if (!libres.length) {
+    estado.zonas = [];
+    return;
+  }
+  const claves = new Set(libres.map((c) => c.x + "," + c.y));
+  const semilla = libres[Math.floor(libres.length / 2)];
+  const oscuras = [semilla];
+  const puestas = new Set([semilla.x + "," + semilla.y]);
+  const objetivo = Math.floor(libres.length * 0.55);
+  let guardia = 0;
+  while (oscuras.length < objetivo && guardia < 3000) {
+    guardia++;
+    const base = oscuras[Math.floor(Math.random() * oscuras.length)];
+    const dir = Object.values(DIRECCIONES)[Math.floor(Math.random() * 4)];
+    const nx = base.x + dir[0];
+    const ny = base.y + dir[1];
+    const clave = nx + "," + ny;
+    if (!claves.has(clave) || puestas.has(clave)) continue;
+    puestas.add(clave);
+    oscuras.push({ x: nx, y: ny });
+  }
+  const trozo = Math.max(1, Math.floor(oscuras.length / 3));
+  estado.zonas = ["mascuevos", "pigeon", "incapie"].map((id, i) => ({
+    id,
+    nivel: NIVELES_SALVAJES[id][0] + Math.floor(Math.random() * (NIVELES_SALVAJES[id][1] - NIVELES_SALVAJES[id][0] + 1)),
+    celdas: oscuras.slice(i * trozo, (i + 1) * trozo).map((c) => ({ x: c.x, y: c.y })),
+    visible: oscuras[i * trozo] || null
+  })).filter((z) => z.celdas.length && z.visible);
+}
+function generarObjetos(xMin = PUEBLO.w, permitidas = null, cantidad = 4) {
+  const tipos = ["pocion", "pocion", "caramelo", "zapato", "caramelo", "pocion"].slice(0, cantidad);
+  const nuevos = [];
+  tipos.forEach((tipo) => {
+    for (let i = 0; i < 300; i++) {
+      const x = xMin + Math.floor(Math.random() * (MAPA_COLS - xMin));
+      const y = Math.floor(Math.random() * MAPA_FILAS);
+      if (estado.posJugador.x === x && estado.posJugador.y === y) continue;
+      if (NPCS.some((n) => n.area === estado.area && n.x === x && n.y === y)) continue;
+      if (permitidas && !permitidas.has(x + "," + y)) continue;
+      if ((LETREROS[estado.area] || {})[x + "," + y]) continue;
+      if (estado.zonas.some((z) => z.celdas.some((c) => c.x === x && c.y === y))) continue;
+      if (nuevos.some((o) => o.x === x && o.y === y)) continue;
+      nuevos.push({ x, y, tipo });
+      return;
+    }
+  });
+  estado.objetos = nuevos;
+}
+
+function pintarMochila() {
+  const cont = $("#mochila");
+  if (!cont) return;
+  cont.innerHTML = "";
+  const fila = document.createElement("div");
+  fila.classList.add("mochila-fila");
+  [["medallaMigra", "🏅 Medalla Bigata"], ["medallaTormenta", "🌪️ Medalla Tormenta"]].forEach(([bandera, etiqueta]) => {
+    if (!estado[bandera]) return;
+    const med = document.createElement("span");
+    med.classList.add("monedas");
+    med.textContent = etiqueta;
+    fila.appendChild(med);
+  });
+  const mon = document.createElement("span");
+  mon.classList.add("monedas");
+  mon.textContent = `💰 ${estado.monedas}`;
+  fila.appendChild(mon);
+  [["pocion", "🧪 Poción (45 PS)"], ["zapato", "👟 Zapato Dorado (+20%)"], ["caramelo", "🍬 Caramelo (+40 PX)"], ["superpocion", "💊 Super Poción (90 PS)"], ["superzapato", "🥾 Super Zapato (+40%)"]].forEach(([tipo, etiqueta]) => {
+    const b = document.createElement("button");
+    b.classList.add("btn-mochila");
+    b.textContent = `${etiqueta} ×${estado.mochila[tipo]}`;
+    b.addEventListener("click", () => usarObjeto(tipo));
+    fila.appendChild(b);
+  });
+  cont.appendChild(fila);
+}
+
+function usarObjeto(tipo) {
+  if (!estado.mochila[tipo]) return;
+  const m = estado.equipo[estado.activo];
+  if (!m) return;
+  if (tipo === "pocion") {
+    if (m.hp >= m.hpMax) {
+      sonar("error");
+      $("#mapa-mensaje").textContent = `${m.nombre} ya está llenito de vida.`;
+      return;
+    }
+    estado.mochila.pocion--;
+    m.hp = Math.min(m.hpMax, m.hp + 45);
+    $("#mapa-mensaje").textContent = `🧪 ${m.nombre} recuperó 45 PS.`;
+    sonar("curar");
+  } else if (tipo === "zapato") {
+    estado.mochila.zapato--;
+    estado.bonusCaptura = 0.2;
+    $("#mapa-mensaje").textContent = "👟 Zapato Dorado activado: tu próxima captura tendrá +20% de probabilidad.";
+    sonar("objeto");
+  } else if (tipo === "superpocion") {
+    if (m.hp >= m.hpMax) {
+      sonar("error");
+      $("#mapa-mensaje").textContent = `${m.nombre} ya está llenito de vida.`;
+      return;
+    }
+    estado.mochila.superpocion--;
+    m.hp = Math.min(m.hpMax, m.hp + 90);
+    $("#mapa-mensaje").textContent = `💊 ${m.nombre} recuperó 90 PS.`;
+    sonar("curar");
+  } else if (tipo === "superzapato") {
+    estado.mochila.superzapato--;
+    estado.bonusCaptura = 0.4;
+    $("#mapa-mensaje").textContent = "🥾 Super Zapato activado: tu próxima captura tendrá +40% de probabilidad.";
+    sonar("objeto");
+  } else {
+    estado.mochila.caramelo--;
+    ganarXP(m, 40);
+    $("#mapa-mensaje").textContent = `🍬 ${m.nombre} se comió el caramelo (+40 PX).`;
+    sonar("objeto");
+  }
+  vibrar(20);
+  pintarEquipo();
+  pintarMochila();
+}
+
+const STOCKS = {
+  clasica: [["pocion", "🧪 Poción", "cura 45 PS"], ["zapato", "👟 Zapato Dorado", "+20% captura"], ["caramelo", "🍬 Caramelo Raro", "+40 PX"]],
+  brava: [["superpocion", "💊 Super Poción", "cura 90 PS"], ["superzapato", "🥾 Super Zapato", "+40% captura"], ["caramelo", "🍬 Caramelo Raro", "+40 PX"], ["pocion", "🧪 Poción", "cura 45 PS"]]
+};
+function pintarTienda() {
+  const cont = $("#tienda-items");
+  if (!cont) return;
+  cont.innerHTML = "";
+  (estado.area === 5 ? STOCKS.brava : STOCKS.clasica).forEach(([tipo, nombre, detalle]) => {
+    const b = document.createElement("button");
+    b.innerHTML = `${nombre}<br><small>${detalle} · ${PRECIOS[tipo]} 💰</small>`;
+    b.addEventListener("click", () => comprar(tipo));
+    cont.appendChild(b);
+  });
+}
+function comprar(tipo) {
+  if (estado.monedas < PRECIOS[tipo]) {
+    sonar("error");
+    $("#mapa-mensaje").textContent = "❌ No te alcanza. ¡Gana monedas peleando en las zonas oscuras!";
+    return;
+  }
+  estado.monedas -= PRECIOS[tipo];
+  estado.mochila[tipo]++;
+  vibrar(25);
+  pintarMochila();
+  sonar("compra");
+  $("#mapa-mensaje").textContent = `🛒 ¡Compraste ${OBJETO_NOMBRE[tipo]}! Te quedan 💰 ${estado.monedas}`;
+}
+function abrirTienda() {
+  pintarTienda();
+  $("#tienda").classList.add("abierta");
+  $("#mapa-mensaje").textContent = "🏪 ¡Bienvenido a la TIENDA! Compra con tus monedas 💰.";
+  sonar("menu");
+}
+
+function cerrarTienda() {
+  $("#tienda").classList.remove("abierta");
+}
+
+function cambiarArea(nueva, entrada) {
+  CAMARA_POS = null;
+  estado.guardado[estado.area] = { zonas: estado.zonas, objetos: estado.objetos };
+  estado.area = nueva;
+  estado.posJugador = { ...entrada };
+  const g = estado.guardado[nueva];
+  if (g) {
+    estado.zonas = g.zonas;
+    estado.objetos = g.objetos;
+  } else {
+    generarZonas(PRADO);
+    generarObjetos();
+  }
+  cerrarTienda();
+  pintarMapa();
+  $("#mapa-mensaje").textContent = `🚶 Llegaste a ${NOMBRES_AREA[nueva]}.`;
+  sonar("area");
+}
+
+function retarGimnasio(npc) {
+  estado.jefatura = true;
+  estado.jefeNPC = null;
+  estado.jefeGym = npc;
+  estado.premioNPC = 0;
+  estado.jugador = estado.equipo[estado.activo];
+  estado.jugador.venenoTurnos = 0;
+  estado.jugador.cooldownEspecial = 0;
+  estado.jugador.ataqueMod = 1;
+  estado.jugador.defensaMod = 1;
+  prepararRival(instancia(npc.equipo[0][0], npc.equipo[0][1]));
+  prepararJugador();
+  estado.pendientes = npc.equipo.slice(1).map(([id, nv]) => instancia(id, nv));
+  estado.turnoBloqueado = false;
+  limpiarLog();
+  actualizarUI();
+  mostrarPantalla("batalla");
+  sonar("jefe");
+  log(`🏟️ ¡${npc.nombre} despliega su equipo!`, "destacado");
+  log(`¡Es un ${estado.rival.nombre} de gimnasio (Nv. ${estado.rival.nivel})!`);
+  pintarMenu();
+}
+
+function retarEntrenador(npc) {
+  estado.jefatura = true;
+  estado.jefeNPC = npc.nombre;
+  estado.jefeGym = null;
+  estado.premioNPC = npc.premio;
+  estado.jugador = estado.equipo[estado.activo];
+  estado.jugador.venenoTurnos = 0;
+  estado.jugador.cooldownEspecial = 0;
+  estado.jugador.ataqueMod = 1;
+  estado.jugador.defensaMod = 1;
+  prepararRival(instancia(npc.equipo[0][0], npc.equipo[0][1]));
+  prepararJugador();
+  estado.pendientes = npc.equipo.slice(1).map(([id, nv]) => instancia(id, nv));
+  estado.turnoBloqueado = false;
+  limpiarLog();
+  actualizarUI();
+  mostrarPantalla("batalla");
+  sonar("batalla");
+  log(`⚔️ ¡${npc.nombre} te corta el paso!`, "destacado");
+  log(`¡Saca un ${estado.rival.nombre} (Nv. ${estado.rival.nivel})!`);
+  pintarMenu();
+}
+
+async function finalizarJefatura(ganoJugador) {
+  const nombreJefe = estado.jefeNPC || (estado.jefeGym ? estado.jefeGym.nombre : "MIGRA");
+  if (ganoJugador) {
+    if (estado.pendientes.length) {
+      const proximo = estado.pendientes.shift();
+      log(`${nombreJefe}: "¡Vamos, ${proximo.nombre}!"`);
+    sonar("batalla");
+      await sleep(800);
+      prepararRival(proximo);
+      estado.jugador.venenoTurnos = 0;
+      estado.jugador.cooldownEspecial = 0;
+      estado.jugador.ataqueMod = 1;
+      estado.jugador.defensaMod = 1;
+      actualizarUI();
+      pintarMenu();
+      return;
+    }
+    if (estado.jefeNPC) {
+      sonar("victoria");
+      log(`🎉 ¡VENCISTE A ${estado.jefeNPC.toUpperCase()}!`, "destacado");
+      vibrar([80, 50, 80]);
+      estado.vencidos[estado.jefeNPC] = true;
+      estado.monedas += estado.premioNPC;
+      const premio = estado.premioNPC;
+      estado.jefeNPC = null;
+      await sleep(1000);
+      salirAlMapa(`💸 Premio de ${premio} 💰. ¡Los entrenadores no son broma!`);
+      return;
+    }
+    const jefe = estado.jefeGym;
+    sonar("medalla");
+    log(`🏅 ¡VENCISTE A ${nombreJefe.toUpperCase()}!`, "destacado");
+    vibrar([100, 60, 100, 60, 300]);
+    estado[jefe.medalla] = true;
+    estado.monedas += jefe.premioMedalla;
+    estado.jefeGym = null;
+    await sleep(1000);
+    salirAlMapa(`🏅 ¡${jefe.medallaNombre} conseguida! ${jefe.nombre} te paga ${jefe.premioMedalla} 💰. ¡Ese gimnasio ya es leyenda tuya!`);
+    return;
+  }
+  sonar("derrota");
+  log(`${nombreJefe}: "Vuelve cuando entrenes más, chama."`);
+  estado.jefeNPC = null;
+  estado.jefeGym = null;
+  await sleep(900);
+  curarEquipo();
+  salirAlMapa(`${nombreJefe} te mandó a entrenar… ¡las zonas oscuras te esperan!`);
+}
+
+function quitarZona() {
+  estado.zonaActiva = null;
+}
+
+function pintarEquipo() {
+  const cont = $("#equipo");
+  cont.innerHTML = "";
+  Object.values(estado.equipo).forEach((m) => {
+    const el = document.createElement("div");
+    el.className = "miembro" + (m.id === estado.activo ? " activo" : "");
+    const mini = document.createElement("div");
+    mini.className = "sprite-mini";
+    const info = document.createElement("div");
+    info.innerHTML = `<strong>${m.nombre}</strong><br>Nv. ${m.nivel} · XP ${m.xp}/${xpNecesaria(m)}<div class="mini-hp"><i style="width:${(m.hp / m.hpMax) * 100}%"></i></div>`;
+    el.appendChild(mini);
+    el.appendChild(info);
+    insertarSprite(mini, m.id);
+    el.addEventListener("click", () => {
+      estado.activo = m.id;
+      pintarEquipo();
+      if (estado.zonas.length) pintarMapa();
+    });
+    cont.appendChild(el);
+  });
+}
+
+
+let CAMARA_POS = null;
+function camara() {
+  if (estado.salvaje || estado.jefatura) return;
+  const cam = $("#mapa-camara");
+  const mapa = $("#mapa");
+  if (!cam || !mapa || !mapa.children.length) return;
+  const cell = mapa.children[0];
+  if (!cell || typeof cell.offsetWidth !== "number" || !cell.offsetWidth) return;
+  const pasoX = cell.offsetWidth + 2;
+  const pasoY = cell.offsetHeight + 2;
+  const px = 6 + estado.posJugador.x * pasoX + cell.offsetWidth / 2;
+  const py = 6 + estado.posJugador.y * pasoY + cell.offsetHeight / 2;
+  cam.scrollLeft = 0;
+  cam.scrollTop = 0;
+  const mw = mapa.offsetWidth, mh = mapa.offsetHeight;
+  const vw = cam.clientWidth, vh = cam.clientHeight;
+  if (!vw || !vh || !mw || !mh) return;
+  const tx = Math.min(0, Math.max(vw - mw, vw / 2 - px));
+  const ty = Math.min(0, Math.max(vh - mh, vh / 2 - py));
+  if (!isFinite(tx) || !isFinite(ty)) return;
+  CAMARA_POS = { x: tx, y: ty };
+  mapa.style.transform = `translate(${tx}px, ${ty}px)`;
+}
+
+function pintarMapa() {
+  pintarEquipo();
+  pintarMochila();
+  const cont = $("#mapa");
+  cont.innerHTML = "";
+  for (let y = 0; y < MAPA_FILAS; y++) {
+    for (let x = 0; x < MAPA_COLS; x++) {
+      const c = document.createElement("div");
+      c.className = "casilla";
+      const ed = EDIFICIOS.find((e) => e.area === estado.area && x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
+      if (ed) {
+        c.classList.add("edificio", "edificio-" + ed.tipo);
+        if (ed.puerta.x === x && ed.puerta.y === y) c.classList.add("puerta");
+      } else if (x < anchoPisoFila(y)) {
+        c.classList.add("pueblo");
+      }
+      c.style.backgroundImage = fondoCasilla(x, y);
+      const npc = NPCS.find((n) => n.area === estado.area && n.x === x && n.y === y);
+      if (npc) {
+        c.classList.add("npc" + (npc.jefe ? " jefe" : "") + (npc.entrenador ? " entrenador" : ""));
+        c.innerHTML = `<img class="pixel-npc" alt="${npc.nombre}" src="${datosPixel("npc:" + npc.nombre, PIX_PERSONA, paletaPersona(npc))}">`;
+      }
+      const obj = estado.objetos.find((o) => o.x === x && o.y === y);
+      if (obj) {
+        c.classList.add("objeto");
+        const def = PIX_OBJETOS[obj.tipo];
+        c.innerHTML = `<img class="pixel-objeto" alt="${OBJETO_NOMBRE[obj.tipo]}" src="${datosPixel("objeto:" + obj.tipo, def.filas, def.paleta)}">`;
+      }
+      const enZona = estado.zonas.some((z) => z.celdas.some((celda) => celda.x === x && celda.y === y));
+      if (enZona) {
+        c.classList.add("oscura");
+        const variante = (x * 7 + y * 13) % 2;
+        const enPradoZona = PRADO.has(x + "," + y);
+        c.style.backgroundImage = enPradoZona
+          ? fondoPixel("pradoOscuro" + variante, variante === 0 ? PIX_HIERBA_ALTA_A : PIX_HIERBA_ALTA_B, PIX_PALETAS.hierbaOscura[variante])
+          : fondoPixel("caminoOscuro" + variante, PIX_TIERRA, PIX_PALETAS.caminoOscuro[variante]);
+      }
+      if (estado.posJugador.x === x && estado.posJugador.y === y) {
+        c.classList.add("jugador");
+        const s = document.createElement("div");
+        s.className = "sprite-jugador";
+        c.appendChild(s);
+        insertarJugadorPixel(s, estado.activo, estado.dir, [0, 1, 0, 2][estado.paso]);
+        const enEd = EDIFICIOS.some((e) => e.area === estado.area && x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
+        const enPiso = x < anchoPisoFila(y);
+        const varianteCasilla = (x * 7 + y * 13) % 2;
+        if (!enEd && !enPiso) {
+          const frente = document.createElement("div");
+          frente.className = "hierba-frente";
+          const enPrado = PRADO.has(x + "," + y);
+          frente.style.backgroundImage = fondoPixel((enPrado ? "pradoFrente" : "hierbaFrente") + varianteCasilla, enPrado ? (varianteCasilla === 0 ? PIX_HIERBA_ALTA_A : PIX_HIERBA_ALTA_B) : (varianteCasilla === 0 ? PIX_HIERBA_A : PIX_HIERBA_B), PIX_PALETAS.hierba[varianteCasilla]);
+          c.appendChild(frente);
+        }
+      }
+      cont.appendChild(c);
+    }
+  }
+  camara();
+  if (typeof sincronizarMundo3D === "function") sincronizarMundo3D();
+}
+
+window.addEventListener("resize", camara);
+
+function mover(dx, dy) {
+  if (!$("#pantalla-mapa").classList.contains("activa") || estado.salvaje || estado.jefatura) return;
+  cerrarTienda();
+  let nx = Math.min(MAPA_COLS - 1, Math.max(0, estado.posJugador.x + dx));
+  let ny = Math.min(MAPA_FILAS - 1, Math.max(0, estado.posJugador.y + dy));
+  if (nx === estado.posJugador.x && ny === estado.posJugador.y) return;
+  const npc = NPCS.find((n) => n.area === estado.area && n.x === nx && n.y === ny);
+  if (npc) {
+    if (npc.entrenador && !estado.vencidos[npc.nombre]) {
+      retarEntrenador(npc);
+      return;
+    }
+    if (npc.jefe) {
+      if (estado[npc.medalla]) {
+        sonar("habla");
+        $("#mapa-mensaje").textContent = `${npc.cara} ${npc.nombre}: "Ya tienes tu medalla. ¡Sigue cazando, campeón!"`;
+      } else {
+        retarGimnasio(npc);
+      }
+      return;
+    }
+    const i = (estado.npcLinea[npc.nombre] || 0) % npc.lineas.length;
+    estado.npcLinea[npc.nombre] = (estado.npcLinea[npc.nombre] || 0) + 1;
+    sonar("habla");
+    $("#mapa-mensaje").textContent = `${npc.cara} ${npc.nombre}: "${npc.lineas[i]}"`;
+    vibrar(15);
+    return;
+  }
+  const ed = EDIFICIOS.find((e) => e.area === estado.area && nx >= e.x && nx < e.x + e.w && ny >= e.y && ny < e.y + e.h);
+  if (ed && !(ed.puerta.x === nx && ed.puerta.y === ny)) {
+    sonar("bloqueo");
+    $("#mapa-mensaje").textContent = "🚪 Eso es una pared, tío. Usa la puerta.";
+    return;
+  }
+  estado.posJugador = { x: nx, y: ny };
+  estado.dir = dy > 0 ? "abajo" : dy < 0 ? "arriba" : dx > 0 ? "der" : "izq";
+  estado.paso = (estado.paso + 1) % 4;
+  sonar("paso");
+  const cartel = (LETREROS[estado.area] || {})[nx + "," + ny];
+  if (cartel) {
+    sonar("habla");
+    $("#mapa-mensaje").textContent = cartel;
+  }
+  const obj = estado.objetos.find((o) => o.x === nx && o.y === ny);
+  if (obj) {
+    estado.objetos = estado.objetos.filter((o) => o !== obj);
+    estado.mochila[obj.tipo]++;
+    $("#mapa-mensaje").textContent = `✨ ¡Encontraste un ${OBJETO_NOMBRE[obj.tipo]} ${OBJETO_ICONO[obj.tipo]}! Va a la mochila.`;
+    sonar("objeto");
+    vibrar([30, 40, 30]);
+    pintarMapa();
+    return;
+  }
+  const zona = estado.zonas.find((z) => z.celdas.some((c) => c.x === nx && c.y === ny));
+  if (zona) {
+    const enElFrente = zona.visible && zona.visible.x === nx && zona.visible.y === ny;
+    if (enElFrente || Math.random() < 0.1) encontrarSalvaje(zona);
+    return;
+  }
+  const puerta = EDIFICIOS.find((e) => e.puerta.x === nx && e.puerta.y === ny);
+  if (puerta) {
+    pintarMapa();
+    sonar("puerta");
+    if (puerta.tipo === "tienda") abrirTienda();
+    else if (puerta.tipo === "centro") {
+      curarEquipo();
+      pintarMochila();
+      $("#mapa-mensaje").textContent = "🏥 ¡Centro Pokememe! Tu equipo está curadito gratis. ¡Vuelve cuando quieras!";
+    } else {
+      $("#mapa-mensaje").textContent = "🏠 Casa de Doña Yema: \"Sube de nivel antes de meterte a las zonas oscuras.\"";
+    }
+    return;
+  }
+  pintarMapa();
+}
+
+function encontrarSalvaje(zona) {
+  estado.salvaje = true;
+  estado.jefatura = false;
+  estado.zonaActiva = zona;
+  estado.jugador = estado.equipo[estado.activo];
+  estado.jugador.venenoTurnos = 0;
+  estado.jugador.cooldownEspecial = 0;
+  estado.jugador.ataqueMod = 1;
+  estado.jugador.defensaMod = 1;
+  prepararRival(instancia(zona.id, zona.nivel));
+  prepararJugador();
+  estado.turnoBloqueado = false;
+  limpiarLog();
+  actualizarUI();
+  mostrarPantalla("batalla");
+  sonar("batalla");
+  log("🌿 ¡La maleza se agita… y SALTA algo!");
+  log(`¡Es un ${estado.rival.nombre} salvaje (Nv. ${estado.rival.nivel})!`);
+  log("¡Derrótalo para ganar PX, o lánzale el Zapato Poké ⚽ para capturarlo!");
+  pintarMenu();
+}
+
+function salirAlMapa(mensaje) {
+  estado.salvaje = false;
+  estado.jefatura = false;
+  estado.zonaActiva = null;
+  estado.turnoBloqueado = false;
+  limpiarAnimaciones();
+  mostrarPantalla("mapa");
+  pintarMapa();
+  $("#mapa-mensaje").textContent = mensaje;
+}
+
+function entrarMapa() {
+  CAMARA_POS = null;
+  if (!estado.activo || !estado.equipo[estado.activo]) {
+    estado.activo = Object.keys(estado.equipo)[0];
+  }
+  if (!estado.activo) return;
+  estado.area = 1;
+  estado.posJugador = { x: 1, y: 6 };
+  estado.dir = "abajo";
+  estado.paso = 0;
+  estado.guardado = {};
+  estado.jefatura = false;
+  estado.vencidos = {};
+  estado.jefeNPC = null;
+  estado.jefeGym = null;
+  curarEquipo();
+  generarZonas(PRADO);
+  generarObjetos();
+  [["19,0", "caramelo"], ["19,9", "pocion"]].forEach(([celda, tipo]) => {
+    if (!estado.objetos.some((o) => o.x + "," + o.y === celda)) estado.objetos.push({ x: +celda.split(",")[0], y: +celda.split(",")[1], tipo });
+  });
+  mostrarPantalla("mapa");
+  cerrarTienda();
+  pintarMapa();
+  $("#mapa-mensaje").textContent = pokedexCompleta()
+    ? "🏆 ¡POKÉDEX COMPLETA! Los 3 pokememes son tuyos (sigue peleando por PX si quieres)."
+    : `🏘️ PUEBLO MAZACUATA: tienda 🏪, centro 🏥 y NPCs. Al este esta el PRADO NEGRO 🌑 con sus pokememes a la vista; el verde claro es seguro. ¡A explorar!`;
+}
+
+$("#btn-abrir-mochila").addEventListener("click", () => {
+  sonar("menu");
+  const m = $("#mochila");
+  if (m.classList.contains("abierta")) m.classList.remove("abierta");
+  else m.classList.add("abierta");
+  pintarMochila();
+});
+$("#btn-mapa").addEventListener("click", () => {
+  sonar("menu");
+  if (Object.keys(estado.equipo).length === 0) {
+    pintarSelección();
+    mostrarPantalla("elegir");
+  } else {
+    entrarMapa();
+  }
+});
+$("#btn-mapa-titulo").addEventListener("click", () => { sonar("menu"); mostrarPantalla("titulo"); });
+
+const DIRECCIONES = { arriba: [0, -1], abajo: [0, 1], izquierda: [-1, 0], derecha: [1, 0] };
+document.querySelectorAll(".dpad-btn").forEach((b) => {
+  b.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    const d = DIRECCIONES[b.dataset.dir];
+    if (d) mover(d[0], d[1]);
+  });
+});
+document.addEventListener("keydown", (e) => {
+  if (!$("#pantalla-mapa").classList.contains("activa")) return;
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key.toLowerCase();
+  const dir = { arrowup: "arriba", w: "arriba", arrowdown: "abajo", s: "abajo", arrowleft: "izquierda", a: "izquierda", arrowright: "derecha", d: "derecha" }[k];
+  if (!dir) return;
+  if (e.key.toLowerCase().startsWith("arrow")) e.preventDefault();
+  const d = DIRECCIONES[dir];
+  mover(d[0], d[1]);
+});
+
+document.querySelectorAll("[data-comprar]").forEach((b) => {
+  b.addEventListener("click", () => {
+    const tipo = b.dataset.comprar;
+    if (estado.monedas < PRECIOS[tipo]) {
+      sonar("error");
+      $("#mapa-mensaje").textContent = "❌ No te alcanza. ¡Gana monedas peleando en las zonas oscuras!";
+      return;
+    }
+    estado.monedas -= PRECIOS[tipo];
+    estado.mochila[tipo]++;
+    vibrar(25);
+    pintarMochila();
+    sonar("compra");
+    `🛍️ ¡Compraste ${OBJETO_NOMBRE[tipo]}! Te quedan 💰 ${estado.monedas}`;
+  });
+});
+$("#btn-cerrar-tienda").addEventListener("click", cerrarTienda);
+document.addEventListener("DOMContentLoaded", pintarSelecciónMini);
+pintarSelecciónMini();
+activarTactil();
+
+let AUDIO_CTX = null;
+function audioCtx() {
+  if (!estado.audio) return null;
+  try {
+    if (!AUDIO_CTX) AUDIO_CTX = new (window.AudioContext || window.webkitAudioContext)();
+    if (AUDIO_CTX.state === "suspended") AUDIO_CTX.resume();
+    return AUDIO_CTX;
+  } catch (e) {
+    return null;
+  }
+}
+function tono(freq, dur, tipo = "square", vol = 0.07, cuando = 0, deslizar = null) {
+  const actx = audioCtx();
+  if (!actx) return;
+  try {
+    const t0 = actx.currentTime + cuando;
+    const osc = actx.createOscillator();
+    const g = actx.createGain();
+    osc.type = tipo;
+    osc.frequency.setValueAtTime(freq, t0);
+    if (deslizar) osc.frequency.exponentialRampToValueAtTime(Math.max(30, deslizar), t0 + dur);
+    g.gain.setValueAtTime(vol, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g);
+    g.connect(actx.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.02);
+  } catch (e) {}
+}
+function ruido(dur, vol = 0.1, cuando = 0) {
+  const actx = audioCtx();
+  if (!actx) return;
+  try {
+    const t0 = actx.currentTime + cuando;
+    const tam = Math.max(1, Math.floor(actx.sampleRate * dur));
+    const buffer = actx.createBuffer(1, tam, actx.sampleRate);
+    const datos = buffer.getChannelData(0);
+    for (let i = 0; i < tam; i++) datos[i] = (Math.random() * 2 - 1) * (1 - i / tam);
+    const src = actx.createBufferSource();
+    const g = actx.createGain();
+    g.gain.value = vol;
+    src.buffer = buffer;
+    src.connect(g);
+    g.connect(actx.destination);
+    src.start(t0);
+  } catch (e) {}
+}
+function sonar(efecto) {
+  if (!estado.audio) return;
+  switch (efecto) {
+    case "paso": tono(170 + Math.random() * 50, 0.045, "square", 0.02); break;
+    case "menu": tono(660, 0.06, "square", 0.05); tono(880, 0.06, "square", 0.04, 0.05); break;
+    case "habla": for (let i = 0; i < 3; i++) tono(420 + Math.random() * 260, 0.05, "square", 0.04, i * 0.07); break;
+    case "puerta": tono(320, 0.12, "triangle", 0.07, 0, 140); ruido(0.08, 0.04); break;
+    case "objeto": tono(880, 0.07, "square", 0.05); tono(1320, 0.1, "square", 0.05, 0.07); break;
+    case "compra": tono(988, 0.07, "square", 0.06); tono(1319, 0.12, "square", 0.06, 0.07); break;
+    case "monedas": tono(1047, 0.06, "square", 0.05); tono(1568, 0.1, "square", 0.05, 0.06); break;
+    case "golpe": ruido(0.12, 0.11); tono(160, 0.1, "sawtooth", 0.07, 0, 70); break;
+    case "critico": ruido(0.18, 0.15); tono(220, 0.16, "sawtooth", 0.09, 0, 50); tono(110, 0.2, "square", 0.07, 0.05); break;
+    case "fallo": tono(300, 0.12, "triangle", 0.05, 0, 180); break;
+    case "inmune": tono(200, 0.09, "triangle", 0.05); tono(200, 0.09, "triangle", 0.04, 0.12); break;
+    case "curar": [523, 659, 784, 1047].forEach((f, i) => tono(f, 0.09, "triangle", 0.06, i * 0.07)); break;
+    case "veneno": tono(220, 0.25, "sawtooth", 0.06, 0, 90); break;
+    case "lanzamiento": tono(400, 0.18, "sine", 0.07, 0, 900); break;
+    case "captura": [784, 659, 784, 659].forEach((f, i) => tono(f, 0.1, "square", 0.05, i * 0.14)); break;
+    case "capturaOk": [523, 659, 784, 1047, 1319].forEach((f, i) => tono(f, 0.12, "square", 0.06, i * 0.1)); break;
+    case "victoria": [523, 523, 523, 659, 784, 1047].forEach((f, i) => tono(f, 0.11, "square", 0.06, i * 0.11)); break;
+    case "derrota": [392, 330, 262, 196].forEach((f, i) => tono(f, 0.18, "triangle", 0.07, i * 0.16)); break;
+    case "nivel": [659, 784, 988, 1319].forEach((f, i) => tono(f, 0.09, "square", 0.06, i * 0.08)); break;
+    case "jefe": [196, 196, 262, 330, 392, 523].forEach((f, i) => tono(f, 0.12, "sawtooth", 0.07, i * 0.12)); break;
+    case "medalla": [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tono(f, 0.12, "square", 0.06, i * 0.12)); break;
+    case "area": tono(400, 0.2, "sine", 0.06, 0, 800); tono(800, 0.2, "sine", 0.04, 0.1, 400); break;
+    case "bloqueo": tono(120, 0.1, "sawtooth", 0.07); ruido(0.06, 0.05); break;
+    case "error": tono(180, 0.15, "square", 0.06); tono(140, 0.18, "square", 0.06, 0.15); break;
+    case "batalla": [262, 330, 392, 523].forEach((f, i) => tono(f, 0.08, "square", 0.06, i * 0.08)); break;
+  }
+}
+function alternarAudio() {
+  estado.audio = !estado.audio;
+  try { localStorage.setItem("pokememes-audio", estado.audio ? "on" : "off"); } catch (e) {}
+  pintarBotonesAudio();
+  if (estado.audio) sonar("menu");
+}
+function pintarBotonesAudio() {
+  document.querySelectorAll(".btn-audio").forEach((b) => {
+    b.textContent = estado.audio ? "🔊 SONIDO ON" : "🔇 SONIDO OFF";
+  });
+}
+estado.audio = true;
+try { if (localStorage.getItem("pokememes-audio") === "off") estado.audio = false; } catch (e) {}
+document.querySelectorAll(".btn-audio").forEach((b) => b.addEventListener("click", alternarAudio));
+pintarBotonesAudio();
